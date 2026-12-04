@@ -1,0 +1,289 @@
+<script>
+  const miniSvgs = {
+    tajwid: `<svg width="96" height="72" viewBox="0 0 96 72"><rect x="10" y="8" width="76" height="56" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/><path d="M32 37 L43 48 L65 25" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    lahn: `<svg width="96" height="72" viewBox="0 0 96 72"><circle cx="48" cy="36" r="26" fill="#ecfdf5" stroke="#065f46" stroke-width="2.5"/><circle cx="48" cy="36" r="9" fill="#d97706"/></svg>`,
+    hukm: `<svg width="96" height="72" viewBox="0 0 96 72"><rect x="12" y="10" width="72" height="52" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/><text x="48" y="41" text-anchor="middle" font-family="Amiri, serif" font-size="15" fill="#064e3b">وَرَتِّلِ</text></svg>`,
+    maratib: `<svg width="96" height="72" viewBox="0 0 96 72"><line x1="14" y1="56" x2="82" y2="56" stroke="#065f46" stroke-width="3"/><circle cx="26" cy="44" r="6" fill="#064e3b"/><circle cx="48" cy="32" r="6" fill="#d97706"/><circle cx="70" cy="20" r="6" fill="#059669"/></svg>`,
+    warsh: `<svg width="96" height="72" viewBox="0 0 96 72"><polygon points="48,10 84,28 48,46 12,28" fill="#065f46"/><path d="M26 35 V54 C26 60 70 60 70 54 V35" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/></svg>`
+  };
+
+  const quizData = [
+    {
+      theme: "تعريف قواعد التجويد",
+      svg: "tajwid",
+      question: "1. ما المقصود بعلم التجويد بحسب الدرس؟",
+      options: [
+        "إخراج الحروف من مخارجها الصحيحة وإعطاؤها صفاتها كاملة دون زيادة أو نقصان",
+        "قراءة القرآن بأسرع وقت ممكن دون مراعاة مخارج الحروف",
+        "ترجمة معاني القرآن إلى لغات متعددة فقط"
+      ],
+      answer: 0,
+      explain: "التجويد يعرّفنا كيف نُخرج الحروف من مخارجها الصحيحة ونعطيها صفاتها كاملة من غير زيادة أو نقصان، ليُتلى القرآن كما أُنزل على النبي ﷺ."
+    },
+    {
+      theme: "أهداف تعلم التجويد",
+      svg: "lahn",
+      question: "2. من أهداف تعلم التجويد المذكورة في الدرس:",
+      options: [
+        "قراءة خالية من اللحن الجلي واللحن الخفي",
+        "حفظ القصص التاريخية فقط",
+        "إطالة الحروف دون ضابط"
+      ],
+      answer: 0,
+      explain: "من أهداف التجويد: إتقان القراءة وحفظ اللسان من الأخطاء، والتقرب من الله بقراءة خاشعة، وقراءة خالية من اللحن (الجلي والخفي)."
+    },
+    {
+      theme: "حكم تعلم التجويد",
+      svg: "hukm",
+      question: "3. ما الآية الكريمة التي استدل بها العلماء على وجوب الترتيل والتجويد؟",
+      options: [
+        "قوله تعالى: ﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾",
+        "قوله تعالى: ﴿ اقْرَأْ بِاسْمِ رَبِّكَ ﴾",
+        "قوله تعالى: ﴿ إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ ﴾"
+      ],
+      answer: 0,
+      explain: "استدل العلماء ومنهم الإمام ابن الجزري بقوله تعالى: «ورتل القرآن ترتيلا»."
+    },
+    {
+      theme: "حكم تعلم التجويد",
+      svg: "hukm",
+      question: "4. أكمل قول الإمام ابن الجزري: «والأخذ بالتجويد حتم لازم *** ...»",
+      options: [
+        "مَن لم يُجَوِّدِ القرآنَ آثِمُ",
+        "مَن قرأ بالترتيل سالمُ",
+        "مَن حفظ الآياتِ غانمُ"
+      ],
+      answer: 0,
+      explain: "قال الإمام ابن الجزري رحمه الله: «والأخذ بالتجويد حتم لازم *** مَن لم يُجَوِّدِ القرآنَ آثِمُ»."
+    },
+    {
+      theme: "مراتب التجويد",
+      svg: "maratib",
+      question: "5. ما المقصود بمرتبة «التحقيق»؟",
+      options: [
+        "قراءة القرآن بتمهل واطمئنان",
+        "قراءة سريعة جدًا مع ترك الأحكام",
+        "قراءة متوسطة بين الترتيل والحدر"
+      ],
+      answer: 0,
+      explain: "التحقيق هو قراءة القرآن بتمهل واطمئنان."
+    },
+    {
+      theme: "مراتب التجويد",
+      svg: "maratib",
+      question: "6. كيف وصف الدرس مرتبة «الترتيل» مقارنة بالتحقيق؟",
+      options: [
+        "قراءة بتمهل كذلك، إلا أنها أسرع شيئًا ما من التحقيق",
+        "قراءة سريعة جدًا دون تمهل",
+        "قراءة لا علاقة لها بالتمهل"
+      ],
+      answer: 0,
+      explain: "الترتيل قراءة بتمهل كذلك، إلا أنه أسرع شيئًا ما من التحقيق."
+    },
+    {
+      theme: "مراتب التجويد",
+      svg: "maratib",
+      question: "7. ما هي مرتبة «الحدر»؟",
+      options: [
+        "القراءة بسرعة لكن مع تطبيق القواعد",
+        "القراءة ببطء شديد فقط",
+        "القراءة دون مراعاة أي قاعدة"
+      ],
+      answer: 0,
+      explain: "الحدر هو القراءة بسرعة لكن مع تطبيق القواعد."
+    },
+    {
+      theme: "مراتب التجويد",
+      svg: "maratib",
+      question: "8. أي مرتبة تقع بين الترتيل والحدر وهي مذهب سائر القراء؟",
+      options: [
+        "التدوير",
+        "التحقيق",
+        "الوقف"
+      ],
+      answer: 0,
+      explain: "التدوير مرتبة بين الترتيل والحدر، وهو مذهب سائر القراء."
+    },
+    {
+      theme: "تعريف بالإمام ورش",
+      svg: "warsh",
+      question: "9. ما اسم الإمام ورش، ولماذا لُقّب بـ «ورش»؟",
+      options: [
+        "عثمان بن سعيد المصري، ولُقّب بورش لشدة بياضه",
+        "نافع بن عبد الرحمن، ولُقّب لسرعة قراءته",
+        "عاصم بن أبي النجود، ولُقّب لحسن خطه"
+      ],
+      answer: 0,
+      explain: "اسمه عثمان بن سعيد المصري، ولُقّب بورش لشدة بياضه، ووُلد سنة 110 هـ (728م) في مصر."
+    },
+    {
+      theme: "تعريف بالإمام ورش",
+      svg: "warsh",
+      question: "10. عن مَن أخذ الإمام ورش القراءة، وأين اشتهرت روايته أكثر ليومنا هذا؟",
+      options: [
+        "أخذ عن الإمام نافع المدني، واشتهرت روايته في المغرب والأندلس أكثر",
+        "أخذ عن الكسائي، واشتهرت في الشام فقط",
+        "أخذ عن أبي عمرو، واشتهرت في الهند فقط"
+      ],
+      answer: 0,
+      explain: "ذهب إلى المدينة المنورة ليأخذ القراءة عن الإمام نافع المدني ثم رجع إلى مصر، واشتهرت روايته في المغرب والأندلس أكثر ليومنا هذا."
+    }
+  ];
+
+  const badgeLetters = ["أ", "ب", "ج"];
+  let currentQ = 0;
+  let score = 0;
+  let correctAnswers = 0;
+  let soundOn = true;
+
+  function playFeedbackSound(kind) {
+    if (!soundOn) return;
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      const ctx = new AudioContextClass();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      const t = ctx.currentTime;
+
+      if (kind === "ok") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(523.25, t);
+        osc.frequency.setValueAtTime(659.25, t + 0.1);
+        osc.frequency.setValueAtTime(783.99, t + 0.2);
+        gain.gain.setValueAtTime(0.16, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
+        osc.start(t);
+        osc.stop(t + 0.4);
+      } else if (kind === "no") {
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(210, t);
+        osc.frequency.linearRampToValueAtTime(150, t + 0.25);
+        gain.gain.setValueAtTime(0.12, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+        osc.start(t);
+        osc.stop(t + 0.28);
+      }
+    } catch (e) {}
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const soundBtn = document.getElementById("soundToggle");
+    if (soundBtn) {
+      soundBtn.addEventListener("click", function () {
+        soundOn = !soundOn;
+        this.textContent = soundOn ? "🔊" : "🔇";
+      });
+    }
+  });
+
+  function switchTab(tabName) {
+    document.getElementById("tabLearn").classList.toggle("active", tabName === "learn");
+    document.getElementById("tabQuiz").classList.toggle("active", tabName === "quiz");
+    document.getElementById("learnSection").classList.toggle("active", tabName === "learn");
+    document.getElementById("quizSection").classList.toggle("active", tabName === "quiz");
+    if (tabName === "quiz") {
+      renderQuestion();
+    }
+  }
+
+  function renderQuestion() {
+    document.getElementById("quizPlayArea").style.display = "block";
+    document.getElementById("quizResultArea").style.display = "none";
+
+    const item = quizData[currentQ];
+    document.getElementById("qIndexText").textContent = currentQ + 1;
+    document.getElementById("qTotalText").textContent = quizData.length;
+    document.getElementById("qScoreText").textContent = score;
+    document.getElementById("qProgressBar").style.width = `${(currentQ / quizData.length) * 100}%`;
+
+    document.getElementById("qThemeBadge").textContent = item.theme;
+    document.getElementById("qQuestionTitle").textContent = item.question;
+
+    const panel = document.getElementById("qExplanationPanel");
+    panel.classList.remove("show");
+    document.getElementById("qNextAction").classList.remove("show");
+
+    const list = document.getElementById("qOptionsList");
+    list.innerHTML = "";
+
+    item.options.forEach((opt, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-card";
+      btn.innerHTML = `<span class="option-badge">${badgeLetters[idx]}</span><span>${opt}</span>`;
+      btn.onclick = () => checkOption(idx, btn);
+      list.appendChild(btn);
+    });
+  }
+
+  function checkOption(idx, clickedBtn) {
+    const item = quizData[currentQ];
+    const buttons = document.querySelectorAll(".option-card");
+    buttons.forEach(b => (b.disabled = true));
+
+    const panel = document.getElementById("qExplanationPanel");
+    document.getElementById("qMiniSvg").innerHTML = miniSvgs[item.svg] || "";
+
+    if (idx === item.answer) {
+      clickedBtn.classList.add("correct");
+      score += 10;
+      correctAnswers++;
+      document.getElementById("qScoreText").textContent = score;
+      document.getElementById("qExplanationText").innerHTML = `✅ <strong>إجابة صحيحة!</strong> ${item.explain}`;
+      playFeedbackSound("ok");
+    } else {
+      clickedBtn.classList.add("wrong");
+      buttons[item.answer].classList.add("correct");
+      document.getElementById("qExplanationText").innerHTML = `❌ <strong>إجابة غير صحيحة.</strong> الصواب: <strong>${item.options[item.answer]}</strong>. ${item.explain}`;
+      playFeedbackSound("no");
+    }
+
+    panel.classList.add("show");
+    document.getElementById("qProgressBar").style.width = `${((currentQ + 1) / quizData.length) * 100}%`;
+
+    const nextBtn = document.getElementById("qNextBtn");
+    nextBtn.textContent = currentQ === quizData.length - 1 ? "عرض النتيجة النهائية 🏆" : "السؤال التالي ⬅️";
+    document.getElementById("qNextAction").classList.add("show");
+  }
+
+  function nextQuestion() {
+    currentQ++;
+    if (currentQ < quizData.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  }
+
+  function showResult() {
+    document.getElementById("quizPlayArea").style.display = "none";
+    document.getElementById("quizResultArea").style.display = "block";
+
+    const pct = Math.round((correctAnswers / quizData.length) * 100);
+    document.getElementById("resPoints").textContent = score;
+    document.getElementById("resCorrect").textContent = `${correctAnswers} / ${quizData.length}`;
+    document.getElementById("resPercent").textContent = `${pct}%`;
+
+    let rank = "متعلم مجتهد";
+    let medal = "🌟";
+    if (pct >= 90) {
+      rank = "متقن ممتاز لقواعد التجويد وسيرة الإمام ورش";
+      medal = "🏆";
+    } else if (pct >= 70) {
+      rank = "أداء جيد جدًا - أحسنت";
+      medal = "🥇";
+    }
+    document.getElementById("resRank").textContent = rank;
+    document.getElementById("resMedal").textContent = medal;
+  }
+
+  function resetQuiz() {
+    currentQ = 0;
+    score = 0;
+    correctAnswers = 0;
+    renderQuestion();
+  }
+</script>
