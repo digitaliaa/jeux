@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تدبر سورة الأعلى - المرحلة الثانية: شرح الآيات (1 - 10)</title>
+</head>
+<body style="margin:0; padding:10px; background:transparent; font-family: Tahoma, sans-serif;">
+  <div style="background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%); border: 3px solid #00838f; border-radius: 22px; padding: 18px; text-align: center; max-width: 760px; margin: 0 auto;">
+    <div style="background: #00838f; color: white; padding: 12px 18px; border-radius: 15px; margin-bottom: 14px;">
+      <h2 style="margin: 0; font-size: 21px; color: #fff;">🌿 تدبر سورة الأعلى (2): شرح الكلمات والآيات (1 - 10)</h2>
+      <p style="margin: 4px 0 0; font-size: 14px; color: #e0f7fa;">افهم معاني الآيات وموضوعات السورة واجمع 10 نجوم ذهبية!</p>
+    </div>
+
+    <div id="al2-start-area" style="padding: 15px 10px;">
+      <div id="al2-cover-art" style="max-width: 300px; height: 145px; margin: 0 auto 14px; border-radius: 16px; overflow: hidden; border: 3px solid #4dd0e1; background: #fff;"></div>
+      <p style="font-size: 18px; color: #006064; font-weight: bold; margin-bottom: 16px;">هل أنت مستعد لفهم معاني الآيات من 1 إلى 10 ومواضيع سورة الأعلى؟</p>
+      <button type="button" id="al2-start-btn" style="background: #ff8f00; color: white; border: none; padding: 15px 36px; font-size: 20px; font-weight: bold; border-radius: 30px; cursor: pointer;">🚀 ابدأ المرحلة الثانية</button>
+    </div>
+
+    <div id="al2-play-wrapper" style="display: none;">
+      <div style="display: flex; justify-content: space-between; background: #ffffff; padding: 9px 15px; border-radius: 12px; margin-bottom: 14px; font-weight: bold; border: 2px solid #4dd0e1;">
+        <span id="al2-progress" style="color: #006064;">السؤال: 1 / 10</span>
+        <span id="al2-score" style="color: #ef6c00;">النقاط: 0 ⭐</span>
+      </div>
+
+      <div id="al2-quiz-area">
+        <div id="al2-scene-box" style="max-width: 310px; height: 145px; margin: 0 auto 12px; border-radius: 16px; overflow: hidden; border: 3px solid #ffffff; background: #ffffff;"></div>
+        <h3 id="al2-question" style="font-size: 19px; color: #006064; margin: 4px 0 14px; line-height: 1.5;"></h3>
+        <div id="al2-options" style="display: grid; grid-template-columns: 1fr; gap: 10px; max-width: 540px; margin: 0 auto;"></div>
+        <div id="al2-feedback" style="margin-top: 12px; font-size: 16px; font-weight: bold; padding: 9px; border-radius: 10px; line-height: 1.5;"></div>
+        <button type="button" id="al2-next-btn" style="display: none; margin: 12px auto 0; background: #00838f; color: white; border: none; padding: 12px 30px; font-size: 18px; font-weight: bold; border-radius: 25px; cursor: pointer;">السؤال التالي ⬅️</button>
+      </div>
+
+      <div id="al2-result-area" style="display: none; padding: 20px;">
+        <div style="font-size: 65px; margin-bottom: 10px;">🏆</div>
+        <h3 style="font-size: 24px; color: #006064;">أحسنت يا بطل التدبر!</h3>
+        <p id="al2-final-score" style="font-size: 20px; font-weight: bold; color: #ef6c00; margin-bottom: 20px;"></p>
+        <button type="button" id="al2-restart-btn" style="background: #ff8f00; color: white; border: none; padding: 14px 32px; font-size: 18px; font-weight: bold; border-radius: 25px; cursor: pointer;">🔄 أعد المرحلة الثانية</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    var rawAla2 = "sky|ما معنى قول الله تعالى: ﴿سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى﴾؟|✨ قل سبحان الله والحمد لله واذكر اسم الله الأعلى|🏃 اركض بسرعة في الحديقة|💤 نم مبكراً كل ليلة|0|أحسنت! أي نزّه الله وعظّمه عن كل نقص واذكر اسمه الأعلى.||nature|ما معنى قول الله تعالى: ﴿الَّذِي خَلَقَ فَسَوَّىٰ﴾؟|🌍 خلق كل شيء بإتقان وجمال|🏠 بنى البيوت من الطين|🚢 صنع السفن الخشبية|0|ممتاز! الله سبحانه خلق كل مخلوق فأحسن خلقه وأتقنه.||guide|ما معنى: ﴿وَالَّذِي قَدَّرَ فَهَدَىٰ﴾؟|🧭 قدّر لكل مخلوق ما يناسبه ثم هداه إليه|🌧️ أنزل الثلوج في الصيف|🎨 لوّن الجبال باللون الأزرق|0|رائع! قدّر الله لكل مخلوق رزقه وعمله وهداه لما يصلحه.||plant|ما المقصود بـ «الْمَرْعَىٰ» في قوله تعالى: ﴿وَالَّذِي أَخْرَجَ الْمَرْعَىٰ﴾؟|🌱 النباتات والأعشاب الخضراء التي أنبتها الله من الأرض|🏔️ الصخور العالية في الجبال|🌊 أمواج البحر الكبيرة|0|بارك الله فيك! المرعى هو النبات الأخضر الذي يأكل منه الإنسان والحيوان.||dry|ما معنى: ﴿فَجَعَلَهُ غُثَاءً أَحْوَىٰ﴾؟|🍂 ثم تصبح النباتات يابسة جافة سوداء بعد خضرتها|🌸 تصبح أزهاراً حمراء كبيرة|🌳 تتحول إلى أنهار جارية|0|صحيح! الغثاء الأحوى هو النبات اليابس الهش الذي تغير لونه بعد الخضرة.||heart|ما البشارة العظيمة للنبي ﷺ في قوله تعالى: ﴿سَنُقْرِئُكَ فَلَا تَنسَىٰ﴾؟|💖 سيحفظ الله نبيه القرآن الكريم في صدره فلا ينساه أبداً|👑 سيعطيه قصراً من ذهب|🐎 سيعطيه مئة فرس|0|أحسنت! تكفّل الله بحفظ القرآن في قلب نبينا محمد ﷺ.||easy|ما معنى قول الله تعالى: ﴿وَنُيَسِّرُكَ لِلْيُسْرَىٰ﴾؟|🛤️ نسهّل لك طريق الخير والطاعة والشريعة السمحة|⛰️ نصعّب عليك السفر|🌙 نجعل الليل طويلاً جداً|0|ممتاز! أي يوفّقه الله ويسهّل له أعمال الخير والطاعة.||remind|ما معنى: ﴿فَذَكِّرْ إِن نَّفَعَتِ الذِّكْرَىٰ * سَيَذَّكَّرُ مَن يَخْشَىٰ﴾؟|📢 ذكّر الناس بالموعظة النافعة فينتفع بها من يخاف الله|🎁 وزّع الهدايا على الجيران|📖 اكتب رسالة لصديقك|0|رائع! ينتفع بالموعظة والقرآن من يخشى الله ويخافه.||topics|ما أول موضوع تبدأ به سورة الأعلى كما في بطاقة السورة؟|🌌 تنزيه الله وتعظيمه وقدرته في الخلق والتدبير|⚔️ قصة غزوة أحد|🐪 قصة ناقة صالح|0|صحيح! تبدأ السورة بتنزيه الله تعالى وبيان قدرته في الخلق والهداية.||topics|ما الفكرة العامة للآيات من 1 إلى 10 من سورة الأعلى؟|🌟 بيان عظمة الله في خلقه وتدبيره وحفظه للقرآن وتيسير الخير لمن يخشاه|🏛️ وصف قصور الملوك|⛵ طريقة بناء السفن|0|بارك الله فيك! تدل هذه الآيات على عظمة الله في خلقه وحفظه للقرآن وتيسير طريق الخير.";
+    function getAla2Svg(t) {
+      if (t === "plant") return '<svg viewBox="0 0 320 145" width="100%" height="100%"><rect width="320" height="145" fill="#e8f5e9"/><circle cx="265" cy="32" r="18" fill="#ffd54f"/><rect y="105" width="320" height="40" fill="#8d6e63"/><path d="M160,108 L160,55" stroke="#2e7d32" stroke-width="6"/><ellipse cx="142" cy="75" rx="18" ry="9" fill="#43a047"/><ellipse cx="178" cy="65" rx="18" ry="9" fill="#66bb6a"/><circle cx="160" cy="48" r="10" fill="#ff7043"/></svg>';
+      if (t === "dry") return '<svg viewBox="0 0 320 145" width="100%" height="100%"><rect width="320" height="145" fill="#fff3e0"/><circle cx="70" cy="35" r="20" fill="#ff9800"/><rect y="108" width="320" height="37" fill="#d7ccc8"/><path d="M130,110 Q120,75 105,65" stroke="#6d4c41" stroke-width="5" fill="none"/><path d="M190,110 Q200,75 215,65" stroke="#5d4037" stroke-width="5" fill="none"/><ellipse cx="105" cy="65" rx="14" ry="7" fill="#a1887f"/><ellipse cx="215" cy="65" rx="14" ry="7" fill="#8d6e63"/></svg>';
+      if (t === "heart") return '<svg viewBox="0 0 320 145" width="100%" height="100%"><rect width="320" height="145" fill="#fce4ec"/><circle cx="160" cy="72" r="52" fill="#fff9c4"/><path d="M160,106 C122,80 118,50 140,42 C151,38 158,46 160,53 C162,46 169,38 180,42 C202,50 198,80 160,106 Z" fill="#ec407a"/><polygon points="160,18 164,28 175,28 166,34 169,44 160,38 151,44 154,34 145,28 156,28" fill="#ffd54f"/></svg>';
+      if (t === "easy" || t === "guide") return '<svg viewBox="0 0 320 145" width="100%" height="100%"><rect width="320" height="145" fill="#e1f5fe"/><circle cx="260" cy="34" r="18" fill="#ffeb3b"/><rect y="95" width="320" height="50" fill="#81c784"/><path d="M135,145 Q150,115 160,95 Q170,115 185,145 Z" fill="#ffe082"/><circle cx="80" cy="82" r="22" fill="#43a047"/><rect x="76" y="95" width="8" height="22" fill="#6d4c41"/></svg>';
+      return '<svg viewBox="0 0 320 145" width="100%" height="100%"><rect width="320" height="145" fill="#e0f7fa"/><circle cx="160" cy="68" r="46" fill="#4dd0e1"/><path d="M114,68 Q160,48 206,68 Q160,88 114,68 Z" fill="#81c784"/><circle cx="255" cy="32" r="16" fill="#ffd54f"/><rect y="122" width="320" height="23" fill="#b2ebf2"/></svg>';
+    }
+    document.getElementById("al2-cover-art").innerHTML = getAla2Svg("nature");
+    var ala2List = rawAla2.split("||").map(function(row) { var p = row.split("|"); return { scene: p.shift(), q: p.shift(), o0: p.shift(), o1: p.shift(), o2: p.shift(), ans: parseInt(p.shift(), 10), hint: p.shift() }; });
+    var al2Idx = 0, al2Score = 0, al2Answered = false, sharedAudioCtx = null;
+    function getAudioCtx() { if (!sharedAudioCtx) { var A = window.AudioContext || window.webkitAudioContext; if (A) sharedAudioCtx = new A(); } if (sharedAudioCtx && sharedAudioCtx.state === "suspended") sharedAudioCtx.resume(); return sharedAudioCtx; }
+    function playTone(type) {
+      try {
+        var ctx = getAudioCtx(); if (!ctx) return; var osc = ctx.createOscillator(), gain = ctx.createGain(), now = ctx.currentTime;
+        osc.connect(gain); gain.connect(ctx.destination);
+        if (type === "win") { osc.type = "sine"; osc.frequency.setValueAtTime(523.25, now); osc.frequency.setValueAtTime(659.25, now + 0.1); osc.frequency.setValueAtTime(783.99, now + 0.2); osc.frequency.setValueAtTime(1046.50, now + 0.3); gain.gain.setValueAtTime(0.25, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55); osc.start(now); osc.stop(now + 0.55); }
+        else if (type === "lose") { osc.type = "triangle"; osc.frequency.setValueAtTime(240, now); osc.frequency.setValueAtTime(175, now + 0.18); gain.gain.setValueAtTime(0.25, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45); osc.start(now); osc.stop(now + 0.45); }
+        else { osc.type = "sine"; osc.frequency.setValueAtTime(440, now); gain.gain.setValueAtTime(0.15, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15); osc.start(now); osc.stop(now + 0.15); }
+      } catch (e) {}
+    }
+    document.getElementById("al2-start-btn").addEventListener("click", function() { playTone("click"); document.getElementById("al2-start-area").style.display = "none"; document.getElementById("al2-play-wrapper").style.display = "block"; al2Load(); });
+    function al2Load() {
+      al2Answered = false; document.getElementById("al2-feedback").innerHTML = ""; document.getElementById("al2-feedback").style.background = "transparent"; document.getElementById("al2-next-btn").style.display = "none";
+      var cur = ala2List.slice(al2Idx, al2Idx + 1).pop();
+      document.getElementById("al2-progress").innerHTML = "السؤال: " + (al2Idx + 1) + " / " + ala2List.length;
+      document.getElementById("al2-scene-box").innerHTML = getAla2Svg(cur.scene);
+      document.getElementById("al2-question").innerHTML = cur.q;
+      var optBox = document.getElementById("al2-options"); optBox.innerHTML = "";
+      new Array(cur.o0, cur.o1, cur.o2).forEach(function(optText, idx) {
+        var btn = document.createElement("button"); btn.type = "button"; btn.innerHTML = optText; btn.dataset.idx = idx;
+        btn.style.cssText = "background:#ffffff; border:2px solid #4dd0e1; border-radius:15px; padding:13px 18px; font-size:18px; font-weight:bold; color:#006064; cursor:pointer;";
+        btn.addEventListener("click", function() { al2Check(idx, btn, cur); });
+        optBox.appendChild(btn);
+      });
+    }
+    function al2Check(chosenIdx, btn, cur) {
+      if (al2Answered) return; al2Answered = true;
+      var btns = document.getElementById("al2-options").querySelectorAll("button"), fb = document.getElementById("al2-feedback");
+      if (chosenIdx === cur.ans) {
+        al2Score++; playTone("win"); document.getElementById("al2-score").innerHTML = "النقاط: " + al2Score + " ⭐";
+        btn.style.background = "#c8e6c9"; btn.style.borderColor = "#2e7d32"; fb.innerHTML = "🎉 " + cur.hint; fb.style.background = "#e8f5e9"; fb.style.color = "#1b5e20";
+      } else {
+        playTone("lose"); btn.style.background = "#ffcdd2"; btn.style.borderColor = "#c62828";
+        btns.forEach(function(b) { if (parseInt(b.dataset.idx, 10) === cur.ans) { b.style.background = "#c8e6c9"; b.style.borderColor = "#2e7d32"; } });
+        var correctTxt = (cur.ans === 0) ? cur.o0 : ((cur.ans === 1) ? cur.o1 : cur.o2);
+        fb.innerHTML = "❌ إجابة خاطئة! الإجابة الصحيحة: " + correctTxt; fb.style.background = "#ffebee"; fb.style.color = "#c62828";
+      }
+      var next = document.getElementById("al2-next-btn"); next.style.display = "inline-block";
+      next.innerHTML = (al2Idx === ala2List.length - 1) ? "عرض النتيجة النهائية 🏆" : "السؤال التالي ⬅️";
+    }
+    document.getElementById("al2-next-btn").addEventListener("click", function() {
+      playTone("click"); al2Idx++; if (al2Idx < ala2List.length) al2Load();
+      else { document.getElementById("al2-quiz-area").style.display = "none"; document.getElementById("al2-result-area").style.display = "block"; document.getElementById("al2-final-score").innerHTML = "لقد حصلت على " + al2Score + " من " + ala2List.length + " نجوم! ⭐"; playTone("win"); }
+    });
+    document.getElementById("al2-restart-btn").addEventListener("click", function() { playTone("click"); al2Idx = 0; al2Score = 0; document.getElementById("al2-score").innerHTML = "النقاط: 0 ⭐"; document.getElementById("al2-result-area").style.display = "none"; document.getElementById("al2-quiz-area").style.display = "block"; al2Load(); });
+  </script>
+</body>
+</html>
