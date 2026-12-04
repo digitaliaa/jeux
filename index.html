@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار الأسبوع التفاعلي - علم التجويد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --emerald-900: #042f2e;
+      --emerald-800: #064e3b;
+      --emerald-700: #065f46;
+      --emerald-600: #059669;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+      --gold-600: #d97706;
+      --gold-500: #f59e0b;
+      --gold-200: #fde68a;
+      --gold-50: #fffbeb;
+      --red-600: #dc2626;
+      --red-50: #fef2f2;
+      --slate-800: #1e293b;
+      --slate-600: #475569;
+      --slate-200: #e2e8f0;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f8fafc;
+      background-image: radial-gradient(circle at 20px 20px, rgba(6, 95, 70, 0.06) 2px, transparent 0);
+      background-size: 40px 40px;
+      color: var(--slate-800);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .game-wrapper {
+      width: 100%;
+      max-width: 780px;
+      background: var(--white);
+      border-radius: 24px;
+      box-shadow: 0 20px 45px rgba(4, 47, 46, 0.12);
+      border: 2px solid rgba(217, 119, 6, 0.35);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .top-banner {
+      background: linear-gradient(135deg, var(--emerald-900), var(--emerald-700));
+      color: var(--white);
+      padding: 20px 24px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold-500);
+      position: relative;
+    }
+
+    .top-banner h1 {
+      font-family: 'Amiri', serif;
+      font-size: 1.9rem;
+      color: var(--gold-200);
+      margin-bottom: 4px;
+    }
+
+    .top-banner p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    .sound-toggle {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: var(--white);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .sound-toggle:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .stages-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 14px 20px;
+      background: var(--emerald-50);
+      border-bottom: 1px solid var(--emerald-100);
+    }
+
+    .stage-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--white);
+      color: var(--slate-600);
+      border: 1.5px solid var(--slate-200);
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .stage-pill.active {
+      background: var(--emerald-700);
+      color: var(--white);
+      border-color: var(--gold-500);
+      box-shadow: 0 4px 12px rgba(6, 95, 70, 0.2);
+    }
+
+    .stage-pill.completed {
+      background: var(--gold-50);
+      color: var(--emerald-800);
+      border-color: var(--gold-500);
+    }
+
+    .hud-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 24px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--slate-200);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .hud-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-50);
+      color: var(--gold-600);
+      padding: 5px 14px;
+      border-radius: 99px;
+      border: 1px solid var(--gold-200);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--slate-200);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald-600), var(--gold-500));
+      transition: width 0.4s ease;
+    }
+
+    .screen {
+      display: none;
+      padding: 28px 24px;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .intro-card {
+      text-align: center;
+    }
+
+    .intro-icon {
+      font-size: 3.5rem;
+      margin-bottom: 10px;
+    }
+
+    .intro-card h2 {
+      font-size: 1.45rem;
+      color: var(--emerald-800);
+      margin-bottom: 10px;
+    }
+
+    .intro-card p {
+      color: var(--slate-600);
+      line-height: 1.7;
+      max-width: 580px;
+      margin: 0 auto 20px;
+    }
+
+    .stages-preview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+      text-align: right;
+    }
+
+    .preview-box {
+      background: var(--emerald-50);
+      border: 1px solid var(--emerald-100);
+      border-right: 4px solid var(--gold-500);
+      padding: 14px;
+      border-radius: 12px;
+    }
+
+    .preview-box h3 {
+      font-size: 0.95rem;
+      color: var(--emerald-800);
+      margin-bottom: 4px;
+    }
+
+    .preview-box span {
+      font-size: 0.83rem;
+      color: var(--slate-600);
+    }
+
+    .interstitial-box {
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    .interstitial-badge {
+      display: inline-block;
+      background: var(--gold-500);
+      color: var(--white);
+      font-weight: 800;
+      padding: 6px 18px;
+      border-radius: 99px;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .interstitial-box h2 {
+      font-family: 'Amiri', serif;
+      font-size: 1.85rem;
+      color: var(--emerald-800);
+      margin-bottom: 10px;
+    }
+
+    .interstitial-box p {
+      color: var(--slate-600);
+      margin-bottom: 24px;
+      font-size: 1rem;
+    }
+
+    .question-header {
+      margin-bottom: 20px;
+    }
+
+    .stage-tag {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--emerald-700);
+      background: var(--emerald-100);
+      padding: 4px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--slate-800);
+      line-height: 1.6;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      text-align: right;
+      background: var(--white);
+      border: 2px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--slate-800);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--emerald-600);
+      background: var(--emerald-50);
+      transform: translateX(-4px);
+    }
+
+    .option-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--slate-200);
+      color: var(--slate-800);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .option-btn:hover:not(:disabled) .option-letter {
+      background: var(--emerald-700);
+      color: var(--white);
+    }
+
+    .option-btn.correct {
+      background: var(--emerald-50);
+      border-color: var(--emerald-600);
+      color: var(--emerald-900);
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--emerald-600);
+      color: var(--white);
+    }
+
+    .option-btn.wrong {
+      background: var(--red-50);
+      border-color: var(--red-600);
+      color: var(--red-600);
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--red-600);
+      color: var(--white);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .feedback-box {
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      display: none;
+      line-height: 1.65;
+      font-size: 0.95rem;
+    }
+
+    .feedback-box.show {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .feedback-box.is-correct {
+      background: var(--emerald-50);
+      border: 1.5px solid var(--emerald-600);
+      color: var(--emerald-900);
+    }
+
+    .feedback-box.is-wrong {
+      background: var(--red-50);
+      border: 1.5px solid var(--red-600);
+      color: #7f1d1d;
+    }
+
+    .next-wrap {
+      margin-top: 20px;
+      text-align: left;
+      display: none;
+    }
+
+    .next-wrap.show {
+      display: block;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--emerald-700), var(--emerald-800));
+      color: var(--white);
+      border: 2px solid var(--gold-500);
+      padding: 13px 32px;
+      border-radius: 14px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(6, 78, 59, 0.22);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(6, 78, 59, 0.28);
+    }
+
+    .certificate {
+      border: 3px double var(--gold-600);
+      border-radius: 20px;
+      padding: 28px 20px;
+      text-align: center;
+      background: linear-gradient(180deg, var(--gold-50) 0%, var(--white) 45%);
+    }
+
+    .cert-medal {
+      font-size: 3.8rem;
+      margin-bottom: 8px;
+    }
+
+    .cert-title {
+      font-family: 'Amiri', serif;
+      font-size: 2rem;
+      color: var(--emerald-800);
+      margin-bottom: 6px;
+    }
+
+    .cert-rank {
+      display: inline-block;
+      background: var(--emerald-700);
+      color: var(--gold-200);
+      padding: 6px 20px;
+      border-radius: 99px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+    }
+
+    .score-summary {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border: 1.5px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 12px 20px;
+      min-width: 130px;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 1.4rem;
+      color: var(--emerald-700);
+    }
+
+    .stat-card span {
+      font-size: 0.85rem;
+      color: var(--slate-600);
+    }
+
+    .stage-breakdown {
+      text-align: right;
+      background: var(--emerald-50);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 22px;
+    }
+
+    .stage-breakdown h4 {
+      color: var(--emerald-800);
+      margin-bottom: 10px;
+      font-size: 0.98rem;
+    }
+
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(6, 95, 70, 0.2);
+      font-size: 0.92rem;
+    }
+
+    .breakdown-row:last-child {
+      border-bottom: none;
+    }
+
+    @media (max-width: 600px) {
+      .stages-bar {
+        grid-template-columns: 1fr;
+      }
+      .top-banner h1 {
+        font-size: 1.55rem;
+      }
+      .question-text {
+        font-size: 1.12rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="game-wrapper">
+  <div class="top-banner">
+    <button class="sound-toggle" id="soundBtn" title="تشغيل / كتم الصوت">🔊</button>
+    <h1>اختبار الأسبوع في علم التجويد</h1>
+    <p>تحدٍّ تفاعلي من 3 مراحل لإتقان مبادئ التلاوة الصحيحة</p>
+  </div>
+
+  <div class="stages-bar">
+    <div class="stage-pill" id="pill-1">1️⃣ تعريف قواعد التجويد</div>
+    <div class="stage-pill" id="pill-2">2️⃣ أهداف دراسة التجويد</div>
+    <div class="stage-pill" id="pill-3">3️⃣ مراتب القراءة</div>
+  </div>
+
+  <div class="hud-bar" id="hudBar" style="display: none;">
+    <div>السؤال <span id="qCounter">1</span> من <span id="qTotal">11</span></div>
+    <div class="hud-badge">⭐ النقاط: <span id="scoreDisplay">0</span></div>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="screen active" id="introScreen">
+    <div class="intro-card">
+      <div class="intro-icon">📖</div>
+      <h2>مرحبًا بك في رحلة إتقان التجويد</h2>
+      <p>يتكوّن هذا الاختبار من <strong>11 سؤالًا</strong> موزّعة على <strong>ثلاث مراحل تعليمية</strong>. أجب بدقة واجمع النقاط للحصول على شهادة الإتقان في نهاية التحدي.</p>
+
+      <div class="stages-preview">
+        <div class="preview-box">
+          <h3>المرحلة الأولى (4 أسئلة)</h3>
+          <span>تعريف علم التجويد لغةً واصطلاحًا، وحكمه والهدف منه.</span>
+        </div>
+        <div class="preview-box">
+          <h3>المرحلة الثانية (3 أسئلة)</h3>
+          <span>أهداف دراسة التجويد، أجره، وأثره في تدبر القرآن.</span>
+        </div>
+        <div class="preview-box">
+          <h3>المرحلة الثالثة (4 أسئلة)</h3>
+          <span>مراتب القراءة: التحقيق، التدوير، والحدر.</span>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="startGame()">ابدأ التحدي الآن 🚀</button>
+    </div>
+  </div>
+
+  <div class="screen" id="stageScreen">
+    <div class="interstitial-box">
+      <div class="interstitial-badge" id="stageBadge">المرحلة الأولى</div>
+      <h2 id="stageTitle">أولًا: تعريف قواعد التجويد</h2>
+      <p id="stageDesc">اختبر معرفتك بالمفاهيم الأساسية لعلم التجويد وحكم تعلمه.</p>
+      <button class="btn-primary" onclick="beginStageQuestions()">انطلق إلى الأسئلة ⬅️</button>
+    </div>
+  </div>
+
+  <div class="screen" id="quizScreen">
+    <div class="question-header">
+      <span class="stage-tag" id="questionStageLabel">المرحلة الأولى: تعريف قواعد التجويد</span>
+      <div class="question-text" id="questionText"></div>
+    </div>
+
+    <div class="options-grid" id="optionsContainer"></div>
+
+    <div class="feedback-box" id="feedbackBox"></div>
+
+    <div class="next-wrap" id="nextWrap">
+      <button class="btn-primary" id="nextBtn" onclick="handleNext()">السؤال التالي ⬅️</button>
+    </div>
+  </div>
+
+  <div class="screen" id="resultScreen">
+    <div class="certificate">
+      <div class="cert-medal" id="certMedal">🏆</div>
+      <div class="cert-title">شهادة إتمام اختبار التجويد</div>
+      <div class="cert-rank" id="certRank">قارئ متقن</div>
+
+      <div class="score-summary">
+        <div class="stat-card">
+          <strong id="finalScore">110</strong>
+          <span>مجموع النقاط</span>
+        </div>
+        <div class="stat-card">
+          <strong id="finalCorrect">11 / 11</strong>
+          <span>الإجابات الصحيحة</span>
+        </div>
+        <div class="stat-card">
+          <strong id="finalPercent">100%</strong>
+          <span>نسبة الإتقان</span>
+        </div>
+      </div>
+
+      <div class="stage-breakdown">
+        <h4>📊 ملخص أدائك في المراحل الثلاث:</h4>
+        <div class="breakdown-row">
+          <span>المرحلة 1: تعريف قواعد التجويد</span>
+          <strong id="s1Result">0 / 4</strong>
+        </div>
+        <div class="breakdown-row">
+          <span>المرحلة 2: أهداف دراسة التجويد</span>
+          <strong id="s2Result">0 / 3</strong>
+        </div>
+        <div class="breakdown-row">
+          <span>المرحلة 3: مراتب القراءة</span>
+          <strong id="s3Result">0 / 4</strong>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="restartGame()">إعادة الاختبار 🔄</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const stagesInfo = {
+    1: {
+      badge: "المرحلة الأولى من 3",
+      title: "أولًا: تعريف قواعد التجويد",
+      desc: "تتناول هذه المرحلة مفهوم التجويد لغةً واصطلاحًا، وحكم تعلمه والغاية منه (4 أسئلة)."
+    },
+    2: {
+      badge: "المرحلة الثانية من 3",
+      title: "ثانيًا: أهداف دراسة التجويد",
+      desc: "تتناول هذه المرحلة فوائد تعلم التجويد وأجره العظيم ودوره في تدبر الآيات (3 أسئلة)."
+    },
+    3: {
+      badge: "المرحلة الثالثة من 3",
+      title: "ثالثًا: مراتب القراءة",
+      desc: "تتناول هذه المرحلة مراتب تلاوة القرآن الكريم: التحقيق والتدوير والحدر (4 أسئلة)."
+    }
+  };
+
+  const questions = [
+    {
+      stage: 1,
+      stageName: "المرحلة 1: تعريف قواعد التجويد",
+      q: "1. ما المقصود بعلم التجويد؟",
+      options: [
+        "علم يدرس معاني القرآن",
+        "علم يُعرف به كيفية نطق القرآن نطقًا صحيحًا",
+        "علم يختص بترجمة القرآن",
+        "علم خاص بالتفسير"
+      ],
+      correct: 1,
+      explanation: "أحسنت! علم التجويد هو العلم الذي يُعنى بإعطاء كل حرف حقه ومستحقه لنطق كلمات القرآن نطقًا صحيحًا."
+    },
+    {
+      stage: 1,
+      stageName: "المرحلة 1: تعريف قواعد التجويد",
+      q: "2. ما معنى التجويد في اللغة؟",
+      options: [
+        "التحسين والإتقان",
+        "القراءة السريعة",
+        "التكرار",
+        "الترتيب"
+      ],
+      correct: 0,
+      explanation: "صحيح! التجويد في اللغة مصدر (جَوَّدَ) أي حسَّن وأتقن."
+    },
+    {
+      stage: 1,
+      stageName: "المرحلة 1: تعريف قواعد التجويد",
+      q: "3. ما حكم تعلم التجويد؟",
+      options: [
+        "سنة فقط",
+        "مستحب وليس ضروري",
+        "واجب على كل مسلم يقرأ القرآن",
+        "خاص بالقراء فقط"
+      ],
+      correct: 2,
+      explanation: "إجابة موفقة! تطبيق التجويد العملي الذي يصون اللسان عن الخطأ في القرآن واجب على كل قارئ."
+    },
+    {
+      stage: 1,
+      stageName: "المرحلة 1: تعريف قواعد التجويد",
+      q: "4. ما الهدف من تعلم التجويد؟",
+      options: [
+        "معرفة مخارج الحروف فقط",
+        "تحسين الصوت فقط",
+        "قراءة القرآن كما أُنزل وحفظ اللسان من الخطأ",
+        "حفظ القرآن فقط"
+      ],
+      correct: 2,
+      explanation: "ممتاز! الغاية الأساسية هي صون اللسان عن اللحن وقراءة كتاب الله كما أُنزل على النبي ﷺ."
+    },
+    {
+      stage: 2,
+      stageName: "المرحلة 2: أهداف دراسة التجويد",
+      q: "5. من فوائد تعلم التجويد:",
+      options: [
+        "تصحيح النطق في تلاوة القرآن",
+        "فهم اللغة العربية",
+        "تعلم الشعر",
+        "حفظ التاريخ الإسلامي"
+      ],
+      correct: 0,
+      explanation: "رائع! تصحيح النطق وإخراج الحروف من مخارجها الصحيحة من أبرز ثمرات التجويد."
+    },
+    {
+      stage: 2,
+      stageName: "المرحلة 2: أهداف دراسة التجويد",
+      q: "6. ما الأجر المترتب على إتقان التجويد؟",
+      options: [
+        "لا أجر فيه",
+        "أجر كبير لأن الله يحب من يقرأ كتابه كما أُنزل",
+        "أجر قليل",
+        "خاص بالأئمة فقط"
+      ],
+      correct: 1,
+      explanation: "بارك الله فيك! الماهر بالقرآن مع السفرة الكرام البررة، ولله محبة عظيمة لمن يتقن تلاوة كتابه."
+    },
+    {
+      stage: 2,
+      stageName: "المرحلة 2: أهداف دراسة التجويد",
+      q: "7. كيف يساعد التجويد في تدبر القرآن؟",
+      options: [
+        "يُوضح النطق والمعنى الصحيح للكلمات",
+        "يُسرع في القراءة فقط",
+        "يُسهل الحفظ فقط",
+        "لا علاقة له بالتدبر"
+      ],
+      correct: 0,
+      explanation: "صحيح! وضوح مخارج الحروف ومراعاة الوقف والابتداء يبرز المعنى الدقيق ويعين على التدبر."
+    },
+    {
+      stage: 3,
+      stageName: "المرحلة 3: مراتب القراءة",
+      q: "8. كم عدد مراتب القراءة؟",
+      options: [
+        "مرتبتان",
+        "ثلاث",
+        "أربع",
+        "خمس"
+      ],
+      correct: 1,
+      explanation: "أحسنت! مراتب القراءة ثلاث: التحقيق، التدوير، والحدر (والترتيل صفة تشملها جميعًا)."
+    },
+    {
+      stage: 3,
+      stageName: "المرحلة 3: مراتب القراءة",
+      q: "9. ما المقصود بمرتبة التحقيق؟",
+      options: [
+        "القراءة بسرعة",
+        "القراءة ببطء وتأنٍ مع مراعاة الأحكام",
+        "القراءة دون تطبيق الأحكام",
+        "القراءة باللحن"
+      ],
+      correct: 1,
+      explanation: "إجابة دقيقة! التحقيق هو إعطاء كل حرف حقه بتؤدة واطمئنان، ويُستحب في مقام التعليم والتدريب."
+    },
+    {
+      stage: 3,
+      stageName: "المرحلة 3: مراتب القراءة",
+      q: "10. أي مرتبة تكون بين الترتيل والحدر؟",
+      options: [
+        "التدوير",
+        "التحقيق",
+        "الترتيل"
+      ],
+      correct: 0,
+      explanation: "ممتاز! التدوير هو التوسط بين البطء (التحقيق/الترتيل) والسرعة (الحدر) مع مراعاة الأحكام."
+    },
+    {
+      stage: 3,
+      stageName: "المرحلة 3: مراتب القراءة",
+      q: "11. ما المقصود بالحدر؟",
+      options: [
+        "القراءة السريعة مع مراعاة الأحكام",
+        "القراءة المتقطعة",
+        "القراءة دون أحكام",
+        "القراءة بصوت منخفض"
+      ],
+      correct: 0,
+      explanation: "أحسنت! الحدر هو إدراج القراءة وسرعتها مع المحافظة التامة على أحكام التجويد ومخارج الحروف."
+    }
+  ];
+
+  const letters = ["أ", "ب", "ج", "د"];
+  let currentIndex = 0;
+  let score = 0;
+  let correctCount = 0;
+  let stageScores = { 1: 0, 2: 0, 3: 0 };
+  let lastStageShown = 0;
+  let soundEnabled = true;
+
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  function playTone(type) {
+    if (!soundEnabled) return;
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    const now = audioCtx.currentTime;
+    if (type === 'correct') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.1);
+      osc.frequency.setValueAtTime(783.99, now + 0.2);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+      osc.start(now);
+      osc.stop(now + 0.45);
+    } else if (type === 'wrong') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.linearRampToValueAtTime(165, now + 0.28);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+      osc.start(now);
+      osc.stop(now + 0.32);
+    } else if (type === 'win') {
+      osc.type = 'sine';
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        osc.frequency.setValueAtTime(freq, now + i * 0.12);
+      });
+      gain.gain.setValueAtTime(0.2, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+      osc.start(now);
+      osc.stop(now + 0.7);
+    }
+  }
+
+  document.getElementById("soundBtn").addEventListener("click", function () {
+    soundEnabled = !soundEnabled;
+    this.textContent = soundEnabled ? "🔊" : "🔇";
+  });
+
+  function showScreen(screenId) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById(screenId).classList.add("active");
+  }
+
+  function updateStagePills(activeStage) {
+    for (let s = 1; s <= 3; s++) {
+      const pill = document.getElementById(`pill-${s}`);
+      pill.classList.remove("active", "completed");
+      if (s < activeStage) pill.classList.add("completed");
+      else if (s === activeStage) pill.classList.add("active");
+    }
+  }
+
+  function startGame() {
+    currentIndex = 0;
+    score = 0;
+    correctCount = 0;
+    stageScores = { 1: 0, 2: 0, 3: 0 };
+    lastStageShown = 0;
+    document.getElementById("scoreDisplay").textContent = "0";
+    document.getElementById("qTotal").textContent = questions.length;
+    checkStageOrQuestion();
+  }
+
+  function checkStageOrQuestion() {
+    const qObj = questions[currentIndex];
+    updateStagePills(qObj.stage);
+
+    if (qObj.stage !== lastStageShown) {
+      lastStageShown = qObj.stage;
+      document.getElementById("hudBar").style.display = "none";
+      const info = stagesInfo[qObj.stage];
+      document.getElementById("stageBadge").textContent = info.badge;
+      document.getElementById("stageTitle").textContent = info.title;
+      document.getElementById("stageDesc").textContent = info.desc;
+      showScreen("stageScreen");
+    } else {
+      renderQuestion();
+    }
+  }
+
+  function beginStageQuestions() {
+    document.getElementById("hudBar").style.display = "flex";
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    showScreen("quizScreen");
+    const qObj = questions[currentIndex];
+
+    document.getElementById("qCounter").textContent = currentIndex + 1;
+    document.getElementById("progressFill").style.width = `${(currentIndex / questions.length) * 100}%`;
+    document.getElementById("questionStageLabel").textContent = qObj.stageName;
+    document.getElementById("questionText").textContent = qObj.q;
+
+    const optionsContainer = document.getElementById("optionsContainer");
+    optionsContainer.innerHTML = "";
+
+    const feedbackBox = document.getElementById("feedbackBox");
+    feedbackBox.className = "feedback-box";
+    feedbackBox.innerHTML = "";
+
+    const nextWrap = document.getElementById("nextWrap");
+    nextWrap.classList.remove("show");
+
+    qObj.options.forEach((optText, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "option-btn";
+      btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${optText}</span>`;
+      btn.onclick = () => selectAnswer(idx, btn);
+      optionsContainer.appendChild(btn);
+    });
+  }
+
+  function selectAnswer(selectedIdx, clickedBtn) {
+    const qObj = questions[currentIndex];
+    const allBtns = document.querySelectorAll(".option-btn");
+    allBtns.forEach(b => (b.disabled = true));
+
+    const feedbackBox = document.getElementById("feedbackBox");
+    const isRight = selectedIdx === qObj.correct;
+
+    if (isRight) {
+      clickedBtn.classList.add("correct");
+      score += 10;
+      correctCount++;
+      stageScores[qObj.stage]++;
+      document.getElementById("scoreDisplay").textContent = score;
+      feedbackBox.className = "feedback-box show is-correct";
+      feedbackBox.innerHTML = `✅ <strong>إجابة صحيحة!</strong> ${qObj.explanation}`;
+      playTone("correct");
+    } else {
+      clickedBtn.classList.add("wrong");
+      allBtns[qObj.correct].classList.add("correct");
+      feedbackBox.className = "feedback-box show is-wrong";
+      feedbackBox.innerHTML = `❌ <strong>إجابة غير صحيحة.</strong> الإجابة الصحيحة هي: <strong>(${letters[qObj.correct]}) ${qObj.options[qObj.correct]}</strong>.<br>${qObj.explanation}`;
+      playTone("wrong");
+    }
+
+    document.getElementById("progressFill").style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
+
+    const nextBtn = document.getElementById("nextBtn");
+    nextBtn.textContent = currentIndex === questions.length - 1 ? "عرض النتيجة النهائية 🏆" : "السؤال التالي ⬅️";
+    document.getElementById("nextWrap").classList.add("show");
+  }
+
+  function handleNext() {
+    currentIndex++;
+    if (currentIndex < questions.length) {
+      checkStageOrQuestion();
+    } else {
+      showFinalResults();
+    }
+  }
+
+  function showFinalResults() {
+    document.getElementById("hudBar").style.display = "none";
+    for (let s = 1; s <= 3; s++) {
+      document.getElementById(`pill-${s}`).classList.remove("active");
+      document.getElementById(`pill-${s}`).classList.add("completed");
+    }
+
+    const percent = Math.round((correctCount / questions.length) * 100);
+    document.getElementById("finalScore").textContent = score;
+    document.getElementById("finalCorrect").textContent = `${correctCount} / ${questions.length}`;
+    document.getElementById("finalPercent").textContent = `${percent}%`;
+
+    document.getElementById("s1Result").textContent = `${stageScores[1]} / 4`;
+    document.getElementById("s2Result").textContent = `${stageScores[2]} / 3`;
+    document.getElementById("s3Result").textContent = `${stageScores[3]} / 4`;
+
+    let rank = "";
+    let medal = "";
+    if (percent === 100) {
+      rank = "ماهر متقن لعلم التجويد (درجة كاملة)";
+      medal = "👑";
+    } else if (percent >= 80) {
+      rank = "قارئ متميز جدًا";
+      medal = "🏆";
+    } else if (percent >= 60) {
+      rank = "قارئ مجتهد - أحسنت";
+      medal = "🥈";
+    } else {
+      rank = "بداية طيبة - واصل المراجعة";
+      medal = "📖";
+    }
+
+    document.getElementById("certRank").textContent = rank;
+    document.getElementById("certMedal").textContent = medal;
+    playTone("win");
+    showScreen("resultScreen");
+  }
+
+  function restartGame() {
+    startGame();
+  }
+</script>
+
+</body>
+</html>
