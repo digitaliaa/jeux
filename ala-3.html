@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تدبر سورة الأعلى - المرحلة الثالثة: شرح الآيات (11 - 19)</title>
+</head>
+<body style="margin:0; padding:10px; background:transparent; font-family: Tahoma, sans-serif;">
+  <div style="background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); border: 3px solid #ef6c00; border-radius: 22px; padding: 18px; text-align: center; max-width: 760px; margin: 0 auto;">
+    <div style="background: #ef6c00; color: white; padding: 12px 18px; border-radius: 15px; margin-bottom: 14px;">
+      <h2 style="margin: 0; font-size: 21px; color: #fff;">🌅 تدبر سورة الأعلى (3): شرح الآيات (11 - 19)</h2>
+      <p style="margin: 4px 0 0; font-size: 14px; color: #fff3e0;">تدبّر ختام سورة الأعلى واجمع 8 نجوم ذهبية!</p>
+    </div>
+
+    <div id="al3-start-area" style="padding: 15px 10px;">
+      <div id="al3-cover-art" style="max-width: 300px; height: 145px; margin: 0 auto 14px; border-radius: 16px; overflow: hidden; border: 3px solid #ffb74d; background: #fff;"></div>
+      <p style="font-size: 18px; color: #e65100; font-weight: bold; margin-bottom: 16px;">هل أنت مستعد لفهم معاني الآيات من 11 إلى 19 وختام سورة الأعلى؟</p>
+      <button type="button" id="al3-start-btn" style="background: #2e7d32; color: white; border: none; padding: 15px 36px; font-size: 20px; font-weight: bold; border-radius: 30px; cursor: pointer;">🚀 ابدأ المرحلة الثالثة</button>
+    </div>
+
+    <div id="al3-play-wrapper" style="display: none;">
+      <div style="display: flex; justify-content: space-between; background: #ffffff; padding: 9px 15px; border-radius: 12px; margin-bottom: 14px; font-weight: bold; border: 2px solid #ffb74d;">
+        <span id="al3-progress" style="color: #e65100;">السؤال: 1 / 8</span>
+        <span id="al3-score" style="color: #2e7d32;">النقاط: 0 ⭐</span>
+      </div>
+
+      <div id="al3-quiz-area">
+        <div id="al3-scene-box" style="max-width: 310px; height: 145px; margin: 0 auto 12px; border-radius: 16px; overflow: hidden; border: 3px solid #ffffff; background: #ffffff;"></div>
+        <h3 id="al3-question" style="font-size: 19px; color: #bf360c; margin: 4px 0 14px; line-height: 1.5;"></h3>
+        <div id="al3-options" style="display: grid; grid-template-columns: 1fr; gap: 10px; max-width: 540px; margin: 0 auto;"></div>
+        <div id="al3-feedback" style="margin-top: 12px; font-size: 16px; font-weight: bold; padding: 9px; border-radius: 10px; line-height: 1.5;"></div>
+        <button type="button" id="al3-next-btn" style="display: none; margin: 12px auto 0; background: #ef6c00; color: white; border: none; padding: 12px 30px; font-size: 18px; font-weight: bold; border-radius: 25px; cursor: pointer;">السؤال التالي ⬅️</button>
+      </div>
+
+      <div id="al3-result-area" style="display: none; padding: 20px;">
+        <div style="font-size: 65px; margin-bottom: 10px;">🏆</div>
+        <h3 style="font-size: 24px; color: #e65100;">ما شاء الله! أتممت تدبر سورة الأعلى كاملة!</h3>
+        <p id="al3-final-score" style="font-size: 20px; font-weight: bold; color: #2e7d32; margin-bottom: 20px;"></p>
+        <button type="button" id="al3-restart-btn" style="background: #2e7d32; color: white; border: none; padding: 14px 32px; font-size: 18px; font-weight: bold; border-radius: 25px; cursor: pointer;">🔄 أعد المرحلة الثالثة</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    var rawAla3 = "away|مَن هو «الْأَشْقَى» في قوله تعالى: ﴿وَيَتَجَنَّبُهَا الْأَشْقَى﴾؟|🚫 الذي يبتعد عن الذكر والموعظة ولا يريد طاعة الله|🕌 الذي يحافظ على الصلاة|🤝 الذي يساعد الفقراء|0|أحسنت! الأشقى هو الكافر العاصي الذي يبتعد عن طاعة الله.||fire|ما جزاء الأشقى في قوله تعالى: ﴿الَّذِي يَصْلَى النَّارَ الْكُبْرَىٰ * ثُمَّ لَا يَمُوتُ فِيهَا وَلَا يَحْيَىٰ﴾؟|🔥 يدخل النار الشديدة فلا يموت فيها فيرتاح ولا يعيش حياة سعيدة|🌴 يدخل جنة النعيم|👑 يصبح ملكاً عظيماً|0|صحيح! هذا جزاء من أعرض عن طاعة الله وعصاه.||heart|مَن الفائز السعيد في قوله تعالى: ﴿قَدْ أَفْلَحَ مَن تَزَكَّىٰ﴾؟|💚 فاز مَن طهّر نفسه بالإيمان والطاعة والأخلاق الحسنة|💰 من جمع أموالاً كثيرة فقط|🏃 من فاز في السباق فقط|0|ممتاز! الفلاح والفوز الحقيقي لمن طهّر قلبه ونفسه بالإيمان.||pray|ماذا يفعل المؤمن المفلح في قوله تعالى: ﴿وَذَكَرَ اسْمَ رَبِّهِ فَصَلَّىٰ﴾؟|🕌 يذكر اسم الله ويصلي له بخشوع|😴 ينام عن الصلاة|🎮 يلعب طوال اليوم|0|رائع! المؤمن يذكر الله كثيراً ويحافظ على صلاته بخشوع.||world|ما الخطأ الذي يقع فيه كثير من الناس في قوله تعالى: ﴿بَلْ تُؤْثِرُونَ الْحَيَاةَ الدُّنْيَا﴾؟|🌍 يفضّلون الدنيا ومتاعها الزائل على الآخرة|📖 يقرؤون القرآن كل يوم|🤲 يدعون الله في السجود|0|بارك الله فيك! كثير من الناس يفضّلون متاع الدنيا الفاني.||jannah|أيهما خير وأبقى للمؤمن في قوله تعالى: ﴿وَالْآخِرَةُ خَيْرٌ وَأَبْقَىٰ﴾؟|🌅 الآخرة ونعيم الجنة خير وأبقى من الدنيا|🚗 ألعاب الدنيا الزائلة|🍬 الحلوى المؤقتة|0|أحسنت! نعيم الآخرة دائم لا ينقطع وهو خير من الدنيا.||books|أين ذُكرت هذه المعاني في قوله تعالى: ﴿إِنَّ هَٰذَا لَفِي الصُّحُفِ الْأُولَىٰ * صُحُفِ إِبْرَاهِيمَ وَمُوسَىٰ﴾؟|📜 في الكتب السماوية السابقة التي أُنزلت على إبراهيم وموسى عليهما السلام|📰 في الجرائد اليومية|🗺️ في كتب الجغرافيا|0|ممتاز! هذه المعاني العظيمة جاءت في الكتب السماوية السابقة أيضاً.||jannah|ما الفكرة العامة للآيات من 11 إلى 19 من سورة الأعلى؟|🌟 الدعوة لطاعة الله وتطهير النفس والتحذير من النار وبيان أن الآخرة خير وأبقى|🚢 طريقة صناعة السفن|⛰️ أسماء الجبال|0|بارك الله فيك! تدعونا الآيات لطاعة الله وتطهير النفس والفوز بالآخرة.";
+    function getAla3Svg(t) {
+      if (t === "fire" || t === "away") return '<svg viewBox="0 0 320 145" width="100%" height="100%"><rect width="320" height="145" fill="#ffebee"/><path d="M120,130 Q110,85 140,65 Q135,90 160,40 Q185,90 180,65 Q210,85 200,130 Z" fill="#ff5722"/><path d="M138,130 Q135,100 160,72 Q185,100 182,130 Z" fill="#ffc107"/><rect y="128" width="320" height="17" fill="#d32f2f"/></svg>';
+      if (t === "heart") return '<svg viewBox="0 0 320 145" width="100%" height="100%"><rect width="320" height="145" fill="#e8f5e9"/><circle cx="160" cy="72" r="52" fill="#c8e6c9"/><path d="M160,106 C122,80 118,50 140,42 C151,38 158,46 160,53 C162,46 169,38 180,42 C202,50 198,80 160,106 Z" fill="#43a047"/><polygon points="160,18 164,28 175,28 166,34 169,44 160,38 151,44 154,34 145,28 156,28" fill="#ffd54f"/></svg>';
+      if (t === "pray") return '<svg viewBox="0 0 320 145" width="100%" height="100%"><rect width="320" height="145" fill="#e1f5fe"/><circle cx="265" cy="30" r="14" fill="#ffd54f"/><rect x="115" y="65" width="90" height="60" fill="#ffffff" stroke="#0288d1" stroke-width="2"/><path d="M115,65 Q160,25 205,65 Z" fill="#0288d1"/><rect x="85" y="42" width="14" height="83" fill="#b3e5fc"/><polygon points="82,42 92,24 102,42" fill="#0288d1"/><rect y="125" width="320" height="20" fill="#81c784"/></svg>';
+      if (t === "books") return '<svg viewBox="0 0 320 145" width="100%" height="100%"><rect width="320" height="145" fill="#fff8e1"/><rect x="95" y="42" width="130" height="72" rx="10" fill="#ffffff" stroke="#ff8f00" stroke-width="3"/><line x1="160" y1="42" x2="160" y2="114" stroke="#ff8f00" stroke-width="3"/><rect x="110" y="60" width="38" height="8" rx="4" fill="#ffb74d"/><rect x="110" y="76" width="38" height="8" rx="4" fill="#ffe082"/><rect x="172" y="60" width="38" height="8" rx="4" fill="#ffb74d"/><rect x="172" y="76" width="38" height="8" rx="4" fill="#ffe082"/></svg>';
+      return '<svg viewBox="0 0 320 145" width="100%" height="100%"><rect width="320" height="145" fill="#fff3e0"/><circle cx="160" cy="78" r="36" fill="#ffd54f"/><path d="M0,115 Q160,88 320,115 L320,145 L0,145 Z" fill="#81c784"/><path d="M135,145 Q152,115 160,96 Q168,115 185,145 Z" fill="#ffe082"/></svg>';
+    }
+    document.getElementById("al3-cover-art").innerHTML = getAla3Svg("jannah");
+    var ala3List = rawAla3.split("||").map(function(row) { var p = row.split("|"); return { scene: p.shift(), q: p.shift(), o0: p.shift(), o1: p.shift(), o2: p.shift(), ans: parseInt(p.shift(), 10), hint: p.shift() }; });
+    var al3Idx = 0, al3Score = 0, al3Answered = false, sharedAudioCtx = null;
+    function getAudioCtx() { if (!sharedAudioCtx) { var A = window.AudioContext || window.webkitAudioContext; if (A) sharedAudioCtx = new A(); } if (sharedAudioCtx && sharedAudioCtx.state === "suspended") sharedAudioCtx.resume(); return sharedAudioCtx; }
+    function playTone(type) {
+      try {
+        var ctx = getAudioCtx(); if (!ctx) return; var osc = ctx.createOscillator(), gain = ctx.createGain(), now = ctx.currentTime;
+        osc.connect(gain); gain.connect(ctx.destination);
+        if (type === "win") { osc.type = "sine"; osc.frequency.setValueAtTime(523.25, now); osc.frequency.setValueAtTime(659.25, now + 0.1); osc.frequency.setValueAtTime(783.99, now + 0.2); osc.frequency.setValueAtTime(1046.50, now + 0.3); gain.gain.setValueAtTime(0.25, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55); osc.start(now); osc.stop(now + 0.55); }
+        else if (type === "lose") { osc.type = "triangle"; osc.frequency.setValueAtTime(240, now); osc.frequency.setValueAtTime(175, now + 0.18); gain.gain.setValueAtTime(0.25, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45); osc.start(now); osc.stop(now + 0.45); }
+        else { osc.type = "sine"; osc.frequency.setValueAtTime(440, now); gain.gain.setValueAtTime(0.15, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15); osc.start(now); osc.stop(now + 0.15); }
+      } catch (e) {}
+    }
+    document.getElementById("al3-start-btn").addEventListener("click", function() { playTone("click"); document.getElementById("al3-start-area").style.display = "none"; document.getElementById("al3-play-wrapper").style.display = "block"; al3Load(); });
+    function al3Load() {
+      al3Answered = false; document.getElementById("al3-feedback").innerHTML = ""; document.getElementById("al3-feedback").style.background = "transparent"; document.getElementById("al3-next-btn").style.display = "none";
+      var cur = ala3List.slice(al3Idx, al3Idx + 1).pop();
+      document.getElementById("al3-progress").innerHTML = "السؤال: " + (al3Idx + 1) + " / " + ala3List.length;
+      document.getElementById("al3-scene-box").innerHTML = getAla3Svg(cur.scene);
+      document.getElementById("al3-question").innerHTML = cur.q;
+      var optBox = document.getElementById("al3-options"); optBox.innerHTML = "";
+      new Array(cur.o0, cur.o1, cur.o2).forEach(function(optText, idx) {
+        var btn = document.createElement("button"); btn.type = "button"; btn.innerHTML = optText; btn.dataset.idx = idx;
+        btn.style.cssText = "background:#ffffff; border:2px solid #ffb74d; border-radius:15px; padding:13px 18px; font-size:18px; font-weight:bold; color:#bf360c; cursor:pointer;";
+        btn.addEventListener("click", function() { al3Check(idx, btn, cur); });
+        optBox.appendChild(btn);
+      });
+    }
+    function al3Check(chosenIdx, btn, cur) {
+      if (al3Answered) return; al3Answered = true;
+      var btns = document.getElementById("al3-options").querySelectorAll("button"), fb = document.getElementById("al3-feedback");
+      if (chosenIdx === cur.ans) {
+        al3Score++; playTone("win"); document.getElementById("al3-score").innerHTML = "النقاط: " + al3Score + " ⭐";
+        btn.style.background = "#c8e6c9"; btn.style.borderColor = "#2e7d32"; fb.innerHTML = "🎉 " + cur.hint; fb.style.background = "#e8f5e9"; fb.style.color = "#1b5e20";
+      } else {
+        playTone("lose"); btn.style.background = "#ffcdd2"; btn.style.borderColor = "#c62828";
+        btns.forEach(function(b) { if (parseInt(b.dataset.idx, 10) === cur.ans) { b.style.background = "#c8e6c9"; b.style.borderColor = "#2e7d32"; } });
+        var correctTxt = (cur.ans === 0) ? cur.o0 : ((cur.ans === 1) ? cur.o1 : cur.o2);
+        fb.innerHTML = "❌ إجابة خاطئة! الإجابة الصحيحة: " + correctTxt; fb.style.background = "#ffebee"; fb.style.color = "#c62828";
+      }
+      var next = document.getElementById("al3-next-btn"); next.style.display = "inline-block";
+      next.innerHTML = (al3Idx === ala3List.length - 1) ? "عرض النتيجة النهائية 🏆" : "السؤال التالي ⬅️";
+    }
+    document.getElementById("al3-next-btn").addEventListener("click", function() {
+      playTone("click"); al3Idx++; if (al3Idx < ala3List.length) al3Load();
+      else { document.getElementById("al3-quiz-area").style.display = "none"; document.getElementById("al3-result-area").style.display = "block"; document.getElementById("al3-final-score").innerHTML = "لقد حصلت على " + al3Score + " من " + ala3List.length + " نجوم! ⭐"; playTone("win"); }
+    });
+    document.getElementById("al3-restart-btn").addEventListener("click", function() { playTone("click"); al3Idx = 0; al3Score = 0; document.getElementById("al3-score").innerHTML = "النقاط: 0 ⭐"; document.getElementById("al3-result-area").style.display = "none"; document.getElementById("al3-quiz-area").style.display = "block"; al3Load(); });
+  </script>
+</body>
+</html>
