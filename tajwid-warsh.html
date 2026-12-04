@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رحلة إتقان التجويد والإمام ورش - لعبة تعليمية تفاعلية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --emerald-950: #022c22;
+      --emerald-900: #064e3b;
+      --emerald-800: #065f46;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+      --gold-700: #b45309;
+      --gold-600: #d97706;
+      --gold-500: #f59e0b;
+      --gold-200: #fde68a;
+      --gold-50: #fffbeb;
+      --red-600: #dc2626;
+      --red-50: #fef2f2;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-200: #e2e8f0;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f4f7f5;
+      background-image: radial-gradient(circle at 24px 24px, rgba(6, 95, 70, 0.07) 2px, transparent 0);
+      background-size: 48px 48px;
+      color: var(--slate-900);
+      min-height: 100vh;
+      padding: 18px 12px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 900px;
+      background: var(--white);
+      border-radius: 26px;
+      box-shadow: 0 22px 50px rgba(2, 44, 34, 0.14);
+      border: 2px solid rgba(217, 119, 6, 0.35);
+      overflow: hidden;
+    }
+
+    /* Header */
+    .hero-header {
+      background: linear-gradient(135deg, var(--emerald-950), var(--emerald-800));
+      color: var(--white);
+      padding: 24px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold-500);
+      position: relative;
+    }
+
+    .basmala {
+      font-family: 'Amiri', serif;
+      font-size: 1.35rem;
+      color: var(--gold-200);
+      margin-bottom: 6px;
+    }
+
+    .hero-header h1 {
+      font-family: 'Amiri', serif;
+      font-size: 2rem;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .hero-header p {
+      font-size: 0.95rem;
+      color: var(--emerald-100);
+    }
+
+    .sound-btn {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .sound-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      background: var(--emerald-50);
+      border-bottom: 2px solid var(--emerald-100);
+    }
+
+    .nav-tab {
+      padding: 14px 16px;
+      border: none;
+      background: transparent;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--slate-600);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.25s ease;
+    }
+
+    .nav-tab.active {
+      color: var(--emerald-900);
+      background: var(--white);
+      border-bottom-color: var(--gold-600);
+    }
+
+    .section-view {
+      display: none;
+      padding: 26px 24px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .section-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Lesson Cards */
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .lesson-card {
+      background: var(--white);
+      border: 1.5px solid var(--slate-200);
+      border-radius: 20px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 20px;
+      align-items: center;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .lesson-card:hover {
+      border-color: var(--emerald-600);
+      transform: translateY(-2px);
+    }
+
+    .visual-box {
+      background: var(--emerald-50);
+      border: 1.5px solid var(--emerald-100);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 170px;
+    }
+
+    .visual-caption {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--emerald-800);
+      text-align: center;
+    }
+
+    .card-content h2 {
+      font-size: 1.25rem;
+      color: var(--emerald-900);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-content p {
+      color: var(--slate-700);
+      line-height: 1.75;
+      margin-bottom: 10px;
+      font-size: 0.96rem;
+    }
+
+    .quote-box {
+      background: var(--gold-50);
+      border-right: 4px solid var(--gold-600);
+      padding: 10px 14px;
+      border-radius: 10px;
+      color: var(--slate-900);
+      font-weight: 700;
+      font-size: 0.94rem;
+      margin-top: 8px;
+    }
+
+    .ranks-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .rank-chip {
+      background: var(--emerald-50);
+      border: 1px solid var(--emerald-100);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    .rank-chip strong {
+      display: block;
+      color: var(--emerald-800);
+      margin-bottom: 2px;
+    }
+
+    .cta-center {
+      text-align: center;
+      margin-top: 26px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--emerald-800), var(--emerald-900));
+      color: var(--white);
+      border: 2px solid var(--gold-500);
+      padding: 13px 30px;
+      border-radius: 14px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(6, 78, 59, 0.22);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(6, 78, 59, 0.3);
+    }
+
+    /* Quiz Mode */
+    .quiz-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--emerald-50);
+      padding: 12px 18px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    .score-pill {
+      background: var(--gold-50);
+      color: var(--gold-700);
+      border: 1px solid var(--gold-200);
+      padding: 4px 14px;
+      border-radius: 99px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--slate-200);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald-600), var(--gold-500));
+      transition: width 0.35s ease;
+    }
+
+    .question-box {
+      background: var(--white);
+      border: 1.5px solid var(--slate-200);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .question-theme {
+      display: inline-block;
+      background: var(--emerald-100);
+      color: var(--emerald-900);
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .question-title {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: right;
+      background: var(--white);
+      border: 2px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--slate-900);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .option-card:hover:not(:disabled) {
+      border-color: var(--emerald-600);
+      background: var(--emerald-50);
+      transform: translateX(-3px);
+    }
+
+    .option-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--slate-200);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .option-card.correct {
+      border-color: var(--emerald-600);
+      background: var(--emerald-50);
+      color: var(--emerald-950);
+    }
+
+    .option-card.correct .option-badge {
+      background: var(--emerald-600);
+      color: var(--white);
+    }
+
+    .option-card.wrong {
+      border-color: var(--red-600);
+      background: var(--red-50);
+      color: var(--red-600);
+    }
+
+    .option-card.wrong .option-badge {
+      background: var(--red-600);
+      color: var(--white);
+    }
+
+    .explanation-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--gold-50);
+      border: 1.5px solid var(--gold-200);
+    }
+
+    .explanation-panel.show {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 14px;
+      align-items: center;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .explanation-text {
+      line-height: 1.7;
+      font-size: 0.95rem;
+      color: var(--slate-900);
+    }
+
+    .next-action {
+      display: none;
+      margin-top: 18px;
+      text-align: left;
+    }
+
+    .next-action.show {
+      display: block;
+    }
+
+    /* Result Box */
+    .result-card {
+      text-align: center;
+      border: 3px double var(--gold-600);
+      border-radius: 22px;
+      padding: 28px 20px;
+      background: linear-gradient(180deg, var(--gold-50), var(--white) 50%);
+    }
+
+    .result-medal {
+      font-size: 3.6rem;
+      margin-bottom: 8px;
+    }
+
+    .result-card h2 {
+      font-family: 'Amiri', serif;
+      font-size: 1.9rem;
+      color: var(--emerald-900);
+      margin-bottom: 8px;
+    }
+
+    .result-rank {
+      display: inline-block;
+      background: var(--emerald-800);
+      color: var(--gold-200);
+      padding: 6px 20px;
+      border-radius: 99px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .result-stats {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .stat-box {
+      background: var(--white);
+      border: 1.5px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 12px 22px;
+      min-width: 130px;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--emerald-800);
+    }
+
+    @media (max-width: 720px) {
+      .lesson-card {
+        grid-template-columns: 1fr;
+      }
+      .ranks-mini-grid {
+        grid-template-columns: 1fr;
+      }
+      .explanation-panel.show {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .explanation-panel svg {
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <header class="hero-header">
+    <button class="sound-btn" id="soundToggle" title="تشغيل / كتم الصوت">🔊</button>
+    <div class="basmala">بسم الله الرحمن الرحيم</div>
+    <h1>مغامرة إتقان قواعد التجويد والإمام ورش</h1>
+    <p>تعلّم بالصور التوضيحية ثم اختبر معلوماتك في لعبة تفاعلية ممتعة</p>
+  </header>
+
+  <nav class="nav-tabs">
+    <button class="nav-tab active" id="tabLearn" onclick="switchTab('learn')">📘 1. البطاقات المصورة للدرس</button>
+    <button class="nav-tab" id="tabQuiz" onclick="switchTab('quiz')">🎮 2. اللعبة التفاعلية</button>
+  </nav>
+
+  <!-- SECTION 1: VISUAL LESSON -->
+  <section class="section-view active" id="learnSection">
+    <div class="lesson-grid">
+
+      <!-- 1. تعريف قواعد التجويد -->
+      <article class="lesson-card">
+        <div class="visual-box">
+          <svg width="150" height="115" viewBox="0 0 150 115" aria-label="تعريف قواعد التجويد">
+            <rect x="15" y="12" width="120" height="86" rx="14" fill="#ffffff" stroke="#065f46" stroke-width="2.5"/>
+            <line x1="75" y1="12" x2="75" y2="98" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3"/>
+            <path d="M28 36 H62 M28 52 H58 M28 68 H64" stroke="#064e3b" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="105" cy="48" r="18" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
+            <path d="M98 48 L103 53 L113 42" fill="none" stroke="#d97706" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="105" y="82" text-anchor="middle" font-family="Cairo, sans-serif" font-size="11" font-weight="700" fill="#065f46">مخرج + صفة</text>
+          </svg>
+          <div class="visual-caption">إخراج الحرف بمخرجه وإعطاؤه صفته</div>
+        </div>
+        <div class="card-content">
+          <h2>📖 تعريف قواعد التجويد</h2>
+          <p>
+            هو العلم الذي يعرّفنا كيف نُخرج الحروف من <strong>مخارجها الصحيحة</strong>، ونعطيها <strong>صفاتها كاملة</strong> من غير زيادة أو نقصان، حتى يُتلى القرآن كما أُنزل على نبينا محمد ﷺ.
+          </p>
+        </div>
+      </article>
+
+      <!-- 2. أهداف تعلم التجويد -->
+      <article class="lesson-
