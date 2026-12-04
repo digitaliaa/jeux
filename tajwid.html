@@ -42,7 +42,7 @@
 
     .app-container {
       width: 100%;
-      max-width: 900px;
+      max-width: 880px;
       margin: 0 auto;
       background: var(--white);
       border-radius: 26px;
@@ -78,156 +78,7 @@
     }
 
     .section-view {
-      padding: 26px 22px;
-    }
-
-    .section-heading {
-      font-family: 'Amiri', serif;
-      font-size: 1.55rem;
-      color: var(--emerald-900);
-      border-right: 4px solid var(--gold-600);
-      padding-right: 12px;
-      margin-bottom: 16px;
-    }
-
-    .cards-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-      background: var(--emerald-50);
-      padding: 10px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--emerald-100);
-    }
-
-    .card-dots {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .dot-btn {
-      border: 1.5px solid var(--emerald-600);
-      background: var(--white);
-      color: var(--emerald-900);
-      padding: 5px 11px;
-      border-radius: 99px;
-      font-family: 'Cairo', Tahoma, Arial, sans-serif;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .dot-btn.active {
-      background: var(--emerald-800);
-      color: var(--white);
-      border-color: var(--emerald-800);
-    }
-
-    .card-step-btns {
-      display: flex;
-      gap: 8px;
-    }
-
-    .btn-small {
-      background: var(--white);
-      color: var(--emerald-900);
-      border: 1.5px solid var(--gold-600);
-      padding: 6px 14px;
-      border-radius: 10px;
-      font-family: 'Cairo', Tahoma, Arial, sans-serif;
-      font-size: 0.88rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .btn-small:hover {
-      background: var(--gold-50);
-    }
-
-    .lesson-card {
-      display: none;
-      background: var(--white);
-      border: 1.5px solid var(--slate-200);
-      border-radius: 20px;
-      padding: 20px;
-      grid-template-columns: 230px 1fr;
-      gap: 20px;
-      align-items: center;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
-      margin-bottom: 28px;
-    }
-
-    .lesson-card.active {
-      display: grid;
-    }
-
-    .visual-box {
-      background: var(--emerald-50);
-      border: 1.5px solid var(--emerald-100);
-      border-radius: 16px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 165px;
-    }
-
-    .visual-caption {
-      margin-top: 8px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--emerald-800);
-      text-align: center;
-    }
-
-    .card-content h2 {
-      font-size: 1.25rem;
-      color: var(--emerald-900);
-      margin-bottom: 10px;
-    }
-
-    .card-content p {
-      color: var(--slate-700);
-      margin-bottom: 10px;
-      font-size: 0.96rem;
-    }
-
-    .quote-box {
-      background: var(--gold-50);
-      border-right: 4px solid var(--gold-600);
-      padding: 10px 14px;
-      border-radius: 10px;
-      color: var(--slate-900);
-      font-weight: 700;
-      font-size: 0.94rem;
-      margin-top: 8px;
-    }
-
-    .ranks-mini-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    .rank-chip {
-      background: var(--emerald-50);
-      border: 1px solid var(--emerald-100);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.88rem;
-      line-height: 1.55;
-    }
-
-    .rank-chip strong {
-      display: block;
-      color: var(--emerald-800);
-      margin-bottom: 2px;
+      padding: 24px 20px;
     }
 
     .quiz-hud {
@@ -239,7 +90,7 @@
       background: var(--emerald-50);
       padding: 12px 18px;
       border-radius: 14px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       font-weight: 700;
     }
 
@@ -257,7 +108,7 @@
       background: var(--slate-200);
       border-radius: 99px;
       overflow: hidden;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .progress-fill {
@@ -356,23 +207,53 @@
       color: var(--white);
     }
 
-    .explanation-panel {
+    /* Carte explicative qui apparait apres la reponse */
+    .reveal-card {
       display: none;
-      margin-top: 18px;
-      padding: 16px;
-      border-radius: 16px;
+      margin-top: 20px;
       background: var(--gold-50);
-      border: 1.5px solid var(--gold-200);
+      border: 2px solid var(--gold-500);
+      border-radius: 18px;
+      padding: 16px;
+      gap: 18px;
+      align-items: center;
     }
 
-    .explanation-panel.show {
-      display: block;
+    .reveal-card.show {
+      display: grid;
+      grid-template-columns: 180px 1fr;
     }
 
-    .explanation-text {
-      line-height: 1.7;
+    .reveal-visual {
+      background: var(--emerald-50);
+      border: 1.5px solid var(--emerald-100);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 130px;
+    }
+
+    .reveal-caption {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--emerald-800);
+      text-align: center;
+    }
+
+    .reveal-body h3 {
+      font-size: 1.1rem;
+      color: var(--emerald-900);
+      margin-bottom: 6px;
+    }
+
+    .reveal-body p {
       font-size: 0.95rem;
-      color: var(--slate-900);
+      color: var(--slate-700);
+      line-height: 1.7;
     }
 
     .next-action {
@@ -450,8 +331,9 @@
     }
 
     @media (max-width: 720px) {
-      .lesson-card.active { grid-template-columns: 1fr; }
-      .ranks-mini-grid { grid-template-columns: 1fr; }
+      .reveal-card.show {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -461,140 +343,259 @@
   <header class="hero-header">
     <div class="basmala">بسم الله الرحمن الرحيم</div>
     <h1>مغامرة إتقان قواعد التجويد والإمام ورش</h1>
-    <p>تعلّم بالصور التوضيحية ثم اختبر معلوماتك في لعبة تفاعلية ممتعة</p>
+    <p>أجب عن السؤال لتظهر البطاقة التوضيحية وتشـرح لك الإجابة</p>
   </header>
 
   <section class="section-view">
-    <h2 class="section-heading">البطاقات المصورة للدرس</h2>
-
-    <div class="cards-nav">
-      <div class="card-dots" id="cardDots">
-        <button type="button" class="dot-btn active" data-card="0">1. التعريف</button>
-        <button type="button" class="dot-btn" data-card="1">2. الأهداف</button>
-        <button type="button" class="dot-btn" data-card="2">3. الحكم</button>
-        <button type="button" class="dot-btn" data-card="3">4. المراتب</button>
-        <button type="button" class="dot-btn" data-card="4">5. الإمام ورش</button>
+    <div id="quizPlayArea">
+      <div class="quiz-hud">
+        <div>السؤال <span id="qIndexText">1</span> من <span id="qTotalText">10</span></div>
+        <div class="score-pill">النقاط: <span id="qScoreText">0</span></div>
       </div>
-      <div class="card-step-btns">
-        <button type="button" class="btn-small" id="prevCardBtn">السابقة</button>
-        <button type="button" class="btn-small" id="nextCardBtn">التالية</button>
+
+      <div class="progress-bar">
+        <div class="progress-fill" id="qProgressBar"></div>
+      </div>
+
+      <div class="question-box">
+        <span class="question-theme" id="qThemeBadge">تعريف التجويد</span>
+        <div class="question-title" id="qQuestionTitle"></div>
+        <div class="options-list" id="qOptionsList"></div>
+
+        <div class="reveal-card" id="qRevealCard">
+          <div class="reveal-visual">
+            <div id="qCardSvg"></div>
+            <div class="reveal-caption" id="qCardCaption"></div>
+          </div>
+          <div class="reveal-body">
+            <h3 id="qCardTitle"></h3>
+            <p id="qExplanationText"></p>
+          </div>
+        </div>
+
+        <div class="next-action" id="qNextAction">
+          <button class="btn-primary" id="qNextBtn" type="button">السؤال التالي</button>
+        </div>
       </div>
     </div>
 
-    <div id="lessonCardsWrapper">
-      <article class="lesson-card active">
-        <div class="visual-box">
-          <svg width="150" height="115" viewBox="0 0 150 115">
-            <rect x="15" y="12" width="120" height="86" rx="14" fill="#ffffff" stroke="#065f46" stroke-width="2.5"/>
-            <line x1="75" y1="12" x2="75" y2="98" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3"/>
-            <path d="M28 36 H62 M28 52 H58 M28 68 H64" stroke="#064e3b" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="105" cy="48" r="18" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
-            <path d="M98 48 L103 53 L113 42" fill="none" stroke="#d97706" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="105" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">مخرج + صفة</text>
-          </svg>
-          <div class="visual-caption">إخراج الحرف بمخرجه وإعطاؤه صفته</div>
-        </div>
-        <div class="card-content">
-          <h2>تعريف قواعد التجويد</h2>
-          <p>
-            هو العلم الذي يعرّفنا كيف نُخرج الحروف من <strong>مخارجها الصحيحة</strong>، ونعطيها <strong>صفاتها كاملة</strong> من غير زيادة أو نقصان، حتى يُتلى القرآن كما أُنزل على نبينا محمد ﷺ.
-          </p>
-        </div>
-      </article>
+    <div class="result-card" id="quizResultArea" style="display: none;">
+      <div class="result-medal" id="resMedal">🏆</div>
+      <h2>أحسنت! أتممت رحلة التجويد</h2>
+      <div class="result-rank" id="resRank">متقن لقواعد الدرس</div>
 
-      <article class="lesson-card">
-        <div class="visual-box">
-          <svg width="150" height="115" viewBox="0 0 150 115">
-            <circle cx="75" cy="54" r="38" fill="#ffffff" stroke="#065f46" stroke-width="2.5"/>
-            <circle cx="75" cy="54" r="25" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
-            <circle cx="75" cy="54" r="11" fill="#059669"/>
-            <path d="M116 14 L82 48" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
-            <polygon points="80,50 84,41 89,46" fill="#d97706"/>
-            <text x="75" y="106" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">إتقان وخشوع وصون اللسان</text>
-          </svg>
-          <div class="visual-caption">تجنب اللحن الجلي واللحن الخفي</div>
+      <div class="result-stats">
+        <div class="stat-box">
+          <strong id="resPoints">0</strong>
+          <span>مجموع النقاط</span>
         </div>
-        <div class="card-content">
-          <h2>أهداف تعلم التجويد</h2>
-          <p>
-            • <strong>إتقان قراءة القرآن</strong> وحفظ اللسان من الأخطاء في التلاوة.<br>
-            • <strong>التقرب من الله</strong> بقراءة صحيحة خاشعة.<br>
-            • <strong>قراءة خالية من اللحن</strong> بنوعيه: <strong>الجلي</strong> و<strong>الخفي</strong>.
-          </p>
+        <div class="stat-box">
+          <strong id="resCorrect">0 / 10</strong>
+          <span>الإجابات الصحيحة</span>
         </div>
-      </article>
+        <div class="stat-box">
+          <strong id="resPercent">0%</strong>
+          <span>نسبة النجاح</span>
+        </div>
+      </div>
 
-      <article class="lesson-card">
-        <div class="visual-box">
-          <svg width="150" height="115" viewBox="0 0 150 115">
-            <rect x="22" y="16" width="106" height="78" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
-            <rect x="34" y="28" width="82" height="54" rx="8" fill="#ecfdf5"/>
-            <text x="75" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#064e3b">وَرَتِّلِ الْقُرْآنَ</text>
-            <text x="75" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">تَرْتِيلًا</text>
-            <text x="75" y="108" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">الآية الكريمة والمنظومة الجزرية</text>
-          </svg>
-          <div class="visual-caption">قوله تعالى: ( وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا )</div>
-        </div>
-        <div class="card-content">
-          <h2>حكم تعلم التجويد</h2>
-          <p>
-            جعل بعض العلماء القراءة بالتجويد واجبة، ومنهم <strong>الإمام ابن الجزري</strong> رحمه الله، ودليلهم قوله تعالى: <strong>«ورتل القرآن ترتيلا»</strong>.
-          </p>
-          <div class="quote-box">
-            « والأخذُ بالتجويدِ حتمٌ لازمُ *** مَن لم يُجَوِّدِ القرآنَ آثِمُ »
-          </div>
-        </div>
-      </article>
+      <button class="btn-primary" id="btnResetQuiz" type="button">إعادة اللعب</button>
+    </div>
+  </section>
+</div>
 
-      <article class="lesson-card">
-        <div class="visual-box">
-          <svg width="150" height="115" viewBox="0 0 150 115">
-            <line x1="20" y1="88" x2="130" y2="88" stroke="#065f46" stroke-width="3" stroke-linecap="round"/>
-            <polygon points="130,88 122,83 122,93" fill="#065f46"/>
-            <circle cx="34" cy="74" r="9" fill="#064e3b"/>
-            <text x="34" y="56" text-anchor="middle" font-size="9.5" font-weight="700" fill="#064e3b">تحقيق</text>
-            <circle cx="75" cy="54" r="9" fill="#d97706"/>
-            <text x="75" y="36" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">تدوير</text>
-            <circle cx="114" cy="34" r="9" fill="#059669"/>
-            <text x="114" y="18" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669">حدر</text>
-            <text x="75" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">تدرج السرعة مع مراعاة الأحكام</text>
-          </svg>
-          <div class="visual-caption">التحقيق، الترتيل، التدوير، والحدر</div>
-        </div>
-        <div class="card-content">
-          <h2>مراتب التجويد</h2>
-          <div class="ranks-mini-grid">
-            <div class="rank-chip">
-              <strong>التحقيق</strong>
-              قراءة القرآن بتمهل واطمئنان.
-            </div>
-            <div class="rank-chip">
-              <strong>الترتيل</strong>
-              قراءة بتمهل كذلك، إلا أنه أسرع شيئًا ما من التحقيق.
-            </div>
-            <div class="rank-chip">
-              <strong>التدوير</strong>
-              مرتبة بين الترتيل والحدر، وهو مذهب سائر القراء.
-            </div>
-            <div class="rank-chip">
-              <strong>الحدر</strong>
-              قراءة بسرعة لكن مع تطبيق القواعد.
-            </div>
-          </div>
-        </div>
-      </article>
+<script>
+(function () {
+  var cardsInfo = {
+    tajwid: {
+      title: "بطاقة تعريف قواعد التجويد",
+      caption: "مخرج الحرف + صفته",
+      svg: `<svg width="130" height="90" viewBox="0 0 150 115"><rect x="15" y="12" width="120" height="86" rx="14" fill="#ffffff" stroke="#065f46" stroke-width="2.5"/><line x1="75" y1="12" x2="75" y2="98" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3"/><path d="M28 36 H62 M28 52 H58 M28 68 H64" stroke="#064e3b" stroke-width="3" stroke-linecap="round"/><circle cx="105" cy="48" r="18" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/><path d="M98 48 L103 53 L113 42" fill="none" stroke="#d97706" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+    },
+    lahn: {
+      title: "بطاقة أهداف تعلم التجويد",
+      caption: "تجنب اللحن الجلي والخفي",
+      svg: `<svg width="130" height="90" viewBox="0 0 150 115"><circle cx="75" cy="56" r="38" fill="#ffffff" stroke="#065f46" stroke-width="2.5"/><circle cx="75" cy="56" r="24" fill="#fffbeb" stroke="#d97706" stroke-width="2"/><circle cx="75" cy="56" r="10" fill="#059669"/><path d="M115 16 L82 49" stroke="#d97706" stroke-width="3" stroke-linecap="round"/></svg>`
+    },
+    hukm: {
+      title: "بطاقة حكم تعلم التجويد",
+      caption: "قوله تعالى: ( وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا )",
+      svg: `<svg width="130" height="90" viewBox="0 0 150 115"><rect x="20" y="16" width="110" height="80" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/><rect x="32" y="28" width="86" height="56" rx="8" fill="#ecfdf5"/><text x="75" y="53" text-anchor="middle" font-size="14" font-weight="700" fill="#064e3b">وَرَتِّلِ الْقُرْآنَ</text><text x="75" y="73" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">تَرْتِيلًا</text></svg>`
+    },
+    maratib: {
+      title: "بطاقة مراتب التجويد",
+      caption: "التحقيق، الترتيل، التدوير، والحدر",
+      svg: `<svg width="130" height="90" viewBox="0 0 150 115"><line x1="20" y1="88" x2="130" y2="88" stroke="#065f46" stroke-width="3" stroke-linecap="round"/><circle cx="35" cy="72" r="9" fill="#064e3b"/><text x="35" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#064e3b">تحقيق</text><circle cx="75" cy="54" r="9" fill="#d97706"/><text x="75" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">تدوير</text><circle cx="115" cy="36" r="9" fill="#059669"/><text x="115" y="19" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">حدر</text></svg>`
+    },
+    warsh: {
+      title: "بطاقة التعريف بالإمام ورش",
+      caption: "عثمان بن سعيد المصري (110 هـ / 728م)",
+      svg: `<svg width="130" height="90" viewBox="0 0 150 115"><path d="M22 44 L75 22 L128 44 L75 66 Z" fill="#065f46" stroke="#d97706" stroke-width="2"/><path d="M40 52 V76 C40 86 110 86 110 76 V52" fill="#ffffff" stroke="#065f46" stroke-width="2.5"/><text x="75" y="72" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">110 هـ / 728م</text></svg>`
+    }
+  };
 
-      <article class="lesson-card">
-        <div class="visual-box">
-          <svg width="150" height="115" viewBox="0 0 150 115">
-            <path d="M22 44 L75 22 L128 44 L75 66 Z" fill="#065f46" stroke="#d97706" stroke-width="2"/>
-            <path d="M40 52 V76 C40 86 110 86 110 76 V52" fill="#ffffff" stroke="#065f46" stroke-width="2.5"/>
-            <text x="75" y="72" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">110 هـ / 728م</text>
-            <text x="75" y="105" text-anchor="middle" font-size="10" font-weight="700" fill="#065f46">مصر - المدينة - المغرب والأندلس</text>
-          </svg>
-          <div class="visual-caption">عثمان بن سعيد المصري عن الإمام نافع</div>
-        </div>
-        <div class="card-content">
-          <h2>تعريف بالإمام ورش</h2>
-          <p>
-            أحد الأئمة القراء العشرة، اسمه <strong>عثمان بن سعيد المصري</strong>، لُقّب بـ<strong>«ورش»</strong> لشدة بياضه. وُلد سنة <strong>110 هـ (728م)</strong> في مصر،
+  var quizData = [
+    {
+      theme: "تعريف قواعد التجويد",
+      cardKey: "tajwid",
+      question: "1. ما المقصود بعلم التجويد بحسب الدرس؟",
+      options: [
+        "إخراج الحروف من مخارجها الصحيحة وإعطاؤها صفاتها كاملة دون زيادة أو نقصان",
+        "قراءة القرآن بأسرع وقت ممكن دون مراعاة مخارج الحروف",
+        "ترجمة معاني القرآن إلى لغات متعددة فقط"
+      ],
+      answer: 0,
+      explain: "التجويد يعرّفنا كيف نُخرج الحروف من مخارجها الصحيحة ونعطيها صفاتها كاملة من غير زيادة أو نقصان، ليُتلى القرآن كما أُنزل على النبي ﷺ."
+    },
+    {
+      theme: "أهداف تعلم التجويد",
+      cardKey: "lahn",
+      question: "2. من أهداف تعلم التجويد المذكورة في الدرس:",
+      options: [
+        "قراءة خالية من اللحن الجلي واللحن الخفي",
+        "حفظ القصص التاريخية فقط",
+        "إطالة الحروف دون ضابط"
+      ],
+      answer: 0,
+      explain: "من أهداف التجويد: إتقان القراءة وحفظ اللسان من الأخطاء، والتقرب من الله بقراءة خاشعة، وقراءة خالية من اللحن (الجلي والخفي)."
+    },
+    {
+      theme: "حكم تعلم التجويد",
+      cardKey: "hukm",
+      question: "3. ما الآية الكريمة التي استدل بها العلماء على وجوب الترتيل والتجويد؟",
+      options: [
+        "قوله تعالى: ( وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا )",
+        "قوله تعالى: ( اقْرَأْ بِاسْمِ رَبِّكَ )",
+        "قوله تعالى: ( إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ )"
+      ],
+      answer: 0,
+      explain: "استدل العلماء ومنهم الإمام ابن الجزري بقوله تعالى: «ورتل القرآن ترتيلا»."
+    },
+    {
+      theme: "حكم تعلم التجويد",
+      cardKey: "hukm",
+      question: "4. أكمل قول الإمام ابن الجزري: «والأخذ بالتجويد حتم لازم *** ...»",
+      options: [
+        "مَن لم يُجَوِّدِ القرآنَ آثِمُ",
+        "مَن قرأ بالترتيل سالمُ",
+        "مَن حفظ الآياتِ غانمُ"
+      ],
+      answer: 0,
+      explain: "قال الإمام ابن الجزري رحمه الله: «والأخذ بالتجويد حتم لازم *** مَن لم يُجَوِّدِ القرآنَ آثِمُ»."
+    },
+    {
+      theme: "مراتب التجويد",
+      cardKey: "maratib",
+      question: "5. ما المقصود بمرتبة «التحقيق»؟",
+      options: [
+        "قراءة القرآن بتمهل واطمئنان",
+        "قراءة سريعة جدًا مع ترك الأحكام",
+        "قراءة متوسطة بين الترتيل والحدر"
+      ],
+      answer: 0,
+      explain: "التحقيق هو قراءة القرآن بتمهل واطمئنان."
+    },
+    {
+      theme: "مراتب التجويد",
+      cardKey: "maratib",
+      question: "6. كيف وصف الدرس مرتبة «الترتيل» مقارنة بالتحقيق؟",
+      options: [
+        "قراءة بتمهل كذلك، إلا أنها أسرع شيئًا ما من التحقيق",
+        "قراءة سريعة جدًا دون تمهل",
+        "قراءة لا علاقة لها بالتمهل"
+      ],
+      answer: 0,
+      explain: "الترتيل قراءة بتمهل كذلك، إلا أنه أسرع شيئًا ما من التحقيق."
+    },
+    {
+      theme: "مراتب التجويد",
+      cardKey: "maratib",
+      question: "7. ما هي مرتبة «الحدر»؟",
+      options: [
+        "القراءة بسرعة لكن مع تطبيق القواعد",
+        "القراءة ببطء شديد فقط",
+        "القراءة دون مراعاة أي قاعدة"
+      ],
+      answer: 0,
+      explain: "الحدر هو القراءة بسرعة لكن مع تطبيق القواعد."
+    },
+    {
+      theme: "مراتب التجويد",
+      cardKey: "maratib",
+      question: "8. أي مرتبة تقع بين الترتيل والحدر وهي مذهب سائر القراء؟",
+      options: [
+        "التدوير",
+        "التحقيق",
+        "الوقف"
+      ],
+      answer: 0,
+      explain: "التدوير مرتبة بين الترتيل والحدر، وهو مذهب سائر القراء."
+    },
+    {
+      theme: "تعريف بالإمام ورش",
+      cardKey: "warsh",
+      question: "9. ما اسم الإمام ورش، ولماذا لُقّب بـ «ورش»؟",
+      options: [
+        "عثمان بن سعيد المصري، ولُقّب بورش لشدة بياضه",
+        "نافع بن عبد الرحمن، ولُقّب لسرعة قراءته",
+        "عاصم بن أبي النجود، ولُقّب لحسن خطه"
+      ],
+      answer: 0,
+      explain: "اسمه عثمان بن سعيد المصري، ولُقّب بورش لشدة بياضه، ووُلد سنة 110 هـ (728م) في مصر."
+    },
+    {
+      theme: "تعريف بالإمام ورش",
+      cardKey: "warsh",
+      question: "10. عن مَن أخذ الإمام ورش القراءة، وأين اشتهرت روايته أكثر ليومنا هذا؟",
+      options: [
+        "أخذ عن الإمام نافع المدني، واشتهرت روايته في المغرب والأندلس أكثر",
+        "أخذ عن الكسائي، واشتهرت في الشام فقط",
+        "أخذ عن أبي عمرو، واشتهرت في الهند فقط"
+      ],
+      answer: 0,
+      explain: "ذهب إلى المدينة المنورة ليأخذ القراءة عن الإمام نافع المدني ثم رجع إلى مصر، واشتهرت روايته في المغرب والأندلس أكثر ليومنا هذا."
+    }
+  ];
+
+  var badgeLetters = ["أ", "ب", "ج"];
+  var currentQ = 0;
+  var score = 0;
+  var correctAnswers = 0;
+
+  var qIndexText = document.getElementById("qIndexText");
+  var qTotalText = document.getElementById("qTotalText");
+  var qScoreText = document.getElementById("qScoreText");
+  var qProgressBar = document.getElementById("qProgressBar");
+  var qThemeBadge = document.getElementById("qThemeBadge");
+  var qQuestionTitle = document.getElementById("qQuestionTitle");
+  var qOptionsList = document.getElementById("qOptionsList");
+  var qRevealCard = document.getElementById("qRevealCard");
+  var qCardSvg = document.getElementById("qCardSvg");
+  var qCardCaption = document.getElementById("qCardCaption");
+  var qCardTitle = document.getElementById("qCardTitle");
+  var qExplanationText = document.getElementById("qExplanationText");
+  var qNextAction = document.getElementById("qNextAction");
+  var qNextBtn = document.getElementById("qNextBtn");
+  var quizPlayArea = document.getElementById("quizPlayArea");
+  var quizResultArea = document.getElementById("quizResultArea");
+  var resMedal = document.getElementById("resMedal");
+  var resRank = document.getElementById("resRank");
+  var resPoints = document.getElementById("resPoints");
+  var resCorrect = document.getElementById("resCorrect");
+  var resPercent = document.getElementById("resPercent");
+  var btnResetQuiz = document.getElementById("btnResetQuiz");
+
+  function renderQuestion() {
+    quizPlayArea.style.display = "block";
+    quizResultArea.style.display = "none";
+
+    var item = quizData[currentQ];
+    qIndexText.textContent = currentQ + 1;
+    qTotalText.textContent = quizData.length;
+    qScoreText.textContent = score;
+    qProgressBar.style.width = ((currentQ / quizData.length) * 100) + "%";
+
+    qThemeBadge.textContent = item.theme;
+    qQuestionTitle.textContent = item.question;
+
+    qRevealCard.classList.remove("show");
