@@ -150,100 +150,94 @@
       </div>
     </section>
   </div>
-<body>
-  <div class="app-container">
-    <header class="hero-header">
-      <button type="button" id="sound-toggle" class="sound-btn" title="تفعيل أو كتم المؤثرات">🔊</button>
-      <div class="basmala">مادة الاجتماعيات - مكون التاريخ</div>
-      <h1>الدرس الثالث: الفينيقيون والقرطاجيون ونشاطهم التجاري بالمغرب القديم</h1>
-      <p>تعرّف على أصل الفينيقيين والقرطاجيين ومبادلاتهم التجارية مع الأمازيغ</p>
-    </header>
+  <script>
+    var slideNames = new Array("البطاقة 1 من 4 : الفينيقيون وأصلهم", "البطاقة 2 من 4 : القرطاجيون وتأسيس قرطاج", "البطاقة 3 من 4 : المبادلات التجارية والمقايضة", "البطاقة 4 من 4 : آثار النشاط التجاري بالمغرب");
+    var slideIdx = 0;
+    function updateSlides() {
+      for (var s = 0; s < 4; s++) { document.getElementById("slide-" + s).classList.toggle("active-slide", s === slideIdx); }
+      document.getElementById("card-badge").textContent = slideNames.slice(slideIdx, slideIdx + 1).pop();
+      document.getElementById("btn-prev-card").disabled = (slideIdx === 0);
+      document.getElementById("btn-next-card").disabled = (slideIdx === 3);
+    }
+    document.getElementById("btn-prev-card").addEventListener("click", function() { if (slideIdx > 0) { slideIdx--; beep("click"); updateSlides(); } });
+    document.getElementById("btn-next-card").addEventListener("click", function() { if (slideIdx < 3) { slideIdx++; beep("click"); updateSlides(); } });
 
-    <nav class="nav-tabs">
-      <button type="button" class="nav-tab active" id="tab-lesson">⛵ بطاقات الشرح المصوّر</button>
-      <button type="button" class="nav-tab" id="tab-quiz">🎯 تحدي الدرس الثالث (10 أسئلة)</button>
-    </nav>
+    var rawTarikh3 = "الفينيقيون|أين استقر الفينيقيون في الأصل وبماذا اشتهروا؟|على الساحل الشرقي للبحر الأبيض المتوسط (بلاد الشام) واشتهروا بالتجارة والملاحة|في وسط الصحراء الكبرى واشتهروا بالرعي فقط|في أقصى شمال أوروبا|0|أحسنت! الفينيقيون شعب تاجر وبحار استقر بشرق البحر الأبيض المتوسط.||المراكز التجارية|ما اسم المركز التجاري الفينيقي الشهير قرب مدينة العرائش بالمغرب؟|ليكسوس (Lixus)|فاس|مراكش|0|ممتاز! أسس الفينيقيون مركز ليكسوس قرب العرائش وطنجة والصويرة.||القرطاجيون|متى تأسست مدينة قرطاج وأين تقع؟|سنة 814 ق.م في تونس حالياً|سنة 1492 م في إسبانيا|سنة 1000 م في مصر|0|رائع! تأسست قرطاج سنة 814 ق.م على يد الأميرة عليسة بتونس.||رحلة حنون|من هو القائد القرطاجي الذي قام برحلة بحرية شهيرة على الساحل الأطلسي المغربي؟|حنون البحّار|طارق بن زياد|ابن بطوطة|0|صحيح! قاد حنون القرطاجي رحلة استكشافية وتجارية على سواحل المغرب.||المقايضة|ما النظام التجاري الذي اعتمده الفينيقيون والقرطاجيون مع سكان المغرب القديم (الأمازيغ)؟|المقايضة (تبادل سلعة بسلعة دون نقود)|البطاقات البنكية|الأوراق النقدية الحديثة|0|بارك الله فيك! اعتمدوا نظام المقايضة بتبادل السلع مباشرة.||صادرات الأمازيغ|ما السلع التي كان يقدّمها سكان المغرب القديم (الأمازيغ) في المقايضة؟|العاج وجلود الحيوانات والصوف والمعادن والحبوب|الهواتف والحواسيب|السيارات والقطارات|0|أحسنت! قدّم الأمازيغ العاج والجلود والصوف والذهب والفضة والحبوب.||واردات الفينيقيين|ما البضائع التي كان يجلبها الفينيقيون والقرطاجيون إلى المغرب القديم؟|الأواني الخزفية والزجاجية والحلي والأقمشة المصبوغة بالأرجوان|الفحم الحجري والنفط|الورق المطبوع|0|ممتاز! جلبوا الخزف والزجاج والحلي والعطور والأقمشة الأرجوانية.||المجال الفلاحي|كيف ساهم الاتصال الفينيقي والقرطاجي في تطوير الفلاحة بالمغرب القديم؟|إدخال تقنيات فلاحية جديدة وغرس الأشجار المثمرة كالزيتون والكروم|بناء السدود العملاقة الحديثة|استعمال الجرارات الآلية|0|رائع! تطورت تقنيات الفلاحة وغرس الزيتون والكروم.||المجال الثقافي|ما الإنجاز الثقافي الذي تعرّف عليه الأمازيغ من الفينيقيين؟|الكتابة الأبجدية|الطباعة الرقمية|التصوير الفوتوغرافي|0|صحيح! تعرّف الأمازيغ على الكتابة الأبجدية الفينيقية.||الموانئ المغربية|أي من المدن الساحلية المغربية الآتية ازدهرت كمراكز تجارية في عهد الفينيقيين والقرطاجيين؟|طنجة وليكسوس والصويرة|مراكش وورزازات|إفران وبولمان|0|بارك الله فيك! ازدهرت الموانئ الساحلية مثل طنجة وليكسوس والصويرة.";
 
-    <section id="view-lesson" class="section-view active">
-      <div class="card-counter">
-        <span class="counter-badge" id="card-badge">البطاقة 1 من 4 : الفينيقيون وأصلهم</span>
-      </div>
+    var quizData = rawTarikh3.split("||").map(function(row) {
+      var p = row.split("|");
+      return { theme: p.shift(), q: p.shift(), o0: p.shift(), o1: p.shift(), o2: p.shift(), ans: parseInt(p.shift(), 10), hint: p.shift() };
+    });
 
-      <article class="lesson-card active-slide" id="slide-0">
-        <div class="visual-box">
-          <svg viewBox="0 0 180 110" width="165"><path d="M20,82 Q90,95 160,82" stroke="#0284c7" stroke-width="6" fill="none"/><polygon points="50,74 130,74 115,88 65,88" fill="#78350f"/><polygon points="90,22 90,68 125,68" fill="#d97706"/><polygon points="86,28 86,68 58,68" fill="#f59e0b"/></svg>
-          <div class="visual-caption">الفينيقيون: تجار وبحّارة مهرة</div>
-        </div>
-        <div class="card-content">
-          <h2>1- من هم الفينيقيون؟</h2>
-          <p>• <strong>أصلهم وموطنهم:</strong> الفينيقيون شعب قديم استقر على الساحل الشرقي للبحر الأبيض المتوسط (بلاد الشام - لبنان وسوريا حالياً)، واشتهروا بصناعة السفن والملاحة البحرية والتجارة.<br>• <strong>وصولهم للمغرب القديم:</strong> وصل الفينيقيون إلى سواحل المغرب القديم حوالي <strong>القرن 12 ق.م</strong> وأسّسوا مراكز تجارية مثل <strong>ليكسوس (العرائش)</strong> وطنجة والصويرة.</p>
-          <div class="quote-box">⛵ تذكّر: الفينيقيون شعب تاجر وبحّار قادم من شرق البحر الأبيض المتوسط.</div>
-        </div>
-      </article>
+    var curIdx = 0, score = 0, answered = false, soundOn = true, audioCtx = null;
+    function beep(type) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) { var A = window.AudioContext || window.webkitAudioContext; if (A) audioCtx = new A(); }
+        if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+        var osc = audioCtx.createOscillator(), g = audioCtx.createGain(), t = audioCtx.currentTime;
+        osc.connect(g); g.connect(audioCtx.destination);
+        if (type === "win") { osc.type = "sine"; osc.frequency.setValueAtTime(523.25, t); osc.frequency.setValueAtTime(659.25, t + 0.1); osc.frequency.setValueAtTime(783.99, t + 0.2); g.gain.setValueAtTime(0.2, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.45); osc.start(t); osc.stop(t + 0.45); }
+        else if (type === "lose") { osc.type = "triangle"; osc.frequency.setValueAtTime(220, t); osc.frequency.setValueAtTime(170, t + 0.16); g.gain.setValueAtTime(0.2, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.4); osc.start(t); osc.stop(t + 0.4); }
+        else { osc.type = "sine"; osc.frequency.setValueAtTime(440, t); g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12); osc.start(t); osc.stop(t + 0.12); }
+      } catch (e) {}
+    }
+    document.getElementById("sound-toggle").addEventListener("click", function() { soundOn = !soundOn; this.textContent = soundOn ? "🔊" : "🔇"; beep("click"); });
+    function switchTab(mode) {
+      beep("click");
+      document.getElementById("tab-lesson").classList.toggle("active", mode === "lesson");
+      document.getElementById("tab-quiz").classList.toggle("active", mode === "quiz");
+      document.getElementById("view-lesson").classList.toggle("active", mode === "lesson");
+      document.getElementById("view-quiz").classList.toggle("active", mode === "quiz");
+      if (mode === "quiz" && curIdx === 0 && !answered) loadQ();
+    }
+    document.getElementById("tab-lesson").addEventListener("click", function() { switchTab("lesson"); });
+    document.getElementById("tab-quiz").addEventListener("click", function() { switchTab("quiz"); });
+    document.getElementById("btn-start-quiz").addEventListener("click", function() { switchTab("quiz"); });
 
-      <article class="lesson-card" id="slide-1">
-        <div class="visual-box">
-          <svg viewBox="0 0 180 110" width="165"><rect x="25" y="38" width="130" height="48" rx="8" fill="#3730a3"/><polygon points="20,38 90,14 160,38" fill="#f59e0b"/><text x="90" y="66" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">قرطاج (814 ق.م)</text></svg>
-          <div class="visual-caption">تأسيس قرطاج وتوسّع تجارتها</div>
-        </div>
-        <div class="card-content">
-          <h2>2- من هم القرطاجيون؟</h2>
-          <p>• <strong>تأسيس قرطاج:</strong> أسّس الفينيقيون مدينة <strong>قرطاج</strong> (في تونس حالياً) سنة <strong>814 ق.م</strong> على يد الأميرة <strong>عليسة (ديدون)</strong>، فأصبحت قوة بحرية وتجارية كبرى.<br>• <strong>نشاطهم بالمغرب:</strong> واصل القرطاجيون التبادل التجاري مع سكان المغرب القديم (الأمازيغ)، وأشهر رحلاتهم <strong>رحلة حنون البحّار</strong> على الساحل الأطلسي المغربي.</p>
-          <div class="quote-box">🏛️ فائدة: قرطاج تأسست بتونس سنة 814 ق.م، وقاد حنون رحلة استكشافية بسواحل المغرب.</div>
-        </div>
-      </article>
+    function loadQ() {
+      answered = false;
+      var item = quizData.slice(curIdx, curIdx + 1).pop();
+      document.getElementById("q-progress").textContent = "السؤال " + (curIdx + 1) + " من " + quizData.length;
+      document.getElementById("progress-fill").style.width = ((curIdx / quizData.length) * 100) + "%";
+      document.getElementById("q-theme").textContent = item.theme;
+      document.getElementById("q-title").textContent = item.q;
+      var fb = document.getElementById("q-feedback"); fb.style.display = "none";
+      document.getElementById("btn-next").style.display = "none";
+      var box = document.getElementById("q-options"); box.innerHTML = "";
 
-      <article class="lesson-card" id="slide-2">
-        <div class="visual-box">
-          <svg viewBox="0 0 180 110" width="165"><circle cx="48" cy="54" r="26" fill="#059669"/><text x="48" y="51" text-anchor="middle" fill="#fff" font-weight="bold" font-size="11">صادرات</text><text x="48" y="65" text-anchor="middle" fill="#d1fae5" font-size="10">الأمازيغ</text><circle cx="132" cy="54" r="26" fill="#d97706"/><text x="132" y="51" text-anchor="middle" fill="#fff" font-weight="bold" font-size="11">واردات</text><text x="132" y="65" text-anchor="middle" fill="#fef3c7" font-size="10">الفينيقيين</text></svg>
-          <div class="visual-caption">المقايضة بين الأمازيغ والفينيقيين</div>
-        </div>
-        <div class="card-content">
-          <h2>3- المبادلات التجارية ونظام المقايضة</h2>
-          <p>اعتمد التبادل التجاري بين الفينيقيين والقرطاجيين وسكان المغرب القديم (الأمازيغ) على <strong>المقايضة</strong> (مبادلة سلعة بسلعة دون نقود):<br>• <strong>ما يقدّمه الأمازيغ:</strong> العاج، جلود الحيوانات، الريش، الصوف، المعادن (الذهب والفضة)، والحبوب.<br>• <strong>ما يقدّمه الفينيقيون والقرطاجيون:</strong> الأواني الخزفية والزجاجية، الحلي والعطور، الأقمشة المصبوغة بالأرجوان، والأسلحة.</p>
-          <div class="quote-box">🤝 تذكّر: المقايضة هي تبادل السلع مباشرة دون استعمال النقود.</div>
-        </div>
-      </article>
+      var choices = new Array({ txt: item.o0, ok: true }, { txt: item.o1, ok: false }, { txt: item.o2, ok: false });
+      choices.sort(function() { return Math.random() - 0.5; });
 
-      <article class="lesson-card" id="slide-3">
-        <div class="visual-box">
-          <svg viewBox="0 0 180 110" width="165"><rect x="30" y="22" width="120" height="66" rx="14" fill="#eef2ff" stroke="#4f46e5" stroke-width="3"/><text x="90" y="50" text-anchor="middle" fill="#312e81" font-weight="bold" font-size="13">أثر التبادل الحضاري</text><text x="90" y="70" text-anchor="middle" fill="#4338ca" font-size="11">الأبجدية • الزراعة • الصناعة</text></svg>
-          <div class="visual-caption">نتائج الاتصال الفينيقي القرطاجي بالمغرب</div>
-        </div>
-        <div class="card-content">
-          <h2>4- آثار النشاط التجاري على المغرب القديم</h2>
-          <p>أدّى احتكاك سكان المغرب القديم (الأمازيغ) بالفينيقيين والقرطاجيين إلى فوائد حضارية كبيرة:<br>• <strong>اقتصادياً:</strong> ازدهار المبادلات التجارية، وتطوّر تقنيات <strong>الفلاحة</strong> (غرس الأشجار المثمرة كالزيتون والكروم) و<strong>صناعة المعادن والخزف</strong>.<br>• <strong>ثقافياً:</strong> تعرّف الأمازيغ على <strong>الكتابة الأبجدية</strong> الفينيقية وتطوّر العمران بالمدن الساحلية (ليكسوس، طنجة، الصويرة).</p>
-          <div class="quote-box">🏆 خلاصة: ساهم الفينيقيون والقرطاجيون في ازدهار التجارة والعمران بالمغرب القديم!</div>
-        </div>
-      </article>
+      choices.forEach(function(ch) {
+        var btn = document.createElement("button"); btn.type = "button"; btn.className = "option-card"; btn.textContent = ch.txt;
+        btn.dataset.ok = ch.ok ? "1" : "0";
+        btn.addEventListener("click", function() { checkQ(ch.ok, btn, item); });
+        box.appendChild(btn);
+      });
+    }
 
-      <div class="slider-controls">
-        <button type="button" class="btn-nav" id="btn-prev-card" disabled>➡️ البطاقة السابقة</button>
-        <button type="button" class="btn-primary" id="btn-start-quiz">انتقل للاختبار 🎯</button>
-        <button type="button" class="btn-nav" id="btn-next-card">البطاقة التالية ⬅️</button>
-      </div>
-    </section>
-
-    <section id="view-quiz" class="section-view">
-      <div class="quiz-hud">
-        <span id="q-progress">السؤال 1 من 10</span>
-        <span class="score-pill" id="q-score">النقاط: 0 ⭐</span>
-      </div>
-      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
-      <div class="question-box" id="quiz-box">
-        <span class="question-theme" id="q-theme">مكون التاريخ</span>
-        <div class="question-title" id="q-title"></div>
-        <div class="options-list" id="q-options"></div>
-        <div class="feedback-msg" id="q-feedback"></div>
-        <div style="text-align:center; margin-top:16px;">
-          <button type="button" class="btn-primary" id="btn-next" style="display:none;">السؤال التالي ⬅️</button>
-        </div>
-      </div>
-      <div class="question-box" id="result-box" style="display:none; text-align:center;">
-        <div style="font-size:3.5rem; margin-bottom:10px;">🏆</div>
-        <h2 style="font-family:'Amiri',serif; font-size:1.8rem; color:var(--primary-900); margin-bottom:8px;">أحسنت! أتممت درس الفينيقيين والقرطاجيين بنجاح</h2>
-        <p id="final-score" style="font-size:1.15rem; font-weight:800; color:var(--gold-700); margin-bottom:18px;"></p>
-        <button type="button" class="btn-primary" id="btn-restart">🔄 أعد الاختبار مرة أخرى</button>
-      </div>
-    </section>
-  </div>
+    function checkQ(isRight, btn, item) {
+      if (answered) return; answered = true;
+      var btns = document.getElementById("q-options").querySelectorAll(".option-card");
+      var fb = document.getElementById("q-feedback"); fb.style.display = "block";
+      if (isRight) {
+        score++; beep("win"); document.getElementById("q-score").textContent = "النقاط: " + score + " ⭐";
+        btn.classList.add("correct"); fb.style.background = "#ecfdf5"; fb.style.color = "#064e3b"; fb.textContent = "🎉 " + item.hint;
+      } else {
+        beep("lose"); btn.classList.add("wrong");
+        btns.forEach(function(b) { if (b.dataset.ok === "1") b.classList.add("correct"); });
+        fb.style.background = "var(--red-50)"; fb.style.color = "var(--red-600)"; fb.textContent = "❌ الإجابة الصحيحة: " + item.o0;
+      }
+      var nxt = document.getElementById("btn-next"); nxt.style.display = "inline-block";
+      nxt.textContent = (curIdx === quizData.length - 1) ? "عرض النتيجة النهائية 🏆" : "السؤال التالي ⬅️";
+    }
+    document.getElementById("btn-next").addEventListener("click", function() {
+      beep("click"); curIdx++;
+      if (curIdx < quizData.length) loadQ();
+      else { document.getElementById("progress-fill").style.width = "100%"; document.getElementById("quiz-box").style.display = "none"; document.getElementById("result-box").style.display = "block"; document.getElementById("final-score").textContent = "حصلت على " + score + " من " + quizData.length + " نجوم! ⭐"; beep("win"); }
+    });
+    document.getElementById("btn-restart").addEventListener("click", function() { beep("click"); curIdx = 0; score = 0; document.getElementById("q-score").textContent = "النقاط: 0 ⭐"; document.getElementById("result-box").style.display = "none"; document.getElementById("quiz-box").style.display = "block"; loadQ(); });
+  </script>
+</body>
+</html>
