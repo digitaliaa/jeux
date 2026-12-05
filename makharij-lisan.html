@@ -4,47 +4,53 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>مغامرة إتقان مخارج الحروف: مخرج اللسان</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root { --emerald-950:#022c22; --emerald-900:#064e3b; --emerald-800:#065f46; --emerald-600:#059669; --emerald-100:#d1fae5; --emerald-50:#ecfdf5; --gold-700:#b45309; --gold-600:#d97706; --gold-500:#f59e0b; --gold-200:#fde68a; --gold-50:#fffbeb; --red-600:#dc2626; --red-50:#fef2f2; --slate-900:#0f172a; --slate-700:#334155; --slate-600:#475569; --slate-200:#e2e8f0; --white:#ffffff; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:'Cairo',sans-serif; background-color:#f4f7f5; background-image:radial-gradient(circle at 24px 24px,rgba(6,95,70,0.07) 2px,transparent 0); background-size:48px 48px; color:var(--slate-900); min-height:100vh; padding:18px 12px; display:flex; justify-content:center; align-items:flex-start; }
+    body { font-family:'Cairo',sans-serif; background-color:#f4f7f5; background-image:radial-gradient(circle at 24px 24px,rgba(6,95,70,0.07) 2px,transparent 0); background-size:48px 48px; color:var(--slate-900); padding:14px 10px; display:flex; justify-content:center; }
     .app-container { width:100%; max-width:900px; background:var(--white); border-radius:26px; box-shadow:0 22px 50px rgba(2,44,34,0.14); border:2px solid rgba(217,119,6,0.35); overflow:hidden; }
-    .hero-header { background:linear-gradient(135deg,var(--emerald-950),var(--emerald-800)); color:var(--white); padding:24px; text-align:center; border-bottom:4px solid var(--gold-500); position:relative; }
-    .basmala { font-family:'Amiri',serif; font-size:1.35rem; color:var(--gold-200); margin-bottom:6px; }
-    .hero-header h1 { font-family:'Amiri',serif; font-size:2rem; color:var(--white); margin-bottom:6px; }
+    .hero-header { background:linear-gradient(135deg,var(--emerald-950),var(--emerald-800)); color:var(--white); padding:20px; text-align:center; border-bottom:4px solid var(--gold-500); position:relative; }
+    .basmala { font-family:'Amiri',serif; font-size:1.3rem; color:var(--gold-200); margin-bottom:4px; }
+    .hero-header h1 { font-family:'Amiri',serif; font-size:1.9rem; color:var(--white); margin-bottom:4px; }
     .hero-header p { font-size:0.95rem; color:var(--emerald-100); }
-    .sound-btn { position:absolute; top:18px; left:18px; width:40px; height:40px; border-radius:50%; border:1px solid rgba(255,255,255,0.3); background:rgba(255,255,255,0.12); color:var(--white); font-size:1.15rem; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+    .sound-btn { position:absolute; top:16px; left:16px; width:40px; height:40px; border-radius:50%; border:1px solid rgba(255,255,255,0.3); background:rgba(255,255,255,0.12); color:var(--white); font-size:1.15rem; cursor:pointer; display:flex; align-items:center; justify-content:center; }
     .nav-tabs { display:grid; grid-template-columns:repeat(2,1fr); background:var(--emerald-50); border-bottom:2px solid var(--emerald-100); }
     .nav-tab { padding:14px 16px; border:none; background:transparent; font-family:'Cairo',sans-serif; font-size:1rem; font-weight:800; color:var(--slate-600); cursor:pointer; border-bottom:3px solid transparent; transition:all 0.25s ease; }
     .nav-tab.active { color:var(--emerald-900); background:var(--white); border-bottom-color:var(--gold-600); }
-    .section-view { display:none; padding:26px 24px; }
+    .section-view { display:none; padding:22px 20px; }
     .section-view.active { display:block; }
-    .lesson-grid { display:grid; grid-template-columns:1fr; gap:18px; }
-    .lesson-card { background:var(--white); border:1.5px solid var(--slate-200); border-radius:20px; padding:18px; display:grid; grid-template-columns:210px 1fr; gap:18px; align-items:center; box-shadow:0 6px 18px rgba(15,23,42,0.04); }
-    .visual-box { background:var(--emerald-50); border:1.5px solid var(--emerald-100); border-radius:16px; padding:12px; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:155px; }
-    .visual-caption { margin-top:8px; font-size:0.8rem; font-weight:700; color:var(--emerald-800); text-align:center; }
-    .card-content h2 { font-size:1.2rem; color:var(--emerald-900); margin-bottom:8px; }
-    .card-content p { color:var(--slate-700); line-height:1.7; margin-bottom:8px; font-size:0.95rem; }
-    .quote-box { background:var(--gold-50); border-right:4px solid var(--gold-600); padding:9px 14px; border-radius:10px; color:var(--slate-900); font-weight:700; font-size:0.92rem; margin-top:6px; }
-    .cta-center { text-align:center; margin-top:24px; }
-    .btn-primary { background:linear-gradient(135deg,var(--emerald-800),var(--emerald-900)); color:var(--white); border:2px solid var(--gold-500); padding:13px 30px; border-radius:14px; font-family:'Cairo',sans-serif; font-size:1.02rem; font-weight:800; cursor:pointer; box-shadow:0 8px 20px rgba(6,78,59,0.22); }
+    .card-counter { text-align:center; margin-bottom:14px; }
+    .counter-badge { display:inline-block; background:var(--gold-50); color:var(--gold-700); border:1.5px solid var(--gold-200); padding:5px 18px; border-radius:99px; font-weight:800; font-size:0.95rem; }
+    .lesson-card { display:none; background:var(--white); border:2px solid var(--emerald-600); border-radius:22px; padding:24px; box-shadow:0 10px 25px rgba(6,78,59,0.08); animation:fadeIn 0.3s ease; }
+    .lesson-card.active-slide { display:grid; grid-template-columns:240px 1fr; gap:22px; align-items:center; }
+    @keyframes fadeIn { from { opacity:0; transform:scale(0.98); } to { opacity:1; transform:scale(1); } }
+    .visual-box { background:var(--emerald-50); border:1.5px solid var(--emerald-100); border-radius:18px; padding:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:185px; }
+    .visual-caption { margin-top:10px; font-size:0.88rem; font-weight:800; color:var(--emerald-800); text-align:center; }
+    .card-content h2 { font-size:1.35rem; color:var(--emerald-900); margin-bottom:10px; }
+    .card-content p { color:var(--slate-700); line-height:1.8; margin-bottom:10px; font-size:1.02rem; }
+    .quote-box { background:var(--gold-50); border-right:4px solid var(--gold-600); padding:11px 15px; border-radius:10px; color:var(--slate-900); font-weight:700; font-size:0.96rem; margin-top:8px; }
+    .slider-controls { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:20px; flex-wrap:wrap; }
+    .btn-nav { background:var(--emerald-50); color:var(--emerald-900); border:2px solid var(--emerald-600); padding:11px 22px; border-radius:14px; font-family:'Cairo',sans-serif; font-size:1rem; font-weight:800; cursor:pointer; transition:all 0.2s; }
+    .btn-nav:hover:not(:disabled) { background:var(--emerald-800); color:var(--white); }
+    .btn-nav:disabled { opacity:0.4; cursor:not-allowed; }
+    .btn-primary { background:linear-gradient(135deg,var(--emerald-800),var(--emerald-900)); color:var(--white); border:2px solid var(--gold-500); padding:12px 26px; border-radius:14px; font-family:'Cairo',sans-serif; font-size:1.02rem; font-weight:800; cursor:pointer; box-shadow:0 8px 20px rgba(6,78,59,0.22); }
     .quiz-hud { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:var(--emerald-50); padding:12px 18px; border-radius:14px; margin-bottom:14px; font-weight:700; }
     .score-pill { background:var(--gold-50); color:var(--gold-700); border:1px solid var(--gold-200); padding:4px 14px; border-radius:99px; }
-    .progress-bar { width:100%; height:8px; background:var(--slate-200); border-radius:99px; overflow:hidden; margin-bottom:20px; }
+    .progress-bar { width:100%; height:8px; background:var(--slate-200); border-radius:99px; overflow:hidden; margin-bottom:18px; }
     .progress-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--emerald-600),var(--gold-500)); transition:width 0.35s ease; }
-    .question-box { background:var(--white); border:1.5px solid var(--slate-200); border-radius:20px; padding:22px; }
-    .question-theme { display:inline-block; background:var(--emerald-100); color:var(--emerald-900); font-size:0.82rem; font-weight:800; padding:4px 12px; border-radius:8px; margin-bottom:10px; }
-    .question-title { font-size:1.18rem; font-weight:800; color:var(--slate-900); line-height:1.6; margin-bottom:16px; }
-    .options-list { display:flex; flex-direction:column; gap:11px; }
-    .option-card { display:flex; align-items:center; gap:12px; width:100%; text-align:right; background:var(--white); border:2px solid var(--slate-200); border-radius:14px; padding:13px 16px; font-family:'Cairo',sans-serif; font-size:1rem; font-weight:700; color:var(--slate-900); cursor:pointer; transition:all 0.2s; }
+    .question-box { background:var(--white); border:1.5px solid var(--slate-200); border-radius:20px; padding:20px; }
+    .question-theme { display:inline-block; background:var(--emerald-100); color:var(--emerald-900); font-size:0.82rem; font-weight:800; padding:4px 12px; border-radius:8px; margin-bottom:8px; }
+    .question-title { font-size:1.18rem; font-weight:800; color:var(--slate-900); line-height:1.6; margin-bottom:15px; }
+    .options-list { display:flex; flex-direction:column; gap:10px; }
+    .option-card { display:flex; align-items:center; gap:12px; width:100%; text-align:right; background:var(--white); border:2px solid var(--slate-200); border-radius:14px; padding:12px 16px; font-family:'Cairo',sans-serif; font-size:1rem; font-weight:700; color:var(--slate-900); cursor:pointer; }
     .option-card:hover { border-color:var(--emerald-600); background:var(--emerald-50); }
     .option-card.correct { background:var(--emerald-50); border-color:var(--emerald-600); color:var(--emerald-900); }
     .option-card.wrong { background:var(--red-50); border-color:var(--red-600); color:var(--red-600); }
-    .feedback-msg { margin-top:14px; padding:12px 16px; border-radius:12px; font-weight:700; font-size:0.95rem; display:none; }
-    @media (max-width:650px) { .lesson-card { grid-template-columns:1fr; } }
+    .feedback-msg { margin-top:12px; padding:11px 15px; border-radius:12px; font-weight:700; font-size:0.95rem; display:none; }
+    @media (max-width:650px) { .lesson-card.active-slide { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -57,62 +63,67 @@
     </header>
 
     <nav class="nav-tabs">
-      <button type="button" class="nav-tab active" id="tab-lesson">📖 شرح الدرس المصوّر</button>
+      <button type="button" class="nav-tab active" id="tab-lesson">📖 بطاقات الشرح المصوّر</button>
       <button type="button" class="nav-tab" id="tab-quiz">🎯 تحدي المخارج العشرة (10 أسئلة)</button>
     </nav>
 
     <section id="view-lesson" class="section-view active">
-      <div class="lesson-grid">
-        <article class="lesson-card">
-          <div class="visual-box">
-            <svg viewBox="0 0 180 110" width="150"><path d="M25,85 Q90,25 155,85" stroke="#065f46" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="45" cy="70" r="14" fill="#f59e0b"/><text x="45" y="75" text-anchor="middle" fill="#fff" font-weight="bold" font-size="14">ق</text><circle cx="72" cy="54" r="14" fill="#059669"/><text x="72" y="59" text-anchor="middle" fill="#fff" font-weight="bold" font-size="14">ك</text></svg>
-            <div class="visual-caption">1 و 2: أقصى اللسان (الحروف اللهوية)</div>
-          </div>
-          <div class="card-content">
-            <h2>أولاً: أقصى اللسان (مخرجان لحرفين)</h2>
-            <p><strong>1. القاف (ق):</strong> تخرج من أقصى اللسان (آخره من جهة الحلق والجهة اللحمية) مع ما يحاذيه من الحنك الأعلى.<br><strong>2. الكاف (ك):</strong> تخرج من أقصى اللسان أقرب قليلاً من القاف (بين اللحم الرخو واللحم الصلب).</p>
-            <div class="quote-box">🏷️ اللقب التجويدي: تُسمى القاف والكاف «الحروف اللهوية» لقربهما من اللهاة.</div>
-          </div>
-        </article>
-
-        <article class="lesson-card">
-          <div class="visual-box">
-            <svg viewBox="0 0 180 110" width="150"><path d="M25,85 Q90,25 155,85" stroke="#065f46" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="90" cy="46" r="18" fill="#d97706"/><text x="90" y="51" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">ج ش ي</text></svg>
-            <div class="visual-caption">3: وسط اللسان (الحروف الشجرية)</div>
-          </div>
-          <div class="card-content">
-            <h2>ثانياً: وسط اللسان (مخرج واحد لثلاثة حروف)</h2>
-            <p><strong>3. الجيم والشين والياء غير المدية (ج - ش - ي):</strong> تخرج من وسط اللسان مع ما يحاذيه من وسط الحنك الأعلى.</p>
-            <div class="quote-box">🏷️ اللقب التجويدي: تُسمى «الحروف الشجرية» لخروجها من شجر الفم (أي وسطه).</div>
-          </div>
-        </article>
-
-        <article class="lesson-card">
-          <div class="visual-box">
-            <svg viewBox="0 0 180 110" width="150"><ellipse cx="90" cy="58" rx="58" ry="34" fill="#d1fae5" stroke="#065f46" stroke-width="3"/><rect x="34" y="45" width="16" height="26" rx="6" fill="#059669"/><text x="42" y="63" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">ض</text><rect x="130" y="45" width="16" height="26" rx="6" fill="#f59e0b"/><text x="138" y="63" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">ل</text></svg>
-            <div class="visual-caption">4 و 5: حافة اللسان (الضاد واللام)</div>
-          </div>
-          <div class="card-content">
-            <h2>ثالثاً: حافة اللسان (مخرجان لحرفين)</h2>
-            <p><strong>4. الضاد (ض):</strong> من حافة اللسان اليمنى أو اليسرى (أو كلتيهما) مع ما يليها من الأضراس العليا، ويُسمى حرف الاستطالة.<br><strong>5. اللام (ل):</strong> يبدأ من منتهى مخرج الضاد إلى منتهى طرف اللسان مع ما يحاذيه من اللثة، وهو <strong>أوسع المخارج</strong>.</p>
-            <div class="quote-box">💡 فائدة: الضاد حرف الاستطالة، واللام أوسع مخارج الحروف.</div>
-          </div>
-        </article>
-
-        <article class="lesson-card">
-          <div class="visual-box">
-            <svg viewBox="0 0 180 110" width="150"><path d="M25,85 Q90,25 155,85" stroke="#065f46" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="132" cy="64" r="14" fill="#059669"/><text x="132" y="69" text-anchor="middle" fill="#fff" font-weight="bold" font-size="11">ط د ت</text><circle cx="148" cy="80" r="13" fill="#f59e0b"/><text x="148" y="84" text-anchor="middle" fill="#fff" font-weight="bold" font-size="11">ظ ذ ث</text></svg>
-            <div class="visual-caption">6 إلى 10: طرف اللسان ورأسه</div>
-          </div>
-          <div class="card-content">
-            <h2>رابعاً: طرف اللسان ورأسه (خمسة مخارج)</h2>
-            <p><strong>6. الطاء والدال والتاء (ط - د - ت):</strong> من ظهر طرف اللسان مع أصول الثنايا العليا (الحروف النطعية).<br><strong>7. النون (ن):</strong> من طرف اللسان مع أصول الثنايا العليا.<br><strong>8. الراء (ر):</strong> من طرف اللسان باقتراب شديد من أصول الثنايا العليا دون التصاق.<br><strong>9. الظاء والذال والثاء (ظ - ذ - ث):</strong> من ظهر طرف اللسان مع رؤوس الثنايا العليا (الحروف اللثوية).<br><strong>10. الصاد والزاي والسين (ص - ز - س):</strong> من رأس اللسان مع بقاء فرجة صغيرة يمر منها الصوت (الحروف الأسلية أو حروف الصفير).</p>
-            <div class="quote-box">🏷️ الألقاب: (ط د ت) نطعية، (ظ ذ ث) لثوية، (ص ز س) أسلية أو صفير.</div>
-          </div>
-        </article>
+      <div class="card-counter">
+        <span class="counter-badge" id="card-badge">البطاقة 1 من 4 : أقصى اللسان</span>
       </div>
-      <div class="cta-center">
-        <button type="button" class="btn-primary" id="btn-start-quiz">انتقل إلى تحدي المخارج العشرة 🎯</button>
+
+      <article class="lesson-card active-slide" id="slide-0">
+        <div class="visual-box">
+          <svg viewBox="0 0 180 110" width="165"><path d="M25,85 Q90,25 155,85" stroke="#065f46" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="45" cy="70" r="15" fill="#f59e0b"/><text x="45" y="75" text-anchor="middle" fill="#fff" font-weight="bold" font-size="15">ق</text><circle cx="75" cy="52" r="15" fill="#059669"/><text x="75" y="57" text-anchor="middle" fill="#fff" font-weight="bold" font-size="15">ك</text></svg>
+          <div class="visual-caption">1 و 2: أقصى اللسان (الحروف اللهوية)</div>
+        </div>
+        <div class="card-content">
+          <h2>أولاً: أقصى اللسان (مخرجان لحرفين)</h2>
+          <p><strong>1. القاف (ق):</strong> تخرج من أقصى اللسان (آخره من جهة الحلق والجهة اللحمية) مع ما يحاذيه من الحنك الأعلى.<br><strong>2. الكاف (ك):</strong> تخرج من أقصى اللسان أقرب قليلاً من القاف (بين اللحم الرخو واللحم الصلب).</p>
+          <div class="quote-box">🏷️ اللقب التجويدي: تُسمى القاف والكاف «الحروف اللهوية» لقربهما من اللهاة.</div>
+        </div>
+      </article>
+
+      <article class="lesson-card" id="slide-1">
+        <div class="visual-box">
+          <svg viewBox="0 0 180 110" width="165"><path d="M25,85 Q90,25 155,85" stroke="#065f46" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="90" cy="46" r="20" fill="#d97706"/><text x="90" y="51" text-anchor="middle" fill="#fff" font-weight="bold" font-size="14">ج ش ي</text></svg>
+          <div class="visual-caption">3: وسط اللسان (الحروف الشجرية)</div>
+        </div>
+        <div class="card-content">
+          <h2>ثانياً: وسط اللسان (مخرج واحد لثلاثة حروف)</h2>
+          <p><strong>3. الجيم والشين والياء غير المدية (ج - ش - ي):</strong> تخرج من وسط اللسان مع ما يحاذيه من وسط الحنك الأعلى.</p>
+          <div class="quote-box">🏷️ اللقب التجويدي: تُسمى «الحروف الشجرية» لخروجها من شجر الفم (أي وسطه).</div>
+        </div>
+      </article>
+
+      <article class="lesson-card" id="slide-2">
+        <div class="visual-box">
+          <svg viewBox="0 0 180 110" width="165"><ellipse cx="90" cy="58" rx="58" ry="34" fill="#d1fae5" stroke="#065f46" stroke-width="3"/><rect x="34" y="45" width="18" height="26" rx="6" fill="#059669"/><text x="43" y="63" text-anchor="middle" fill="#fff" font-weight="bold" font-size="14">ض</text><rect x="128" y="45" width="18" height="26" rx="6" fill="#f59e0b"/><text x="137" y="63" text-anchor="middle" fill="#fff" font-weight="bold" font-size="14">ل</text></svg>
+          <div class="visual-caption">4 و 5: حافة اللسان (الضاد واللام)</div>
+        </div>
+        <div class="card-content">
+          <h2>ثالثاً: حافة اللسان (مخرجان لحرفين)</h2>
+          <p><strong>4. الضاد (ض):</strong> من حافة اللسان اليمنى أو اليسرى (أو كلتيهما) مع ما يليها من الأضراس العليا، ويُسمى حرف الاستطالة.<br><strong>5. اللام (ل):</strong> يبدأ من منتهى مخرج الضاد إلى منتهى طرف اللسان مع ما يحاذيه من اللثة، وهو <strong>أوسع المخارج</strong>.</p>
+          <div class="quote-box">💡 فائدة: الضاد حرف الاستطالة، واللام أوسع مخارج الحروف.</div>
+        </div>
+      </article>
+
+      <article class="lesson-card" id="slide-3">
+        <div class="visual-box">
+          <svg viewBox="0 0 180 110" width="165"><path d="M25,85 Q90,25 155,85" stroke="#065f46" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="132" cy="64" r="15" fill="#059669"/><text x="132" y="69" text-anchor="middle" fill="#fff" font-weight="bold" font-size="11">ط د ت</text><circle cx="148" cy="80" r="14" fill="#f59e0b"/><text x="148" y="84" text-anchor="middle" fill="#fff" font-weight="bold" font-size="11">ظ ذ ث</text></svg>
+          <div class="visual-caption">6 إلى 10: طرف اللسان ورأسه</div>
+        </div>
+        <div class="card-content">
+          <h2>رابعاً: طرف اللسان ورأسه (خمسة مخارج)</h2>
+          <p><strong>6. (ط - د - ت):</strong> من ظهر طرف اللسان مع أصول الثنايا العليا (النطعية).<br><strong>7. (ن):</strong> من طرف اللسان مع أصول الثنايا العليا. &nbsp;|&nbsp; <strong>8. (ر):</strong> باقتراب شديد دون التصاق.<br><strong>9. (ظ - ذ - ث):</strong> من ظهر طرف اللسان مع رؤوس الثنايا العليا (اللثوية).<br><strong>10. (ص - ز - س):</strong> من رأس اللسان مع بقاء فرجة صغيرة (الأسلية أو الصفير).</p>
+          <div class="quote-box">🏷️ الألقاب: (ط د ت) نطعية، (ظ ذ ث) لثوية، (ص ز س) أسلية أو صفير.</div>
+        </div>
+      </article>
+
+      <div class="slider-controls">
+        <button type="button" class="btn-nav" id="btn-prev-card" disabled>➡️ البطاقة السابقة</button>
+        <button type="button" class="btn-primary" id="btn-start-quiz">انتقل للاختبار 🎯</button>
+        <button type="button" class="btn-nav" id="btn-next-card">البطاقة التالية ⬅️</button>
       </div>
     </section>
 
@@ -127,7 +138,7 @@
         <div class="question-title" id="q-title"></div>
         <div class="options-list" id="q-options"></div>
         <div class="feedback-msg" id="q-feedback"></div>
-        <div class="cta-center" style="margin-top:16px;">
+        <div style="text-align:center; margin-top:16px;">
           <button type="button" class="btn-primary" id="btn-next" style="display:none;">السؤال التالي ⬅️</button>
         </div>
       </div>
@@ -140,6 +151,19 @@
     </section>
   </div>
   <script>
+    var slideNames = new Array("البطاقة 1 من 4 : أقصى اللسان", "البطاقة 2 من 4 : وسط اللسان", "البطاقة 3 من 4 : حافة اللسان", "البطاقة 4 من 4 : طرف اللسان ورأسه");
+    var slideIdx = 0;
+    function updateSlides() {
+      for (var s = 0; s < 4; s++) {
+        document.getElementById("slide-" + s).classList.toggle("active-slide", s === slideIdx);
+      }
+      document.getElementById("card-badge").textContent = slideNames.slice(slideIdx, slideIdx + 1).pop();
+      document.getElementById("btn-prev-card").disabled = (slideIdx === 0);
+      document.getElementById("btn-next-card").disabled = (slideIdx === 3);
+    }
+    document.getElementById("btn-prev-card").addEventListener("click", function() { if (slideIdx > 0) { slideIdx--; beep("click"); updateSlides(); } });
+    document.getElementById("btn-next-card").addEventListener("click", function() { if (slideIdx < 3) { slideIdx++; beep("click"); updateSlides(); } });
+
     var rawLisan = "مقدمة الدرس|كم عدد المخارج الفرعية التي يضمها مخرج اللسان المحقّق؟|عشرة مخارج (10)|خمسة مخارج (5)|ثلاثة مخارج (3)|0|أحسنت! مخرج اللسان مخرج محقق وفيه عشرة مخارج.||أقصى اللسان|ما الحرفان اللذان يخرجان من أقصى اللسان ويُسميان بالحروف اللهوية؟|القاف والكاف (ق - ك)|الجيم والشين (ج - ش)|الصاد والسين (ص - س)|0|ممتاز! القاف والكاف يخرجان من أقصى اللسان ويُسميان الحروف اللهوية.||أقصى اللسان|ما الفرق الدقيق بين مخرج القاف ومخرج الكاف في أقصى اللسان؟|القاف من آخر اللسان (الجهة اللحمية)، والكاف أقرب قليلاً بين اللحم الرخو والصلب|القاف من طرف اللسان، والكاف من الشفتين|لا يوجد أي فرق بينهما|0|رائع! القاف أبعد قليلاً من جهة الحلق، والكاف أقرب منها.||وسط اللسان|ما الحروف التي تخرج من وسط اللسان مع وسط الحنك الأعلى وتُسمى الحروف الشجرية؟|الجيم والشين والياء غير المدية|الطاء والدال والتاء|الظاء والذال والثاء|0|صحيح! الجيم والشين والياء غير المدية تخرج من وسط اللسان وتُسمى الحروف الشجرية.||حافة اللسان|أي حرف يخرج من حافة اللسان اليمنى أو اليسرى مع الأضراس العليا ويُسمى حرف الاستطالة؟|حرف الضاد (ض)|حرف الراء (ر)|حرف النون (ن)|0|بارك الله فيك! الضاد يخرج من حافة اللسان ويُسمى حرف الاستطالة.||حافة اللسان|ما الحرف الذي يبدأ مخرجه من منتهى مخرج الضاد ويُعد «أوسع المخارج»؟|حرف اللام (ل)|حرف الكاف (ك)|حرف الزاي (ز)|0|أحسنت! حرف اللام هو أوسع مخارج الحروف.||طرف اللسان|تخرج الطاء والدال والتاء من ظهر طرف اللسان مع أصول الثنايا العليا، فماذا تُسمى؟|الحروف النطعية (لأنها تخرج من نطع الفم)|الحروف اللثوية|الحروف اللهوية|0|ممتاز! الطاء والدال والتاء تُسمى الحروف النطعية.||طرف اللسان|ما الحرف الذي يخرج من طرف اللسان باقتراب شديد من الثنايا العليا دون التصاق؟|حرف الراء (ر)|حرف الدال (د)|حرف القاف (ق)|0|رائع! الراء يخرج باقتراب شديد من طرف اللسان دون التصاق.||طرف اللسان|تخرج الظاء والذال والثاء من ظهر طرف اللسان مع رؤوس الثنايا العليا، فماذا تُسمى؟|الحروف اللثوية|الحروف الأسلية|الحروف الشجرية|0|صحيح! الظاء والذال والثاء تُسمى الحروف اللثوية.||رأس اللسان|تخرج الصاد والزاي والسين من رأس اللسان مع بقاء فرجة صغيرة يمر منها الصوت، فماذا تُسمى؟|الحروف الأسلية أو حروف الصفير|الحروف النطعية|الحروف اللهوية|0|بارك الله فيك! الصاد والزاي والسين هي الحروف الأسلية أو حروف الصفير.";
     var quizData = rawLisan.split("||").map(function(row) { var p = row.split("|"); return { theme: p.shift(), q: p.shift(), o0: p.shift(), o1: p.shift(), o2: p.shift(), ans: parseInt(p.shift(), 10), hint: p.shift() }; });
     var curIdx = 0, score = 0, answered = false, soundOn = true, audioCtx = null;
