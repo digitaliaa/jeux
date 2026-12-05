@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مغامرة إتقان التجويد: اللحن الجلي واللحن الخفي</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root { --emerald-950:#022c22; --emerald-900:#064e3b; --emerald-800:#065f46; --emerald-600:#059669; --emerald-100:#d1fae5; --emerald-50:#ecfdf5; --gold-700:#b45309; --gold-600:#d97706; --gold-500:#f59e0b; --gold-200:#fde68a; --gold-50:#fffbeb; --red-600:#dc2626; --red-50:#fef2f2; --slate-900:#0f172a; --slate-700:#334155; --slate-600:#475569; --slate-200:#e2e8f0; --white:#ffffff; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Cairo',sans-serif; background-color:#f4f7f5; background-image:radial-gradient(circle at 24px 24px,rgba(6,95,70,0.07) 2px,transparent 0); background-size:48px 48px; color:var(--slate-900); padding:14px 10px; display:flex; justify-content:center; }
+    .app-container { width:100%; max-width:900px; background:var(--white); border-radius:26px; box-shadow:0 22px 50px rgba(2,44,34,0.14); border:2px solid rgba(217,119,6,0.35); overflow:hidden; }
+    .hero-header { background:linear-gradient(135deg,var(--emerald-950),var(--emerald-800)); color:var(--white); padding:20px; text-align:center; border-bottom:4px solid var(--gold-500); position:relative; }
+    .basmala { font-family:'Amiri',serif; font-size:1.3rem; color:var(--gold-200); margin-bottom:4px; }
+    .hero-header h1 { font-family:'Amiri',serif; font-size:1.85rem; color:var(--white); margin-bottom:4px; }
+    .hero-header p { font-size:0.95rem; color:var(--emerald-100); }
+    .sound-btn { position:absolute; top:16px; left:16px; width:40px; height:40px; border-radius:50%; border:1px solid rgba(255,255,255,0.3); background:rgba(255,255,255,0.12); color:var(--white); font-size:1.15rem; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+    .nav-tabs { display:grid; grid-template-columns:repeat(2,1fr); background:var(--emerald-50); border-bottom:2px solid var(--emerald-100); }
+    .nav-tab { padding:14px 16px; border:none; background:transparent; font-family:'Cairo',sans-serif; font-size:1rem; font-weight:800; color:var(--slate-600); cursor:pointer; border-bottom:3px solid transparent; transition:all 0.25s ease; }
+    .nav-tab.active { color:var(--emerald-900); background:var(--white); border-bottom-color:var(--gold-600); }
+    .section-view { display:none; padding:22px 20px; }
+    .section-view.active { display:block; }
+    .card-counter { text-align:center; margin-bottom:14px; }
+    .counter-badge { display:inline-block; background:var(--gold-50); color:var(--gold-700); border:1.5px solid var(--gold-200); padding:5px 18px; border-radius:99px; font-weight:800; font-size:0.95rem; }
+    .lesson-card { display:none; background:var(--white); border:2px solid var(--emerald-600); border-radius:22px; padding:24px; box-shadow:0 10px 25px rgba(6,78,59,0.08); animation:fadeIn 0.3s ease; }
+    .lesson-card.active-slide { display:grid; grid-template-columns:240px 1fr; gap:22px; align-items:center; }
+    @keyframes fadeIn { from { opacity:0; transform:scale(0.98); } to { opacity:1; transform:scale(1); } }
+    .visual-box { background:var(--emerald-50); border:1.5px solid var(--emerald-100); border-radius:18px; padding:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:185px; }
+    .visual-caption { margin-top:10px; font-size:0.88rem; font-weight:800; color:var(--emerald-800); text-align:center; }
+    .card-content h2 { font-size:1.32rem; color:var(--emerald-900); margin-bottom:10px; }
+    .card-content p { color:var(--slate-700); line-height:1.8; margin-bottom:10px; font-size:1rem; }
+    .quote-box { background:var(--gold-50); border-right:4px solid var(--gold-600); padding:11px 15px; border-radius:10px; color:var(--slate-900); font-weight:700; font-size:0.95rem; margin-top:8px; }
+    .slider-controls { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:20px; flex-wrap:wrap; }
+    .btn-nav { background:var(--emerald-50); color:var(--emerald-900); border:2px solid var(--emerald-600); padding:11px 22px; border-radius:14px; font-family:'Cairo',sans-serif; font-size:1rem; font-weight:800; cursor:pointer; }
+    .btn-nav:hover:not(:disabled) { background:var(--emerald-800); color:var(--white); }
+    .btn-nav:disabled { opacity:0.4; cursor:not-allowed; }
+    .btn-primary { background:linear-gradient(135deg,var(--emerald-800),var(--emerald-900)); color:var(--white); border:2px solid var(--gold-500); padding:12px 26px; border-radius:14px; font-family:'Cairo',sans-serif; font-size:1.02rem; font-weight:800; cursor:pointer; box-shadow:0 8px 20px rgba(6,78,59,0.22); }
+    .quiz-hud { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:var(--emerald-50); padding:12px 18px; border-radius:14px; margin-bottom:14px; font-weight:700; }
+    .score-pill { background:var(--gold-50); color:var(--gold-700); border:1px solid var(--gold-200); padding:4px 14px; border-radius:99px; }
+    .progress-bar { width:100%; height:8px; background:var(--slate-200); border-radius:99px; overflow:hidden; margin-bottom:18px; }
+    .progress-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--emerald-600),var(--gold-500)); transition:width 0.35s ease; }
+    .question-box { background:var(--white); border:1.5px solid var(--slate-200); border-radius:20px; padding:20px; }
+    .question-theme { display:inline-block; background:var(--emerald-100); color:var(--emerald-900); font-size:0.82rem; font-weight:800; padding:4px 12px; border-radius:8px; margin-bottom:8px; }
+    .question-title { font-size:1.18rem; font-weight:800; color:var(--slate-900); line-height:1.6; margin-bottom:15px; }
+    .options-list { display:flex; flex-direction:column; gap:10px; }
+    .option-card { display:flex; align-items:center; gap:12px; width:100%; text-align:right; background:var(--white); border:2px solid var(--slate-200); border-radius:14px; padding:12px 16px; font-family:'Cairo',sans-serif; font-size:1rem; font-weight:700; color:var(--slate-900); cursor:pointer; }
+    .option-card:hover { border-color:var(--emerald-600); background:var(--emerald-50); }
+    .option-card.correct { background:var(--emerald-50); border-color:var(--emerald-600); color:var(--emerald-900); }
+    .option-card.wrong { background:var(--red-50); border-color:var(--red-600); color:var(--red-600); }
+    .feedback-msg { margin-top:12px; padding:11px 15px; border-radius:12px; font-weight:700; font-size:0.95rem; display:none; }
+    @media (max-width:650px) { .lesson-card.active-slide { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header class="hero-header">
+      <button type="button" id="sound-toggle" class="sound-btn" title="تفعيل أو كتم المؤثرات">🔊</button>
+      <div class="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <h1>مغامرة إتقان التجويد: اللحن الجلي والخفي</h1>
+      <p>تعلّم معنى اللحن في القراءة والفرق بين اللحن الجلي واللحن الخفي</p>
+    </header>
+
+    <nav class="nav-tabs">
+      <button type="button" class="nav-tab active" id="tab-lesson">📖 بطاقات الشرح المصوّر</button>
+      <button type="button" class="nav-tab" id="tab-quiz">🎯 تحدي اللحن الجلي والخفي (8 أسئلة)</button>
+    </nav>
+
+    <section id="view-lesson" class="section-view active">
+      <div class="card-counter">
+        <span class="counter-badge" id="card-badge">البطاقة 1 من 4 : تعريف اللحن وأقسامه</span>
+      </div>
+
+      <article class="lesson-card active-slide" id="slide-0">
+        <div class="visual-box">
+          <svg viewBox="0 0 180 110" width="165"><rect x="20" y="18" width="140" height="32" rx="10" fill="#065f46"/><text x="90" y="39" text-anchor="middle" fill="#fff" font-weight="bold" font-size="14">اللحن = الخطأ في القراءة</text><rect x="15" y="62" width="70" height="32" rx="8" fill="#dc2626"/><text x="50" y="83" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12">1. لحن جلي</text><rect x="95" y="62" width="70" height="32" rx="8" fill="#d97706"/><text x="130" y="83" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12">2. لحن خفي</text></svg>
+          <div class="visual-caption">المراد باللحن: الخطأ في القراءة</div>
+        </div>
+        <div class="card-content">
+          <h2>أولاً: تعريف اللحن وأقسامه</h2>
+          <p><strong>المراد باللحن:</strong> هو الخطأ والميل عن الصواب في قراءة القرآن الكريم.<br><strong>وينقسم اللحن إلى قسمين:</strong><br>1. <strong>اللحن الجلي</strong> (الواضح الظاهر).<br>2. <strong>اللحن الخفي</strong> (الدقيق غير الظاهر للعامة).</p>
+          <div class="quote-box">💡 تذكّر: يجب على قارئ القرآن تجنّب اللحن لتكون تلاوته صحيحة ومُتقنة.</div>
+        </div>
+      </article>
+
+      <article class="lesson-card" id="slide-1">
+        <div class="visual-box">
+          <svg viewBox="0 0 180 110" width="165"><circle cx="90" cy="48" r="32" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/><text x="90" y="54" text-anchor="middle" fill="#dc2626" font-weight="bold" font-size="16">لحن جلي</text><rect x="30" y="86" width="120" height="18" rx="6" fill="#dc2626"/><text x="90" y="99" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">يعرفه العلماء وعامة الناس</text></svg>
+          <div class="visual-caption">اللحن الجلي: يخل باللفظ إخلالاً ظاهراً</div>
+        </div>
+        <div class="card-content">
+          <h2>ثانياً: اللحن الجلي (الظاهر)</h2>
+          <p><strong>تعريفه:</strong> هو الخطأ الذي يطرأ على اللفظ فيُخلّ بمعناه (أو بإعرابه) إخلالاً ظاهراً.<br><strong>لماذا سُمي جليّاً؟</strong> لأنه واضح جداً؛ <strong>يعرفه علماء القراءة وعامة الناس</strong> على حد سواء.</p>
+          <div class="quote-box">📌 مثل: تبديل حرف بحرف (كقراءة «الذين» بالزاي) أو تغيير حركة تُغيّر المعنى (كضم تاء «أَنعَمتَ»).</div>
+        </div>
+      </article>
+
+      <article class="lesson-card" id="slide-2">
+        <div class="visual-box">
+          <svg viewBox="0 0 180 110" width="165"><circle cx="90" cy="48" r="32" fill="#fef3c7" stroke="#d97706" stroke-width="3"/><text x="90" y="54" text-anchor="middle" fill="#b45309" font-weight="bold" font-size="16">لحن خفي</text><rect x="30" y="86" width="120" height="18" rx="6" fill="#d97706"/><text x="90" y="99" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">يدركه أهل الفن في القراءة</text></svg>
+          <div class="visual-caption">اللحن الخفي: يتعلق بكمال إتقان النطق</div>
+        </div>
+        <div class="card-content">
+          <h2>ثالثاً: اللحن الخفي (الدقيق)</h2>
+          <p><strong>تعريفه:</strong> هو الخطأ الذي يتعلق <strong>بكمال إتقان النطق لا بتصحيحه</strong> (أي لا يغيّر أصل الكلمة ولا معناها).<br><strong>لماذا سُمي خفيّاً؟</strong> لأنه <strong>لا يدركه إلا أهل الفن في القراءة</strong> (علماء التجويد) <strong>ويخفى على العامة</strong>.</p>
+          <div class="quote-box">📌 مثل: ترك الغنّة أو تقصير المدّ الواجب أو عدم إتمام الترقيق والتفخيم.</div>
+        </div>
+      </article>
+
+      <article class="lesson-card" id="slide-3">
+        <div class="visual-box">
+          <svg viewBox="0 0 180 110" width="165"><rect x="14" y="20" width="70" height="70" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="49" y="48" text-anchor="middle" fill="#dc2626" font-weight="bold" font-size="13">الجلي</text><text x="49" y="68" text-anchor="middle" fill="#7f1d1d" font-size="10">يُخل باللفظ</text><rect x="96" y="20" width="70" height="70" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="131" y="48" text-anchor="middle" fill="#b45309" font-weight="bold" font-size="13">الخفي</text><text x="131" y="68" text-anchor="middle" fill="#78350f" font-size="10">يُخل بالإتقان</text></svg>
+          <div class="visual-caption">مقارنة سريعة بين الجلي والخفي</div>
+        </div>
+        <div class="card-content">
+          <h2>رابعاً: كيف أميّز بينهما بسهولة؟</h2>
+          <p>• إذا كان الخطأ <strong>يُغيّر الحرف أو الحركة</strong> ويُخل باللفظ إخلالاً ظاهراً يعرفه الجميع ⬅️ فهو <strong>لحن جلي</strong>.<br>• إذا كان الخطأ <strong>ينقص من كمال إتقان التجويد</strong> ولا يدركه إلا أهل الفن ويخفى على العامة ⬅️ فهو <strong>لحن خفي</strong>.</p>
+          <div class="quote-box">🏆 بطل التجويد يتعلم أحكام التلاوة ليسلم لسانه من اللحن الجلي والخفي معاً!</div>
+        </div>
+      </article>
+
+      <div class="slider-controls">
+        <button type="button" class="btn-nav" id="btn-prev-card" disabled>➡️ البطاقة السابقة</button>
+        <button type="button" class="btn-primary" id="btn-start-quiz">انتقل للاختبار 🎯</button>
+        <button type="button" class="btn-nav" id="btn-next-card">البطاقة التالية ⬅️</button>
+      </div>
+    </section>
+
+    <section id="view-quiz" class="section-view">
+      <div class="quiz-hud">
+        <span id="q-progress">السؤال 1 من 8</span>
+        <span class="score-pill" id="q-score">النقاط: 0 ⭐</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="question-box" id="quiz-box">
+        <span class="question-theme" id="q-theme">اللحن في القراءة</span>
+        <div class="question-title" id="q-title"></div>
+        <div class="options-list" id="q-options"></div>
+        <div class="feedback-msg" id="q-feedback"></div>
+        <div style="text-align:center; margin-top:16px;">
+          <button type="button" class="btn-primary" id="btn-next" style="display:none;">السؤال التالي ⬅️</button>
+        </div>
+      </div>
+      <div class="question-box" id="result-box" style="display:none; text-align:center;">
+        <div style="font-size:3.5rem; margin-bottom:10px;">🏆</div>
+        <h2 style="font-family:'Amiri',serif; font-size:1.8rem; color:var(--emerald-900); margin-bottom:8px;">بارك الله فيك! أتممت تحدي اللحن الجلي والخفي</h2>
+        <p id="final-score" style="font-size:1.15rem; font-weight:800; color:var(--gold-700); margin-bottom:18px;"></p>
+        <button type="button" class="btn-primary" id="btn-restart">🔄 أعد الاختبار مرة أخرى</button>
+      </div>
+    </section>
+  </div>
+  <script>
+    var slideNames = new Array("البطاقة 1 من 4 : تعريف اللحن وأقسامه", "البطاقة 2 من 4 : اللحن الجلي", "البطاقة 3 من 4 : اللحن الخفي", "البطاقة 4 من 4 : المقارنة بينهما");
+    var slideIdx = 0;
+    function updateSlides() {
+      for (var s = 0; s < 4; s++) { document.getElementById("slide-" + s).classList.toggle("active-slide", s === slideIdx); }
+      document.getElementById("card-badge").textContent = slideNames.slice(slideIdx, slideIdx + 1).pop();
+      document.getElementById("btn-prev-card").disabled = (slideIdx === 0);
+      document.getElementById("btn-next-card").disabled = (slideIdx === 3);
+    }
+    document.getElementById("btn-prev-card").addEventListener("click", function() { if (slideIdx > 0) { slideIdx--; beep("click"); updateSlides(); } });
+    document.getElementById("btn-next-card").addEventListener("click", function() { if (slideIdx < 3) { slideIdx++; beep("click"); updateSlides(); } });
+
+    var rawLahn = "تعريف اللحن|ما المراد بـ «اللحن» في علم التجويد؟|الخطأ في القراءة|المد الطويل|الوقف التام|0|أحسنت! المراد باللحن هو الخطأ في القراءة.||أقسام اللحن|إلى كم قسم ينقسم اللحن في قراءة القرآن الكريم؟|ينقسم إلى قسمين: اللحن الجلي واللحن الخفي|ينقسم إلى خمسة أقسام|لا ينقسم إلى أي قسم|0|ممتاز! ينقسم اللحن إلى قسمين: جلي وخفي.||اللحن الجلي|ما تعريف «اللحن الجلي»؟|الخطأ الذي يطرأ على اللفظ فيُخلّ بمعناه إخلالاً ظاهراً|الخطأ الذي يتعلق بكمال إتقان النطق فقط|الوقف على رأس الآية|0|رائع! اللحن الجلي يطرأ على اللفظ فيُخلّ بمعناه إخلالاً ظاهراً.||اللحن الجلي|من الذي يعرف «اللحن الجلي» ويدركه عند وقوعه؟|علماء القراءة وعامة الناس|أهل الفن في القراءة فقط دون العامة|لا يعرفه أحد|0|صحيح! اللحن الجلي واضح جداً يعرفه علماء القراءة وعامة الناس.||اللحن الخفي|ما تعريف «اللحن الخفي»؟|الخطأ الذي يتعلق بكمال إتقان النطق لا بتصحيحه|الخطأ الذي يبدل الحرف بحرف آخر|الخطأ الذي يغيّر معنى الكلمة تغييراً ظاهراً|0|بارك الله فيك! اللحن الخفي يتعلق بكمال إتقان النطق لا بتصحيحه.||اللحن الخفي|من الذي يدرك «اللحن الخفي»؟|أهل الفن في القراءة فقط ويخفى على العامة|عامة الناس جميعاً|المبتدئون في القراءة فقط|0|أحسنت! اللحن الخفي لا يدركه إلا أهل الفن في القراءة ويخفى على العامة.||تطبيق عملي|إذا قرأ شخص كلمة «أَنْعَمْتَ» بضم التاء «أَنْعَمْتُ» فغيّر المعنى، فما نوع هذا اللحن؟|لحن جلي|لحن خفي|ليس بلحن|0|ممتاز! تغيير الحركة الذي يُخل باللفظ والمعنى هو لحن جلي.||تطبيق عملي|إذا قرأ شخص الآية بصحة الحروف والحركات لكنه ترك الغنّة في النون المشددة، فما نوع هذا اللحن؟|لحن خفي|لحن جلي|إظهار حلقي|0|رائع! ترك الغنّة ينقص من كمال إتقان النطق فيُعد لحناً خفياً.";
+
+    var quizData = rawLahn.split("||").map(function(row) {
+      var p = row.split("|");
+      return { theme: p.shift(), q: p.shift(), o0: p.shift(), o1: p.shift(), o2: p.shift(), ans: parseInt(p.shift(), 10), hint: p.shift() };
+    });
+
+    var curIdx = 0, score = 0, answered = false, soundOn = true, audioCtx = null;
+    function beep(type) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) { var A = window.AudioContext || window.webkitAudioContext; if (A) audioCtx = new A(); }
+        if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+        var osc = audioCtx.createOscillator(), g = audioCtx.createGain(), t = audioCtx.currentTime;
+        osc.connect(g); g.connect(audioCtx.destination);
+        if (type === "win") { osc.type = "sine"; osc.frequency.setValueAtTime(523.25, t); osc.frequency.setValueAtTime(659.25, t + 0.1); osc.frequency.setValueAtTime(783.99, t + 0.2); g.gain.setValueAtTime(0.2, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.45); osc.start(t); osc.stop(t + 0.45); }
+        else if (type === "lose") { osc.type = "triangle"; osc.frequency.setValueAtTime(220, t); osc.frequency.setValueAtTime(170, t + 0.16); g.gain.setValueAtTime(0.2, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.4); osc.start(t); osc.stop(t + 0.4); }
+        else { osc.type = "sine"; osc.frequency.setValueAtTime(440, t); g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12); osc.start(t); osc.stop(t + 0.12); }
+      } catch (e) {}
+    }
+    document.getElementById("sound-toggle").addEventListener("click", function() { soundOn = !soundOn; this.textContent = soundOn ? "🔊" : "🔇"; beep("click"); });
+    function switchTab(mode) {
+      beep("click");
+      document.getElementById("tab-lesson").classList.toggle("active", mode === "lesson");
+      document.getElementById("tab-quiz").classList.toggle("active", mode === "quiz");
+      document.getElementById("view-lesson").classList.toggle("active", mode === "lesson");
+      document.getElementById("view-quiz").classList.toggle("active", mode === "quiz");
+      if (mode === "quiz" && curIdx === 0 && !answered) loadQ();
+    }
+    document.getElementById("tab-lesson").addEventListener("click", function() { switchTab("lesson"); });
+    document.getElementById("tab-quiz").addEventListener("click", function() { switchTab("quiz"); });
+    document.getElementById("btn-start-quiz").addEventListener("click", function() { switchTab("quiz"); });
+
+    function loadQ() {
+      answered = false;
+      var item = quizData.slice(curIdx, curIdx + 1).pop();
+      document.getElementById("q-progress").textContent = "السؤال " + (curIdx + 1) + " من " + quizData.length;
+      document.getElementById("progress-fill").style.width = ((curIdx / quizData.length) * 100) + "%";
+      document.getElementById("q-theme").textContent = item.theme;
+      document.getElementById("q-title").textContent = item.q;
+      var fb = document.getElementById("q-feedback"); fb.style.display = "none";
+      document.getElementById("btn-next").style.display = "none";
+      var box = document.getElementById("q-options"); box.innerHTML = "";
+
+      var choices = new Array({ txt: item.o0, ok: true }, { txt: item.o1, ok: false }, { txt: item.o2, ok: false });
+      choices.sort(function() { return Math.random() - 0.5; });
+
+      choices.forEach(function(ch) {
+        var btn = document.createElement("button"); btn.type = "button"; btn.className = "option-card"; btn.textContent = ch.txt;
+        btn.dataset.ok = ch.ok ? "1" : "0";
+        btn.addEventListener("click", function() { checkQ(ch.ok, btn, item); });
+        box.appendChild(btn);
+      });
+    }
+
+    function checkQ(isRight, btn, item) {
+      if (answered) return; answered = true;
+      var btns = document.getElementById("q-options").querySelectorAll(".option-card");
+      var fb = document.getElementById("q-feedback"); fb.style.display = "block";
+      if (isRight) {
+        score++; beep("win"); document.getElementById("q-score").textContent = "النقاط: " + score + " ⭐";
+        btn.classList.add("correct"); fb.style.background = "var(--emerald-50)"; fb.style.color = "var(--emerald-900)"; fb.textContent = "🎉 " + item.hint;
+      } else {
+        beep("lose"); btn.classList.add("wrong");
+        btns.forEach(function(b) { if (b.dataset.ok === "1") b.classList.add("correct"); });
+        fb.style.background = "var(--red-50)"; fb.style.color = "var(--red-600)"; fb.textContent = "❌ الإجابة الصحيحة: " + item.o0;
+      }
+      var nxt = document.getElementById("btn-next"); nxt.style.display = "inline-block";
+      nxt.textContent = (curIdx === quizData.length - 1) ? "عرض النتيجة النهائية 🏆" : "السؤال التالي ⬅️";
+    }
+    document.getElementById("btn-next").addEventListener("click", function() {
+      beep("click"); curIdx++;
+      if (curIdx < quizData.length) loadQ();
+      else { document.getElementById("progress-fill").style.width = "100%"; document.getElementById("quiz-box").style.display = "none"; document.getElementById("result-box").style.display = "block"; document.getElementById("final-score").textContent = "حصلت على " + score + " من " + quizData.length + " نجوم! ⭐"; beep("win"); }
+    });
+    document.getElementById("btn-restart").addEventListener("click", function() { beep("click"); curIdx = 0; score = 0; document.getElementById("q-score").textContent = "النقاط: 0 ⭐"; document.getElementById("result-box").style.display = "none"; document.getElementById("quiz-box").style.display = "block"; loadQ(); });
+  </script>
+</body>
+</html>
