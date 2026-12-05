@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مغامرة التاريخ: أمثل العصور التاريخية في قطار التاريخ</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root { --primary-950:#1e1b4b; --primary-900:#312e81; --primary-800:#3730a3; --primary-600:#4f46e5; --primary-100:#e0e7ff; --primary-50:#eef2ff; --gold-700:#b45309; --gold-600:#d97706; --gold-500:#f59e0b; --gold-200:#fde68a; --gold-50:#fffbeb; --red-600:#dc2626; --red-50:#fef2f2; --slate-900:#0f172a; --slate-700:#334155; --slate-600:#475569; --slate-200:#e2e8f0; --white:#ffffff; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Cairo',sans-serif; background-color:#f4f6fb; background-image:radial-gradient(circle at 24px 24px,rgba(55,48,163,0.07) 2px,transparent 0); background-size:48px 48px; color:var(--slate-900); padding:14px 10px; display:flex; justify-content:center; }
+    .app-container { width:100%; max-width:900px; background:var(--white); border-radius:26px; box-shadow:0 22px 50px rgba(30,27,75,0.14); border:2px solid rgba(217,119,6,0.35); overflow:hidden; }
+    .hero-header { background:linear-gradient(135deg,var(--primary-950),var(--primary-800)); color:var(--white); padding:20px; text-align:center; border-bottom:4px solid var(--gold-500); position:relative; }
+    .basmala { font-family:'Amiri',serif; font-size:1.25rem; color:var(--gold-200); margin-bottom:4px; }
+    .hero-header h1 { font-family:'Amiri',serif; font-size:1.85rem; color:var(--white); margin-bottom:4px; }
+    .hero-header p { font-size:0.95rem; color:var(--primary-100); }
+    .sound-btn { position:absolute; top:16px; left:16px; width:40px; height:40px; border-radius:50%; border:1px solid rgba(255,255,255,0.3); background:rgba(255,255,255,0.12); color:var(--white); font-size:1.15rem; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+    .nav-tabs { display:grid; grid-template-columns:repeat(2,1fr); background:var(--primary-50); border-bottom:2px solid var(--primary-100); }
+    .nav-tab { padding:14px 16px; border:none; background:transparent; font-family:'Cairo',sans-serif; font-size:1rem; font-weight:800; color:var(--slate-600); cursor:pointer; border-bottom:3px solid transparent; transition:all 0.25s ease; }
+    .nav-tab.active { color:var(--primary-900); background:var(--white); border-bottom-color:var(--gold-600); }
+    .section-view { display:none; padding:22px 20px; }
+    .section-view.active { display:block; }
+    .card-counter { text-align:center; margin-bottom:14px; }
+    .counter-badge { display:inline-block; background:var(--gold-50); color:var(--gold-700); border:1.5px solid var(--gold-200); padding:5px 18px; border-radius:99px; font-weight:800; font-size:0.95rem; }
+    .lesson-card { display:none; background:var(--white); border:2px solid var(--primary-600); border-radius:22px; padding:24px; box-shadow:0 10px 25px rgba(55,48,163,0.08); animation:fadeIn 0.3s ease; }
+    .lesson-card.active-slide { display:grid; grid-template-columns:240px 1fr; gap:22px; align-items:center; }
+    @keyframes fadeIn { from { opacity:0; transform:scale(0.98); } to { opacity:1; transform:scale(1); } }
+    .visual-box { background:var(--primary-50); border:1.5px solid var(--primary-100); border-radius:18px; padding:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:185px; }
+    .visual-caption { margin-top:10px; font-size:0.88rem; font-weight:800; color:var(--primary-800); text-align:center; }
+    .card-content h2 { font-size:1.32rem; color:var(--primary-900); margin-bottom:10px; }
+    .card-content p { color:var(--slate-700); line-height:1.8; margin-bottom:10px; font-size:1rem; }
+    .quote-box { background:var(--gold-50); border-right:4px solid var(--gold-600); padding:11px 15px; border-radius:10px; color:var(--slate-900); font-weight:700; font-size:0.95rem; margin-top:8px; }
+    .slider-controls { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:20px; flex-wrap:wrap; }
+    .btn-nav { background:var(--primary-50); color:var(--primary-900); border:2px solid var(--primary-600); padding:11px 22px; border-radius:14px; font-family:'Cairo',sans-serif; font-size:1rem; font-weight:800; cursor:pointer; }
+    .btn-nav:hover:not(:disabled) { background:var(--primary-800); color:var(--white); }
+    .btn-nav:disabled { opacity:0.4; cursor:not-allowed; }
+    .btn-primary { background:linear-gradient(135deg,var(--primary-800),var(--primary-900)); color:var(--white); border:2px solid var(--gold-500); padding:12px 26px; border-radius:14px; font-family:'Cairo',sans-serif; font-size:1.02rem; font-weight:800; cursor:pointer; box-shadow:0 8px 20px rgba(55,48,163,0.22); }
+    .quiz-hud { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:var(--primary-50); padding:12px 18px; border-radius:14px; margin-bottom:14px; font-weight:700; }
+    .score-pill { background:var(--gold-50); color:var(--gold-700); border:1px solid var(--gold-200); padding:4px 14px; border-radius:99px; }
+    .progress-bar { width:100%; height:8px; background:var(--slate-200); border-radius:99px; overflow:hidden; margin-bottom:18px; }
+    .progress-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--primary-600),var(--gold-500)); transition:width 0.35s ease; }
+    .question-box { background:var(--white); border:1.5px solid var(--slate-200); border-radius:20px; padding:20px; }
+    .question-theme { display:inline-block; background:var(--primary-100); color:var(--primary-900); font-size:0.82rem; font-weight:800; padding:4px 12px; border-radius:8px; margin-bottom:8px; }
+    .question-title { font-size:1.18rem; font-weight:800; color:var(--slate-900); line-height:1.6; margin-bottom:15px; }
+    .options-list { display:flex; flex-direction:column; gap:10px; }
+    .option-card { display:flex; align-items:center; gap:12px; width:100%; text-align:right; background:var(--white); border:2px solid var(--slate-200); border-radius:14px; padding:12px 16px; font-family:'Cairo',sans-serif; font-size:1rem; font-weight:700; color:var(--slate-900); cursor:pointer; }
+    .option-card:hover { border-color:var(--primary-600); background:var(--primary-50); }
+    .option-card.correct { background:#ecfdf5; border-color:#059669; color:#064e3b; }
+    .option-card.wrong { background:var(--red-50); border-color:var(--red-600); color:var(--red-600); }
+    .feedback-msg { margin-top:12px; padding:11px 15px; border-radius:12px; font-weight:700; font-size:0.95rem; display:none; }
+    @media (max-width:650px) { .lesson-card.active-slide { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header class="hero-header">
+      <button type="button" id="sound-toggle" class="sound-btn" title="تفعيل أو كتم المؤثرات">🔊</button>
+      <div class="basmala">مادة الاجتماعيات - مكون التاريخ</div>
+      <h1>الدرس الأول: أمثّل العصور التاريخية في قطار التاريخ</h1>
+      <p>تعرّف على نوعي التقويم وعصور ما قبل التاريخ وعصور التاريخ الأربعة</p>
+    </header>
+
+    <nav class="nav-tabs">
+      <button type="button" class="nav-tab active" id="tab-lesson">🚂 بطاقات قطار التاريخ</button>
+      <button type="button" class="nav-tab" id="tab-quiz">🎯 تحدي العصور التاريخية (10 أسئلة)</button>
+    </nav>
+
+    <section id="view-lesson" class="section-view active">
+      <div class="card-counter">
+        <span class="counter-badge" id="card-badge">البطاقة 1 من 4 : نوعا التقويم المعتمدان</span>
+      </div>
+
+      <article class="lesson-card active-slide" id="slide-0">
+        <div class="visual-box">
+          <svg viewBox="0 0 180 110" width="165"><rect x="14" y="20" width="70" height="70" rx="12" fill="#3730a3"/><text x="49" y="50" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">الميلادي</text><text x="49" y="70" text-anchor="middle" fill="#e0e7ff" font-size="11">1 ميلادية</text><rect x="96" y="20" width="70" height="70" rx="12" fill="#059669"/><text x="131" y="50" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">الهجري</text><text x="131" y="70" text-anchor="middle" fill="#d1fae5" font-size="10">1 هـ = 622 م</text></svg>
+          <div class="visual-caption">التقويم الميلادي والتقويم الهجري</div>
+        </div>
+        <div class="card-content">
+          <h2>1- نوعا التقويم المعتمدان في التأريخ</h2>
+          <p>• <strong>التأريخ المسيحي (الميلادي):</strong> يبدأ بميلاد المسيح عيسى عليه السلام أي سنة <strong>1 ميلادية</strong> التي تفصلنا عن عصور ما قبل الميلاد.<br>• <strong>التأريخ الإسلامي (الهجري):</strong> يبدأ بهجرة الرسول ﷺ في سنة <strong>1 هجرية</strong> الموافق لسنة <strong>622 ميلادية</strong>.</p>
+          <div class="quote-box">📅 فائدة: نعتمد التقويمين الميلادي والهجري لضبط زمن وقوع الأحداث التاريخية.</div>
+        </div>
+      </article>
+
+      <article class="lesson-card" id="slide-1">
+        <div class="visual-box">
+          <svg viewBox="0 0 180 110" width="165"><rect x="14" y="22" width="70" height="66" rx="12" fill="#d97706"/><text x="49" y="50" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12">الحجري القديم</text><text x="49" y="68" text-anchor="middle" fill="#fef3c7" font-size="10">3 م - 8000 ق.م</text><rect x="96" y="22" width="70" height="66" rx="12" fill="#4f46e5"/><text x="131" y="50" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12">الحجري الحديث</text><text x="131" y="68" text-anchor="middle" fill="#e0e7ff" font-size="10">8000 - 3500 ق.م</text></svg>
+          <div class="visual-caption">ما قبل اختراع الكتابة (3500 ق.م)</div>
+        </div>
+        <div class="card-content">
+          <h2>2- عصور ما قبل التاريخ</h2>
+          <p>يفصل بين عصور ما قبل التاريخ وعصور التاريخ <strong>اختراع الكتابة سنة 3500 ق.م</strong>. وتنقسم عصور ما قبل التاريخ إلى:<br>• <strong>العصر الحجري القديم:</strong> استعمل فيه الإنسان <strong>الحجارة المنحوتة</strong> (من 3 ملايين سنة ق.م إلى ظهور الزراعة 8000 ق.م).<br>• <strong>العصر الحجري الحديث:</strong> استعمل فيه <strong>الحجارة المصقولة</strong> (من 8000 ق.م إلى اختراع الكتابة 3500 ق.م).</p>
+          <div class="quote-box">🪨 تذكّر: الحجري القديم = حجارة منحوتة | الحجري الحديث = حجارة مصقولة.</div>
+        </div>
+      </article>
+
+      <article class="lesson-card" id="slide-2">
+        <div class="visual-box">
+          <svg viewBox="0 0 180 110" width="165"><rect x="14" y="24" width="72" height="62" rx="10" fill="#065f46"/><text x="50" y="50" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12">العصر القديم</text><text x="50" y="68" text-anchor="middle" fill="#d1fae5" font-size="10">3500 ق.م - 476 م</text><rect x="94" y="24" width="72" height="62" rx="10" fill="#b45309"/><text x="130" y="50" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12">العصر الوسيط</text><text x="130" y="68" text-anchor="middle" fill="#fef3c7" font-size="10">476 م - 1492 م</text></svg>
+          <div class="visual-caption">العربتان الأولى والثانية في قطار التاريخ</div>
+        </div>
+        <div class="card-content">
+          <h2>3- عصور التاريخ (القديم والوسيط)</h2>
+          <p>• <strong>1. العصر القديم:</strong> يمتد من اختراع الكتابة سنة <strong>3500 ق.م</strong> إلى سقوط الإمبراطورية الرومانية سنة <strong>476 ميلادية</strong>.<br>• <strong>2. العصر الوسيط:</strong> يمتد من سنة <strong>476 م</strong> إلى اكتشاف أمريكا سنة <strong>1492 ميلادية</strong>.</p>
+          <div class="quote-box">🚂 محطات القطار: 3500 ق.م (الكتابة) ⬅️ 476 م (سقوط روما) ⬅️ 1492 م (اكتشاف أمريكا).</div>
+        </div>
+      </article>
+
+      <article class="lesson-card" id="slide-3">
+        <div class="visual-box">
+          <svg viewBox="0 0 180 110" width="165"><rect x="14" y="24" width="72" height="62" rx="10" fill="#312e81"/><text x="50" y="50" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12">العصر الحديث</text><text x="50" y="68" text-anchor="middle" fill="#e0e7ff" font-size="10">1492 م - 1789 م</text><rect x="94" y="24" width="72" height="62" rx="10" fill="#059669"/><text x="130" y="50" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12">العصر المعاصر</text><text x="130" y="68" text-anchor="middle" fill="#d1fae5" font-size="10">1789 م - الآن</text></svg>
+          <div class="visual-caption">العربتان الثالثة والرابعة في قطار التاريخ</div>
+        </div>
+        <div class="card-content">
+          <h2>4- عصور التاريخ (الحديث والمعاصر)</h2>
+          <p>• <strong>3. العصر الحديث:</strong> يمتد من اكتشاف أمريكا سنة <strong>1492 م</strong> إلى قيام الثورة الفرنسية سنة <strong>1789 ميلادية</strong>.<br>• <strong>4. العصر المعاصر:</strong> يمتد من قيام الثورة الفرنسية سنة <strong>1789 م</strong> إلى <strong>الآن</strong>.</p>
+          <div class="quote-box">🏆 خلاصة: يساعدنا قطار التاريخ على تمثيل الزمن والعصور التاريخية بوضوح!</div>
+        </div>
+      </article>
+
+      <div class="slider-controls">
+        <button type="button" class="btn-nav" id="btn-prev-card" disabled>➡️ البطاقة السابقة</button>
+        <button type="button" class="btn-primary" id="btn-start-quiz">انتقل للاختبار 🎯</button>
+        <button type="button" class="btn-nav" id="btn-next-card">البطاقة التالية ⬅️</button>
+      </div>
+    </section>
+
+    <section id="view-quiz" class="section-view">
+      <div class="quiz-hud">
+        <span id="q-progress">السؤال 1 من 10</span>
+        <span class="score-pill" id="q-score">النقاط: 0 ⭐</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="question-box" id="quiz-box">
+        <span class="question-theme" id="q-theme">مكون التاريخ</span>
+        <div class="question-title" id="q-title"></div>
+        <div class="options-list" id="q-options"></div>
+        <div class="feedback-msg" id="q-feedback"></div>
+        <div style="text-align:center; margin-top:16px;">
+          <button type="button" class="btn-primary" id="btn-next" style="display:none;">السؤال التالي ⬅️</button>
+        </div>
+      </div>
+      <div class="question-box" id="result-box" style="display:none; text-align:center;">
+        <div style="font-size:3.5rem; margin-bottom:10px;">🏆</div>
+        <h2 style="font-family:'Amiri',serif; font-size:1.8rem; color:var(--primary-900); margin-bottom:8px;">أحسنت! أتممت رحلة قطار التاريخ بنجاح</h2>
+        <p id="final-score" style="font-size:1.15rem; font-weight:800; color:var(--gold-700); margin-bottom:18px;"></p>
+        <button type="button" class="btn-primary" id="btn-restart">🔄 أعد الاختبار مرة أخرى</button>
+      </div>
+    </section>
+  </div>
+  <script>
+    var slideNames = new Array("البطاقة 1 من 4 : نوعا التقويم المعتمدان", "البطاقة 2 من 4 : عصور ما قبل التاريخ", "البطاقة 3 من 4 : العصر القديم والوسيط", "البطاقة 4 من 4 : العصر الحديث والمعاصر");
+    var slideIdx = 0;
+    function updateSlides() {
+      for (var s = 0; s < 4; s++) { document.getElementById("slide-" + s).classList.toggle("active-slide", s === slideIdx); }
+      document.getElementById("card-badge").textContent = slideNames.slice(slideIdx, slideIdx + 1).pop();
+      document.getElementById("btn-prev-card").disabled = (slideIdx === 0);
+      document.getElementById("btn-next-card").disabled = (slideIdx === 3);
+    }
+    document.getElementById("btn-prev-card").addEventListener("click", function() { if (slideIdx > 0) { slideIdx--; beep("click"); updateSlides(); } });
+    document.getElementById("btn-next-card").addEventListener("click", function() { if (slideIdx < 3) { slideIdx++; beep("click"); updateSlides(); } });
+
+    var rawTarikh1 = "التقويم|بماذا يبدأ التأريخ المسيحي (الميلادي)؟|بميلاد المسيح عيسى عليه السلام (1 ميلادية)|بهجرة الرسول ﷺ|باكتشاف أمريكا|0|أحسنت! يبدأ التقويم الميلادي بميلاد المسيح عيسى عليه السلام في 1 ميلادية.||التقويم|بماذا يبدأ التأريخ الإسلامي (الهجري) وبأي سنة ميلادية يوافق؟|بهجرة الرسول ﷺ في 1 هجرية الموافق لسنة 622 ميلادية|بفتح مكة سنة 100 ميلادية|باختراع الكتابة سنة 3500 ق.م|0|ممتاز! يبدأ بهجرة الرسول ﷺ في 1 هجرية الموافق لسنة 622 م.||ما قبل التاريخ|ما الحدث الذي يفصل بين عصور ما قبل التاريخ وعصور التاريخ؟|اختراع الكتابة سنة 3500 قبل الميلاد|الثورة الفرنسية سنة 1789 م|سقوط الإمبراطورية الرومانية 476 م|0|رائع! اختراع الكتابة سنة 3500 ق.م هو الحد الفاصل بينهما.||ما قبل التاريخ|ماذا استعمل الإنسان في «العصر الحجري القديم» ومتى ظهر؟|الحجارة المنحوتة، من 3 ملايين سنة ق.م إلى 8000 ق.م|الحجارة المصقولة، من 8000 ق.م إلى 3500 ق.م|المعادن المنصهرة|0|صحيح! استعمل الحجارة المنحوتة حتى ظهور الزراعة 8000 ق.م.||ما قبل التاريخ|ماذا استعمل الإنسان في «العصر الحجري الحديث»؟|الحجارة المصقولة (من 8000 ق.م إلى 3500 ق.م)|الحجارة المنحوتة فقط|الورق والحبر|0|بارك الله فيك! استعمل الحجارة المصقولة إلى غاية اختراع الكتابة.||عصور التاريخ|كم عدد عصور التاريخ؟|أربعة عصور (القديم، الوسيط، الحديث، المعاصر)|عصران اثنان فقط|سبعة عصور|0|أحسنت! عصور التاريخ أربعة عصور.||العصر القديم|متى يبدأ «العصر القديم» ومتى ينتهي؟|من 3500 ق.م إلى سقوط الإمبراطورية الرومانية سنة 476 م|من 476 م إلى 1492 م|من 1789 م إلى الآن|0|ممتاز! يمتد العصر القديم من اختراع الكتابة 3500 ق.م إلى سقوط روما 476 م.||العصر الوسيط|ما الحدث الذي ينتهي به «العصر الوسيط» سنة 1492 ميلادية؟|اكتشاف أمريكا سنة 1492 م|اختراع الكتابة|ظهور الزراعة|0|رائع! يمتد العصر الوسيط من 476 م إلى اكتشاف أمريكا سنة 1492 م.||العصر الحديث|متى يبدأ «العصر الحديث» ومتى ينتهي؟|من اكتشاف أمريكا 1492 م إلى الثورة الفرنسية سنة 1789 م|من 3500 ق.م إلى 476 م|من 8000 ق.م إلى 3500 ق.م|0|صحيح! يمتد العصر الحديث من 1492 م إلى الثورة الفرنسية 1789 م.||العصر المعاصر|متى بدأ «العصر المعاصر»؟|من الثورة الفرنسية سنة 1789 م إلى الآن|من سقوط الإمبراطورية الرومانية 476 م|من 1 هجرية 622 م|0|بارك الله فيك! بدأ العصر المعاصر من الثورة الفرنسية 1789 م ويمتد إلى الآن.";
+
+    var quizData = rawTarikh1.split("||").map(function(row) {
+      var p = row.split("|");
+      return { theme: p.shift(), q: p.shift(), o0: p.shift(), o1: p.shift(), o2: p.shift(), ans: parseInt(p.shift(), 10), hint: p.shift() };
+    });
+
+    var curIdx = 0, score = 0, answered = false, soundOn = true, audioCtx = null;
+    function beep(type) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) { var A = window.AudioContext || window.webkitAudioContext; if (A) audioCtx = new A(); }
+        if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+        var osc = audioCtx.createOscillator(), g = audioCtx.createGain(), t = audioCtx.currentTime;
+        osc.connect(g); g.connect(audioCtx.destination);
+        if (type === "win") { osc.type = "sine"; osc.frequency.setValueAtTime(523.25, t); osc.frequency.setValueAtTime(659.25, t + 0.1); osc.frequency.setValueAtTime(783.99, t + 0.2); g.gain.setValueAtTime(0.2, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.45); osc.start(t); osc.stop(t + 0.45); }
+        else if (type === "lose") { osc.type = "triangle"; osc.frequency.setValueAtTime(220, t); osc.frequency.setValueAtTime(170, t + 0.16); g.gain.setValueAtTime(0.2, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.4); osc.start(t); osc.stop(t + 0.4); }
+        else { osc.type = "sine"; osc.frequency.setValueAtTime(440, t); g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12); osc.start(t); osc.stop(t + 0.12); }
+      } catch (e) {}
+    }
+    document.getElementById("sound-toggle").addEventListener("click", function() { soundOn = !soundOn; this.textContent = soundOn ? "🔊" : "🔇"; beep("click"); });
+    function switchTab(mode) {
+      beep("click");
+      document.getElementById("tab-lesson").classList.toggle("active", mode === "lesson");
+      document.getElementById("tab-quiz").classList.toggle("active", mode === "quiz");
+      document.getElementById("view-lesson").classList.toggle("active", mode === "lesson");
+      document.getElementById("view-quiz").classList.toggle("active", mode === "quiz");
+      if (mode === "quiz" && curIdx === 0 && !answered) loadQ();
+    }
+    document.getElementById("tab-lesson").addEventListener("click", function() { switchTab("lesson"); });
+    document.getElementById("tab-quiz").addEventListener("click", function() { switchTab("quiz"); });
+    document.getElementById("btn-start-quiz").addEventListener("click", function() { switchTab("quiz"); });
+
+    function loadQ() {
+      answered = false;
+      var item = quizData.slice(curIdx, curIdx + 1).pop();
+      document.getElementById("q-progress").textContent = "السؤال " + (curIdx + 1) + " من " + quizData.length;
+      document.getElementById("progress-fill").style.width = ((curIdx / quizData.length) * 100) + "%";
+      document.getElementById("q-theme").textContent = item.theme;
+      document.getElementById("q-title").textContent = item.q;
+      var fb = document.getElementById("q-feedback"); fb.style.display = "none";
+      document.getElementById("btn-next").style.display = "none";
+      var box = document.getElementById("q-options"); box.innerHTML = "";
+
+      var choices = new Array({ txt: item.o0, ok: true }, { txt: item.o1, ok: false }, { txt: item.o2, ok: false });
+      choices.sort(function() { return Math.random() - 0.5; });
+
+      choices.forEach(function(ch) {
+        var btn = document.createElement("button"); btn.type = "button"; btn.className = "option-card"; btn.textContent = ch.txt;
+        btn.dataset.ok = ch.ok ? "1" : "0";
+        btn.addEventListener("click", function() { checkQ(ch.ok, btn, item); });
+        box.appendChild(btn);
+      });
+    }
+
+    function checkQ(isRight, btn, item) {
+      if (answered) return; answered = true;
+      var btns = document.getElementById("q-options").querySelectorAll(".option-card");
+      var fb = document.getElementById("q-feedback"); fb.style.display = "block";
+      if (isRight) {
+        score++; beep("win"); document.getElementById("q-score").textContent = "النقاط: " + score + " ⭐";
+        btn.classList.add("correct"); fb.style.background = "#ecfdf5"; fb.style.color = "#064e3b"; fb.textContent = "🎉 " + item.hint;
+      } else {
+        beep("lose"); btn.classList.add("wrong");
+        btns.forEach(function(b) { if (b.dataset.ok === "1") b.classList.add("correct"); });
+        fb.style.background = "var(--red-50)"; fb.style.color = "var(--red-600)"; fb.textContent = "❌ الإجابة الصحيحة: " + item.o0;
+      }
+      var nxt = document.getElementById("btn-next"); nxt.style.display = "inline-block";
+      nxt.textContent = (curIdx === quizData.length - 1) ? "عرض النتيجة النهائية 🏆" : "السؤال التالي ⬅️";
+    }
+    document.getElementById("btn-next").addEventListener("click", function() {
+      beep("click"); curIdx++;
+      if (curIdx < quizData.length) loadQ();
+      else { document.getElementById("progress-fill").style.width = "100%"; document.getElementById("quiz-box").style.display = "none"; document.getElementById("result-box").style.display = "block"; document.getElementById("final-score").textContent = "حصلت على " + score + " من " + quizData.length + " نجوم! ⭐"; beep("win"); }
+    });
+    document.getElementById("btn-restart").addEventListener("click", function() { beep("click"); curIdx = 0; score = 0; document.getElementById("q-score").textContent = "النقاط: 0 ⭐"; document.getElementById("result-box").style.display = "none"; document.getElementById("quiz-box").style.display = "block"; loadQ(); });
+  </script>
+</body>
+</html>
