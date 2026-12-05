@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مغامرة إتقان مخارج الحروف: الجوف والحلق والشفتان والخيشوم</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root { --emerald-950:#022c22; --emerald-900:#064e3b; --emerald-800:#065f46; --emerald-600:#059669; --emerald-100:#d1fae5; --emerald-50:#ecfdf5; --gold-700:#b45309; --gold-600:#d97706; --gold-500:#f59e0b; --gold-200:#fde68a; --gold-50:#fffbeb; --red-600:#dc2626; --red-50:#fef2f2; --slate-900:#0f172a; --slate-700:#334155; --slate-600:#475569; --slate-200:#e2e8f0; --white:#ffffff; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Cairo',sans-serif; background-color:#f4f7f5; background-image:radial-gradient(circle at 24px 24px,rgba(6,95,70,0.07) 2px,transparent 0); background-size:48px 48px; color:var(--slate-900); padding:14px 10px; display:flex; justify-content:center; }
+    .app-container { width:100%; max-width:900px; background:var(--white); border-radius:26px; box-shadow:0 22px 50px rgba(2,44,34,0.14); border:2px solid rgba(217,119,6,0.35); overflow:hidden; }
+    .hero-header { background:linear-gradient(135deg,var(--emerald-950),var(--emerald-800)); color:var(--white); padding:20px; text-align:center; border-bottom:4px solid var(--gold-500); position:relative; }
+    .basmala { font-family:'Amiri',serif; font-size:1.3rem; color:var(--gold-200); margin-bottom:4px; }
+    .hero-header h1 { font-family:'Amiri',serif; font-size:1.85rem; color:var(--white); margin-bottom:4px; }
+    .hero-header p { font-size:0.95rem; color:var(--emerald-100); }
+    .sound-btn { position:absolute; top:16px; left:16px; width:40px; height:40px; border-radius:50%; border:1px solid rgba(255,255,255,0.3); background:rgba(255,255,255,0.12); color:var(--white); font-size:1.15rem; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+    .nav-tabs { display:grid; grid-template-columns:repeat(2,1fr); background:var(--emerald-50); border-bottom:2px solid var(--emerald-100); }
+    .nav-tab { padding:14px 16px; border:none; background:transparent; font-family:'Cairo',sans-serif; font-size:1rem; font-weight:800; color:var(--slate-600); cursor:pointer; border-bottom:3px solid transparent; transition:all 0.25s ease; }
+    .nav-tab.active { color:var(--emerald-900); background:var(--white); border-bottom-color:var(--gold-600); }
+    .section-view { display:none; padding:22px 20px; }
+    .section-view.active { display:block; }
+    .card-counter { text-align:center; margin-bottom:14px; }
+    .counter-badge { display:inline-block; background:var(--gold-50); color:var(--gold-700); border:1.5px solid var(--gold-200); padding:5px 18px; border-radius:99px; font-weight:800; font-size:0.95rem; }
+    .lesson-card { display:none; background:var(--white); border:2px solid var(--emerald-600); border-radius:22px; padding:24px; box-shadow:0 10px 25px rgba(6,78,59,0.08); animation:fadeIn 0.3s ease; }
+    .lesson-card.active-slide { display:grid; grid-template-columns:240px 1fr; gap:22px; align-items:center; }
+    @keyframes fadeIn { from { opacity:0; transform:scale(0.98); } to { opacity:1; transform:scale(1); } }
+    .visual-box { background:var(--emerald-50); border:1.5px solid var(--emerald-100); border-radius:18px; padding:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:185px; }
+    .visual-caption { margin-top:10px; font-size:0.88rem; font-weight:800; color:var(--emerald-800); text-align:center; }
+    .card-content h2 { font-size:1.32rem; color:var(--emerald-900); margin-bottom:10px; }
+    .card-content p { color:var(--slate-700); line-height:1.8; margin-bottom:10px; font-size:1rem; }
+    .quote-box { background:var(--gold-50); border-right:4px solid var(--gold-600); padding:11px 15px; border-radius:10px; color:var(--slate-900); font-weight:700; font-size:0.95rem; margin-top:8px; }
+    .slider-controls { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:20px; flex-wrap:wrap; }
+    .btn-nav { background:var(--emerald-50); color:var(--emerald-900); border:2px solid var(--emerald-600); padding:11px 22px; border-radius:14px; font-family:'Cairo',sans-serif; font-size:1rem; font-weight:800; cursor:pointer; }
+    .btn-nav:hover:not(:disabled) { background:var(--emerald-800); color:var(--white); }
+    .btn-nav:disabled { opacity:0.4; cursor:not-allowed; }
+    .btn-primary { background:linear-gradient(135deg,var(--emerald-800),var(--emerald-900)); color:var(--white); border:2px solid var(--gold-500); padding:12px 26px; border-radius:14px; font-family:'Cairo',sans-serif; font-size:1.02rem; font-weight:800; cursor:pointer; box-shadow:0 8px 20px rgba(6,78,59,0.22); }
+    .quiz-hud { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:var(--emerald-50); padding:12px 18px; border-radius:14px; margin-bottom:14px; font-weight:700; }
+    .score-pill { background:var(--gold-50); color:var(--gold-700); border:1px solid var(--gold-200); padding:4px 14px; border-radius:99px; }
+    .progress-bar { width:100%; height:8px; background:var(--slate-200); border-radius:99px; overflow:hidden; margin-bottom:18px; }
+    .progress-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--emerald-600),var(--gold-500)); transition:width 0.35s ease; }
+    .question-box { background:var(--white); border:1.5px solid var(--slate-200); border-radius:20px; padding:20px; }
+    .question-theme { display:inline-block; background:var(--emerald-100); color:var(--emerald-900); font-size:0.82rem; font-weight:800; padding:4px 12px; border-radius:8px; margin-bottom:8px; }
+    .question-title { font-size:1.18rem; font-weight:800; color:var(--slate-900); line-height:1.6; margin-bottom:15px; }
+    .options-list { display:flex; flex-direction:column; gap:10px; }
+    .option-card { display:flex; align-items:center; gap:12px; width:100%; text-align:right; background:var(--white); border:2px solid var(--slate-200); border-radius:14px; padding:12px 16px; font-family:'Cairo',sans-serif; font-size:1rem; font-weight:700; color:var(--slate-900); cursor:pointer; }
+    .option-card:hover { border-color:var(--emerald-600); background:var(--emerald-50); }
+    .option-card.correct { background:var(--emerald-50); border-color:var(--emerald-600); color:var(--emerald-900); }
+    .option-card.wrong { background:var(--red-50); border-color:var(--red-600); color:var(--red-600); }
+    .feedback-msg { margin-top:12px; padding:11px 15px; border-radius:12px; font-weight:700; font-size:0.95rem; display:none; }
+    @media (max-width:650px) { .lesson-card.active-slide { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header class="hero-header">
+      <button type="button" id="sound-toggle" class="sound-btn" title="تفعيل أو كتم المؤثرات">🔊</button>
+      <div class="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <h1>مغامرة إتقان مخارج الحروف</h1>
+      <p>تعريف المخرج وأقسامه، ومخارج الحلق والشفتين والخيشوم</p>
+    </header>
+
+    <nav class="nav-tabs">
+      <button type="button" class="nav-tab active" id="tab-lesson">📖 بطاقات الشرح المصوّر</button>
+      <button type="button" class="nav-tab" id="tab-quiz">🎯 تحدي مخارج الحروف (10 أسئلة)</button>
+    </nav>
+
+    <section id="view-lesson" class="section-view active">
+      <div class="card-counter">
+        <span class="counter-badge" id="card-badge">البطاقة 1 من 4 : تعريف المخرج وأقسامه</span>
+      </div>
+
+      <article class="lesson-card active-slide" id="slide-0">
+        <div class="visual-box">
+          <svg viewBox="0 0 180 110" width="165"><rect x="15" y="18" width="65" height="74" rx="12" fill="#d97706"/><text x="47" y="52" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">مخرج مقدر</text><text x="47" y="70" text-anchor="middle" fill="#fef3c7" font-size="11">(الجوف)</text><rect x="100" y="18" width="65" height="74" rx="12" fill="#059669"/><text x="132" y="52" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">مخرج محقق</text><text x="132" y="70" text-anchor="middle" fill="#d1fae5" font-size="10">(4 مواضع)</text></svg>
+          <div class="visual-caption">المخارج نوعان: مقدّر ومحقّق</div>
+        </div>
+        <div class="card-content">
+          <h2>أولاً: تعريف المخرج وأنواعه</h2>
+          <p><strong>المخرج لغة:</strong> المحل أو المنفذ. &nbsp;|&nbsp; <strong>واصطلاحاً:</strong> هو الموضع الذي يخرج منه الحرف عند النطق به، فيتميز عن غيره من الحروف.<br><strong>والمخارج نوعان:</strong><br>• <strong>مخرج مقدّر:</strong> وهو <strong>الجوف</strong>.<br>• <strong>مخرج محقّق:</strong> ويضم أربعة مواضع (<strong>الحلق، اللسان، الشفتان، الخيشوم</strong>).</p>
+          <div class="quote-box">💡 تذكّر: الجوف مخرج مقدّر، بينما الحلق واللسان والشفتان والخيشوم مخارج محقّقة.</div>
+        </div>
+      </article>
+
+      <article class="lesson-card" id="slide-1">
+        <div class="visual-box">
+          <svg viewBox="0 0 180 110" width="165"><rect x="45" y="14" width="90" height="24" rx="8" fill="#059669"/><text x="90" y="30" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12">أدنى: غ خ</text><rect x="45" y="43" width="90" height="24" rx="8" fill="#d97706"/><text x="90" y="59" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12">وسط: ع ح</text><rect x="45" y="72" width="90" height="24" rx="8" fill="#064e3b"/><text x="90" y="88" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12">أقصى: ء هـ</text></svg>
+          <div class="visual-caption">الحلق: 3 مخارج لـ 6 حروف</div>
+        </div>
+        <div class="card-content">
+          <h2>ثانياً: مخرج الحلق (ثلاثة مخارج)</h2>
+          <p>يضم الحلق ثلاثة مخارج تخرج منها ستة حروف:<br>• <strong>1. أقصى الحلق:</strong> ويخرج منه <strong>الهمز والهاء (ء - هـ)</strong>.<br>• <strong>2. وسط الحلق:</strong> ويخرج منه <strong>العين والحاء (ع - ح)</strong>.<br>• <strong>3. أدنى الحلق:</strong> ويخرج منه <strong>الغين والخاء (غ - خ)</strong>.</p>
+          <div class="quote-box">🏷️ الحروف الحلقية الستة: (ء هـ - ع ح - غ خ).</div>
+        </div>
+      </article>
+
+      <article class="lesson-card" id="slide-2">
+        <div class="visual-box">
+          <svg viewBox="0 0 180 110" width="165"><ellipse cx="90" cy="42" rx="52" ry="16" fill="#f59e0b"/><text x="90" y="47" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12">ف (بطن الشفة + الثنايا)</text><ellipse cx="90" cy="76" rx="52" ry="16" fill="#059669"/><text x="90" y="81" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12">و (بغير انطباق) | ب م (انطباق)</text></svg>
+          <div class="visual-caption">الشفتان: مخرجان لـ 4 حروف</div>
+        </div>
+        <div class="card-content">
+          <h2>ثالثاً: مخرج الشفتين (مخرجان لأربعة حروف)</h2>
+          <p>• <strong>1. مخرج الفاء (ف):</strong> من بطن الشفة السفلى مع أطراف الثنايا العليا.<br>• <strong>2. ما بين الشفتين (3 حروف):</strong><br>&nbsp;&nbsp;- <strong>الواو (و):</strong> تخرج من بين الشفتين <strong>بغير انطباق</strong>.<br>&nbsp;&nbsp;- <strong>الميم والباء (م - ب):</strong> يخرجان من بين الشفتين <strong>عند الانطباق</strong>.</p>
+          <div class="quote-box">💡 لاحظ الفرق: الواو بغير انطباق الشفتين، أما الميم والباء فعند انطباقهما.</div>
+        </div>
+      </article>
+
+      <article class="lesson-card" id="slide-3">
+        <div class="visual-box">
+          <svg viewBox="0 0 180 110" width="165"><path d="M55,85 L90,22 L125,85 Z" fill="#d1fae5" stroke="#065f46" stroke-width="3"/><circle cx="90" cy="52" r="16" fill="#d97706"/><text x="90" y="57" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">م - ن</text></svg>
+          <div class="visual-caption">الخيشوم: أعلى الأنف (مخرج الغنة)</div>
+        </div>
+        <div class="card-content">
+          <h2>رابعاً: مخرج الخيشوم</h2>
+          <p><strong>الخيشوم:</strong> هو <strong>أعلى الأنف</strong> (الخرق المنجذب إلى داخل الفم).<br>وهو <strong>مخرج الغنّة</strong>، والغنّة صفة لازمة لحرفي <strong>الميم والنون (م - ن)</strong>.</p>
+          <div class="quote-box">🏷️ تذكّر دائماً: الخيشوم هو مخرج الغنّة، والغنّة صفة لحرفي الميم والنون.</div>
+        </div>
+      </article>
+
+      <div class="slider-controls">
+        <button type="button" class="btn-nav" id="btn-prev-card" disabled>➡️ البطاقة السابقة</button>
+        <button type="button" class="btn-primary" id="btn-start-quiz">انتقل للاختبار 🎯</button>
+        <button type="button" class="btn-nav" id="btn-next-card">البطاقة التالية ⬅️</button>
+      </div>
+    </section>
+
+    <section id="view-quiz" class="section-view">
+      <div class="quiz-hud">
+        <span id="q-progress">السؤال 1 من 10</span>
+        <span class="score-pill" id="q-score">النقاط: 0 ⭐</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="question-box" id="quiz-box">
+        <span class="question-theme" id="q-theme">مخارج الحروف</span>
+        <div class="question-title" id="q-title"></div>
+        <div class="options-list" id="q-options"></div>
+        <div class="feedback-msg" id="q-feedback"></div>
+        <div style="text-align:center; margin-top:16px;">
+          <button type="button" class="btn-primary" id="btn-next" style="display:none;">السؤال التالي ⬅️</button>
+        </div>
+      </div>
+      <div class="question-box" id="result-box" style="display:none; text-align:center;">
+        <div style="font-size:3.5rem; margin-bottom:10px;">🏆</div>
+        <h2 style="font-family:'Amiri',serif; font-size:1.8rem; color:var(--emerald-900); margin-bottom:8px;">بارك الله فيك! أتممت تحدي مخارج الحروف</h2>
+        <p id="final-score" style="font-size:1.15rem; font-weight:800; color:var(--gold-700); margin-bottom:18px;"></p>
+        <button type="button" class="btn-primary" id="btn-restart">🔄 أعد الاختبار مرة أخرى</button>
+      </div>
+    </section>
+  </div>
+  <script>
+    var slideNames = new Array("البطاقة 1 من 4 : تعريف المخرج وأقسامه", "البطاقة 2 من 4 : مخرج الحلق", "البطاقة 3 من 4 : مخرج الشفتين", "البطاقة 4 من 4 : مخرج الخيشوم");
+    var slideIdx = 0;
+    function updateSlides() {
+      for (var s = 0; s < 4; s++) { document.getElementById("slide-" + s).classList.toggle("active-slide", s === slideIdx); }
+      document.getElementById("card-badge").textContent = slideNames.slice(slideIdx, slideIdx + 1).pop();
+      document.getElementById("btn-prev-card").disabled = (slideIdx === 0);
+      document.getElementById("btn-next-card").disabled = (slideIdx === 3);
+    }
+    document.getElementById("btn-prev-card").addEventListener("click", function() { if (slideIdx > 0) { slideIdx--; beep("click"); updateSlides(); } });
+    document.getElementById("btn-next-card").addEventListener("click", function() { if (slideIdx < 3) { slideIdx++; beep("click"); updateSlides(); } });
+
+    var rawMakharij = "تعريف المخرج|ما معنى «المخرج» في اللغة؟|المحل أو المنفذ|الامتداد الطويل|الإخفاء الكامل|0|أحسنت! المخرج لغة هو المحل أو المنفذ، واصطلاحاً موضع خروج الحرف.||أقسام المخارج|أي من المخارج الآتية يُعد «مخرجاً مقدّراً»؟|الجوف|الحلق|الشفتان|0|ممتاز! الجوف هو المخرج المقدّر، أما الباقي فمخارج محققة.||أقسام المخارج|كم موضعاً يضم «المخرج المحقّق»؟|أربعة مواضع (الحلق، اللسان، الشفتان، الخيشوم)|موضع واحد فقط|سبعة مواضع|0|رائع! المخرج المحقق يشمل الحلق واللسان والشفتين والخيشوم.||مخرج الحلق|كم مخرجاً فرعياً يوجد في الحلق؟|ثلاثة مخارج (أقصى، وسط، أدنى الحلق)|مخرجان اثنان فقط|خمسة مخارج|0|صحيح! في الحلق ثلاثة مخارج تخرج منها ستة حروف.||مخرج الحلق|ما الحرفان اللذان يخرجان من «أقصى الحلق»؟|الهمز والهاء (ء - هـ)|العين والحاء (ع - ح)|الغين والخاء (غ - خ)|0|بارك الله فيك! الهمز والهاء يخرجان من أقصى الحلق.||مخرج الحلق|ما الحرفان اللذان يخرجان من «وسط الحلق»؟|العين والحاء (ع - ح)|الغين والخاء (غ - خ)|الهمز والهاء (ء - هـ)|0|أحسنت! العين والحاء يخرجان من وسط الحلق.||مخرج الحلق|ما الحرفان اللذان يخرجان من «أدنى الحلق»؟|الغين والخاء (غ - خ)|الهمز والهاء (ء - هـ)|العين والحاء (ع - ح)|0|ممتاز! الغين والخاء يخرجان من أدنى الحلق.||مخرج الشفتين|من أين يخرج حرف الفاء (ف)؟|من بطن الشفة السفلى مع الثنايا العليا|من بين الشفتين عند الانطباق|من أقصى الحلق|0|رائع! حرف الفاء يخرج من بطن الشفة السفلى مع الثنايا العليا.||مخرج الشفتين|كيف تخرج الواو (و) وكيف تخرج الميم والباء (م - ب) من بين الشفتين؟|الواو بغير انطباق، والميم والباء عند الانطباق|الواو عند الانطباق، والميم والباء بغير انطباق|جميعها تخرج من الخيشوم|0|صحيح! الواو بغير انطباق الشفتين، والميم والباء عند انطباقهما.||مخرج الخيشوم|ما هو «الخيشوم» وما الحرفان اللذان تتصف بهما الغنّة؟|أعلى الأنف وهو مخرج الغنّة، والغنّة صفة للميم والنون|وسط اللسان، والغنّة صفة للقاف والكاف|أدنى الحلق، والغنّة صفة للغين والخاء|0|بارك الله فيك! الخيشوم هو أعلى الأنف وهو مخرج الغنّة لحرفي الميم والنون.";
+
+    var quizData = rawMakharij.split("||").map(function(row) {
+      var p = row.split("|");
+      return { theme: p.shift(), q: p.shift(), o0: p.shift(), o1: p.shift(), o2: p.shift(), ans: parseInt(p.shift(), 10), hint: p.shift() };
+    });
+
+    var curIdx = 0, score = 0, answered = false, soundOn = true, audioCtx = null;
+    function beep(type) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) { var A = window.AudioContext || window.webkitAudioContext; if (A) audioCtx = new A(); }
+        if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+        var osc = audioCtx.createOscillator(), g = audioCtx.createGain(), t = audioCtx.currentTime;
+        osc.connect(g); g.connect(audioCtx.destination);
+        if (type === "win") { osc.type = "sine"; osc.frequency.setValueAtTime(523.25, t); osc.frequency.setValueAtTime(659.25, t + 0.1); osc.frequency.setValueAtTime(783.99, t + 0.2); g.gain.setValueAtTime(0.2, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.45); osc.start(t); osc.stop(t + 0.45); }
+        else if (type === "lose") { osc.type = "triangle"; osc.frequency.setValueAtTime(220, t); osc.frequency.setValueAtTime(170, t + 0.16); g.gain.setValueAtTime(0.2, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.4); osc.start(t); osc.stop(t + 0.4); }
+        else { osc.type = "sine"; osc.frequency.setValueAtTime(440, t); g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12); osc.start(t); osc.stop(t + 0.12); }
+      } catch (e) {}
+    }
+    document.getElementById("sound-toggle").addEventListener("click", function() { soundOn = !soundOn; this.textContent = soundOn ? "🔊" : "🔇"; beep("click"); });
+    function switchTab(mode) {
+      beep("click");
+      document.getElementById("tab-lesson").classList.toggle("active", mode === "lesson");
+      document.getElementById("tab-quiz").classList.toggle("active", mode === "quiz");
+      document.getElementById("view-lesson").classList.toggle("active", mode === "lesson");
+      document.getElementById("view-quiz").classList.toggle("active", mode === "quiz");
+      if (mode === "quiz" && curIdx === 0 && !answered) loadQ();
+    }
+    document.getElementById("tab-lesson").addEventListener("click", function() { switchTab("lesson"); });
+    document.getElementById("tab-quiz").addEventListener("click", function() { switchTab("quiz"); });
+    document.getElementById("btn-start-quiz").addEventListener("click", function() { switchTab("quiz"); });
+
+    function loadQ() {
+      answered = false;
+      var item = quizData.slice(curIdx, curIdx + 1).pop();
+      document.getElementById("q-progress").textContent = "السؤال " + (curIdx + 1) + " من " + quizData.length;
+      document.getElementById("progress-fill").style.width = ((curIdx / quizData.length) * 100) + "%";
+      document.getElementById("q-theme").textContent = item.theme;
+      document.getElementById("q-title").textContent = item.q;
+      var fb = document.getElementById("q-feedback"); fb.style.display = "none";
+      document.getElementById("btn-next").style.display = "none";
+      var box = document.getElementById("q-options"); box.innerHTML = "";
+
+      // خلط الإجابات عشوائياً في كل سؤال
+      var choices = new Array({ txt: item.o0, ok: true }, { txt: item.o1, ok: false }, { txt: item.o2, ok: false });
+      choices.sort(function() { return Math.random() - 0.5; });
+
+      choices.forEach(function(ch) {
+        var btn = document.createElement("button"); btn.type = "button"; btn.className = "option-card"; btn.textContent = ch.txt;
+        btn.dataset.ok = ch.ok ? "1" : "0";
+        btn.addEventListener("click", function() { checkQ(ch.ok, btn, item); });
+        box.appendChild(btn);
+      });
+    }
+
+    function checkQ(isRight, btn, item) {
+      if (answered) return; answered = true;
+      var btns = document.getElementById("q-options").querySelectorAll(".option-card");
+      var fb = document.getElementById("q-feedback"); fb.style.display = "block";
+      if (isRight) {
+        score++; beep("win"); document.getElementById("q-score").textContent = "النقاط: " + score + " ⭐";
+        btn.classList.add("correct"); fb.style.background = "var(--emerald-50)"; fb.style.color = "var(--emerald-900)"; fb.textContent = "🎉 " + item.hint;
+      } else {
+        beep("lose"); btn.classList.add("wrong");
+        btns.forEach(function(b) { if (b.dataset.ok === "1") b.classList.add("correct"); });
+        fb.style.background = "var(--red-50)"; fb.style.color = "var(--red-600)"; fb.textContent = "❌ الإجابة الصحيحة: " + item.o0;
+      }
+      var nxt = document.getElementById("btn-next"); nxt.style.display = "inline-block";
+      nxt.textContent = (curIdx === quizData.length - 1) ? "عرض النتيجة النهائية 🏆" : "السؤال التالي ⬅️";
+    }
+    document.getElementById("btn-next").addEventListener("click", function() {
+      beep("click"); curIdx++;
+      if (curIdx < quizData.length) loadQ();
+      else { document.getElementById("progress-fill").style.width = "100%"; document.getElementById("quiz-box").style.display = "none"; document.getElementById("result-box").style.display = "block"; document.getElementById("final-score").textContent = "حصلت على " + score + " من " + quizData.length + " نجوم! ⭐"; beep("win"); }
+    });
+    document.getElementById("btn-restart").addEventListener("click", function() { beep("click"); curIdx = 0; score = 0; document.getElementById("q-score").textContent = "النقاط: 0 ⭐"; document.getElementById("result-box").style.display = "none"; document.getElementById("quiz-box").style.display = "block"; loadQ(); });
+  </script>
+</body>
+</html>
