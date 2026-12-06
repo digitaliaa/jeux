@@ -236,17 +236,25 @@
       if (curIdx < quizData.length) loadQ();
       else { document.getElementById("progress-fill").style.width = "100%"; document.getElementById("quiz-box").style.display = "none"; document.getElementById("result-box").style.display = "block"; document.getElementById("final-score").textContent = "حصلت على " + score + " من " + quizData.length + " نجوم! ⭐"; beep("win"); }
     });
-        document.getElementById("btn-copy-score").addEventListener("click", function() {
+           document.getElementById("btn-copy-score").addEventListener("click", function() {
       beep("click");
       var msg = "🏆 حصلت على " + score + " من " + quizData.length + " نجوم في درس الفينيقيين والقرطاجيين! ⭐";
-      var ta = document.createElement("textarea");
-      ta.value = msg;
-      document.body.appendChild(ta);
-      ta.select();
+      var box = document.getElementById("share-input");
+      if (!box) {
+        box = document.createElement("input");
+        box.id = "share-input";
+        box.type = "text";
+        box.readOnly = true;
+        box.style.cssText = "width:100%; margin-top:10px; padding:8px; border:1.5px solid #d97706; border-radius:8px; font-family:'Cairo',sans-serif; font-weight:bold; text-align:center; background:#fff; color:#0f172a;";
+        this.parentNode.appendChild(box);
+      }
+      box.value = msg;
+      box.focus();
+      box.select();
       try { document.execCommand("copy"); } catch (e) {}
-      document.body.removeChild(ta);
-      if (navigator.clipboard) { try { navigator.clipboard.writeText(msg); } catch (e) {} }
-      this.textContent = "✅ تم النسخ! ألصقه الآن في التعليقات 👇";
+      this.textContent = "✅ انسخ النص أسفله وألصقه في التعليقات 👇";
+    });
+
     });
 
     });
