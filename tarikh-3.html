@@ -145,7 +145,7 @@
         <p id="final-score" style="font-size:1.15rem; font-weight:800; color:var(--gold-700); margin-bottom:14px;"></p>
         <div style="background:#fffbeb; border:1.5px dashed #d97706; border-radius:14px; padding:12px; margin:0 auto 16px; max-width:440px;">
           <p style="font-size:0.95rem; font-weight:800; color:#b45309; margin-bottom:8px;">💬 شارك نتيجتك في التعليقات أسفل المقال!</p>
-          <button type="button" id="btn-copy-score" style="background:#d97706; color:#fff; border:none; padding:9px 20px; border-radius:10px; font-family:'Cairo',sans-serif; font-weight:800; font-size:0.92rem; cursor:pointer;">📋 انسخ نتيجتي للتعليق</button>
+          <button type="button" id="btn-copy-score" style="background:#d97706; color:#fff; border:none; padding:9px 20px; border-radius:10px; font-family:'Cairo',sans-serif; font-weight:800; font-size:0.92rem; cursor:pointer;">📋 أظهر نتيجتي لنسخها</button>
         </div>
         <button type="button" class="btn-primary" id="btn-restart">🔄 أعد الاختبار مرة أخرى</button>
       </div>
@@ -236,29 +236,16 @@
       if (curIdx < quizData.length) loadQ();
       else { document.getElementById("progress-fill").style.width = "100%"; document.getElementById("quiz-box").style.display = "none"; document.getElementById("result-box").style.display = "block"; document.getElementById("final-score").textContent = "حصلت على " + score + " من " + quizData.length + " نجوم! ⭐"; beep("win"); }
     });
-           document.getElementById("btn-copy-score").addEventListener("click", function() {
+    document.getElementById("btn-copy-score").addEventListener("click", function() {
       beep("click");
       var msg = "🏆 حصلت على " + score + " من " + quizData.length + " نجوم في درس الفينيقيين والقرطاجيين! ⭐";
       var box = document.getElementById("share-input");
-      if (!box) {
-        box = document.createElement("input");
-        box.id = "share-input";
-        box.type = "text";
-        box.readOnly = true;
-        box.style.cssText = "width:100%; margin-top:10px; padding:8px; border:1.5px solid #d97706; border-radius:8px; font-family:'Cairo',sans-serif; font-weight:bold; text-align:center; background:#fff; color:#0f172a;";
-        this.parentNode.appendChild(box);
-      }
-      box.value = msg;
-      box.focus();
-      box.select();
+      if (!box) { box = document.createElement("input"); box.id = "share-input"; box.type = "text"; box.readOnly = true; box.style.cssText = "width:100%; margin-top:10px; padding:8px; border:1.5px solid #d97706; border-radius:8px; font-family:'Cairo',sans-serif; font-weight:bold; text-align:center; background:#fff; color:#0f172a;"; this.parentNode.appendChild(box); }
+      box.value = msg; box.focus(); box.select();
       try { document.execCommand("copy"); } catch (e) {}
       this.textContent = "✅ انسخ النص أسفله وألصقه في التعليقات 👇";
     });
-
-    });
-
-    });
-    document.getElementById("btn-restart").addEventListener("click", function() { beep("click"); curIdx = 0; score = 0; document.getElementById("q-score").textContent = "النقاط: 0 ⭐"; document.getElementById("btn-copy-score").textContent = "📋 انسخ نتيجتي للتعليق"; document.getElementById("result-box").style.display = "none"; document.getElementById("quiz-box").style.display = "block"; loadQ(); });
+    document.getElementById("btn-restart").addEventListener("click", function() { beep("click"); curIdx = 0; score = 0; document.getElementById("q-score").textContent = "النقاط: 0 ⭐"; document.getElementById("btn-copy-score").textContent = "📋 أظهر نتيجتي لنسخها"; var s = document.getElementById("share-input"); if (s) s.remove(); document.getElementById("result-box").style.display = "none"; document.getElementById("quiz-box").style.display = "block"; loadQ(); });
   </script>
 </body>
 </html>
