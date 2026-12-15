@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -172,7 +172,6 @@
     }
 
     var rawGh1 = "makkah|مكان النزول|هل سورة الغاشية مكية أم مدنية؟|سورة مكية نزلت في مكة المكرمة|سورة مدنية نزلت في المدينة المنورة|نزلت في الطائف|0|أحسنت! سورة الغاشية مكية نزلت في مكة المكرمة قبل الهجرة.||book|عدد الآيات|كم عدد آيات سورة الغاشية؟|26 آية|19 آية|36 آية|0|ممتاز! عدد آيات سورة الغاشية 26 آية وهي من الجزء الثلاثين.||order|ترتيب المصحف|ما ترتيب سورة الغاشية في المصحف الشريف؟|السورة رقم 88|السورة رقم 87|السورة رقم 100|0|رائع! ترتيب سورة الغاشية في المصحف الشريف هو 88.||order|ترتيب النزول|ما ترتيب سورة الغاشية في النزول على النبي ﷺ؟|السورة الثامنة والستون (68)|السورة الأولى في النزول|السورة المئة في النزول|0|بارك الله فيك! ترتيبها 68 في النزول بعد سورة الذاريات.||order|السورة التي قبلها|ما السورة التي تسبق سورة الغاشية مباشرة في المصحف؟|سورة الأعلى (رقم 87)|سورة الفجر (رقم 89)|سورة البقرة (رقم 2)|0|صحيح! تسبقها سورة الأعلى مباشرة في المصحف.||order|السورة التي بعدها|ما السورة التي تأتي بعد سورة الغاشية مباشرة في المصحف؟|سورة الفجر (رقم 89)|سورة الطارق (رقم 86)|سورة الناس (رقم 114)|0|أحسنت! تأتي بعدها مباشرة سورة الفجر وترتيبها 89.||book|أسماء السورة|ما الاسم الآخر الذي تُعرف به سورة الغاشية في كتب السنة والتفسير؟|سورة «هل أتاك حديث الغاشية»|سورة الفلق|سورة الكوثر|0|ممتاز! تُعرف بسورة الغاشية وسورة «هل أتاك حديث الغاشية».||makkah|سبب النزول|ما الهدف وسبب نزول سورة الغاشية على أهل مكة والنبي ﷺ؟|تذكير الناس بيوم القيامة والحساب وتسلية النبي ﷺ بأن مهمته التذكير|بيان أحكام الصيام والحج|وصف غزوة تبوك|0|بارك الله فيك! نزلت لتذكير الناس بيوم القيامة وتسلية النبي ﷺ.";
-
     var quizData = rawGh1.split("||").map(function(row) {
       var p = row.split("|");
       return { scene: p.shift(), theme: p.shift(), q: p.shift(), o0: p.shift(), o1: p.shift(), o2: p.shift(), ans: parseInt(p.shift(), 10), hint: p.shift() };
@@ -245,7 +244,16 @@
       if (curIdx < quizData.length) loadQ();
       else { document.getElementById("progress-fill").style.width = "100%"; document.getElementById("quiz-box").style.display = "none"; document.getElementById("result-box").style.display = "block"; document.getElementById("final-score").textContent = "حصلت على " + score + " من " + quizData.length + " نجوم! ⭐"; beep("win"); }
     });
-        document.getElementById("btn-restart").addEventListener("click", function() {
+    document.getElementById("btn-copy-score").addEventListener("click", function() {
+      beep("click");
+      var msg = "🏆 حصلت على " + score + " من " + quizData.length + " نجوم في المرحلة الأولى من تدبر سورة الغاشية! ⭐";
+      var box = document.getElementById("share-input");
+      if (!box) { box = document.createElement("input"); box.id = "share-input"; box.type = "text"; box.readOnly = true; box.style.cssText = "width:100%; margin-top:10px; padding:8px; border:1.5px solid #d97706; border-radius:8px; font-family:'Cairo',sans-serif; font-weight:bold; text-align:center; background:#fff; color:#0f172a;"; this.parentNode.appendChild(box); }
+      box.value = msg; box.focus(); box.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      this.textContent = "✅ انسخ النص أسفله وألصقه في التعليقات 👇";
+    });
+    document.getElementById("btn-restart").addEventListener("click", function() {
       beep("click"); curIdx = 0; score = 0;
       document.getElementById("q-score").textContent = "النقاط: 0 ⭐";
       document.getElementById("btn-copy-score").textContent = "📋 أظهر نتيجتي لنسخها";
