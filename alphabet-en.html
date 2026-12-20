@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Alphabet Flashcards & Quiz (A–Z)</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root { --navy:#1e293b; --blue:#2563eb; --blue-soft:#eff6ff; --amber:#d97706; --amber-soft:#fffbeb; --green:#059669; --green-soft:#ecfdf5; --red:#dc2626; --red-soft:#fef2f2; --slate:#475569; --border:#e2e8f0; --white:#ffffff; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Nunito',sans-serif; background:#f1f5f9; background-image:radial-gradient(circle at 20px 20px,rgba(37,99,235,0.08) 2px,transparent 0); background-size:40px 40px; color:var(--navy); padding:14px 10px; }
+    .app-container { width:100%; max-width:900px; margin:0 auto; background:var(--white); border-radius:26px; box-shadow:0 20px 45px rgba(15,23,42,0.12); border:3px solid #93c5fd; overflow:hidden; }
+    .hero-header { background:linear-gradient(135deg,#1d4ed8,#3b82f6); color:var(--white); padding:20px; text-align:center; border-bottom:4px solid #facc15; position:relative; }
+    .hero-header h1 { font-family:'Fredoka',sans-serif; font-size:1.95rem; margin-bottom:4px; }
+    .hero-header p { font-size:0.98rem; color:#dbeafe; }
+    .sound-btn { position:absolute; top:16px; right:16px; width:40px; height:40px; border-radius:50%; border:1px solid rgba(255,255,255,0.35); background:rgba(255,255,255,0.15); color:var(--white); font-size:1.15rem; cursor:pointer; }
+    .nav-tabs { display:grid; grid-template-columns:repeat(2,1fr); background:var(--blue-soft); border-bottom:2px solid #bfdbfe; }
+    .nav-tab { padding:14px 16px; border:none; background:transparent; font-family:'Fredoka',sans-serif; font-size:1.05rem; font-weight:600; color:var(--slate); cursor:pointer; border-bottom:4px solid transparent; transition:all 0.2s ease; }
+    .nav-tab.active { color:var(--blue); background:var(--white); border-bottom-color:#f59e0b; }
+    .section-view { display:none; padding:22px 20px; }
+    .section-view.active { display:block; }
+    .card-counter { text-align:center; margin-bottom:14px; }
+    .counter-badge { display:inline-block; background:var(--amber-soft); color:var(--amber); border:1.5px solid #fde68a; padding:5px 18px; border-radius:99px; font-weight:800; font-size:0.95rem; }
+    .flashcard { max-width:380px; margin:0 auto; border:4px solid #0f172a; border-radius:24px; padding:22px 18px; text-align:center; box-shadow:0 12px 26px rgba(15,23,42,0.12); transition:background-color 0.3s ease; }
+    .fc-letter { font-family:'Fredoka',sans-serif; font-size:5.2rem; font-weight:700; line-height:1.05; color:#0f172a; margin-bottom:8px; }
+    .fc-art { width:160px; height:120px; margin:0 auto 10px; display:flex; align-items:center; justify-content:center; }
+    .fc-word { font-family:'Fredoka',sans-serif; font-size:2.1rem; font-weight:600; color:#0f172a; margin-bottom:10px; }
+    .btn-speak { background:rgba(255,255,255,0.88); border:2px solid #0f172a; border-radius:99px; padding:7px 18px; font-family:'Nunito',sans-serif; font-weight:800; font-size:0.95rem; cursor:pointer; }
+    .slider-controls { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:20px; flex-wrap:wrap; }
+    .btn-nav { background:var(--blue-soft); color:var(--blue); border:2px solid var(--blue); padding:11px 22px; border-radius:14px; font-family:'Fredoka',sans-serif; font-size:1rem; font-weight:600; cursor:pointer; }
+    .btn-nav:disabled { opacity:0.4; cursor:not-allowed; }
+    .btn-primary { background:linear-gradient(135deg,#1d4ed8,#2563eb); color:var(--white); border:2px solid #facc15; padding:12px 26px; border-radius:14px; font-family:'Fredoka',sans-serif; font-size:1.05rem; font-weight:600; cursor:pointer; }
+    .quiz-hud { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:var(--blue-soft); padding:12px 18px; border-radius:14px; margin-bottom:14px; font-weight:800; }
+    .score-pill { background:var(--amber-soft); color:var(--amber); border:1px solid #fde68a; padding:4px 14px; border-radius:99px; }
+    .progress-bar { width:100%; height:8px; background:var(--border); border-radius:99px; overflow:hidden; margin-bottom:16px; }
+    .progress-fill { height:100%; width:0%; background:linear-gradient(90deg,#2563eb,#f59e0b); transition:width 0.35s ease; }
+    .question-box { background:var(--white); border:2px solid var(--border); border-radius:20px; padding:20px; text-align:center; }
+    .q-scene { width:190px; height:125px; margin:0 auto 12px; border-radius:18px; border:3px solid #0f172a; display:flex; align-items:center; justify-content:center; }
+    .question-title { font-family:'Fredoka',sans-serif; font-size:1.3rem; color:var(--navy); margin-bottom:14px; }
+    .options-list { display:flex; flex-direction:column; gap:10px; max-width:480px; margin:0 auto; }
+    .option-card { width:100%; text-align:center; background:var(--white); border:2px solid var(--border); border-radius:14px; padding:12px 16px; font-family:'Fredoka',sans-serif; font-size:1.15rem; color:var(--navy); cursor:pointer; }
+    .option-card.correct { background:var(--green-soft); border-color:var(--green); color:#064e3b; }
+    .option-card.wrong { background:var(--red-soft); border-color:var(--red); color:var(--red); }
+    .feedback-msg { margin-top:12px; padding:11px 15px; border-radius:12px; font-weight:800; font-size:0.98rem; display:none; }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header class="hero-header">
+      <button type="button" id="sound-toggle" class="sound-btn" title="Toggle Sound">🔊</button>
+      <h1>🔤 English Alphabet Flashcards (A – Z)</h1>
+      <p>Learn the 26 letters and words, then test yourself in the Alphabet Quiz!</p>
+    </header>
+
+    <nav class="nav-tabs">
+      <button type="button" class="nav-tab active" id="tab-lesson">🃏 Flashcards (A – Z)</button>
+      <button type="button" class="nav-tab" id="tab-quiz">🎯 Alphabet Quiz (12 Questions)</button>
+    </nav>
+
+    <section id="view-lesson" class="section-view active">
+      <div class="card-counter">
+        <span class="counter-badge" id="card-badge">Card 1 of 26 : Letter Aa</span>
+      </div>
+
+      <div class="flashcard" id="fc-card" style="background-color:#fef08a;">
+        <div class="fc-letter" id="fc-letter">Aa</div>
+        <div class="fc-art" id="fc-art"></div>
+        <div class="fc-word" id="fc-word">apple</div>
+        <button type="button" class="btn-speak" id="btn-speak">🔊 Listen</button>
+      </div>
+
+      <div class="slider-controls">
+        <button type="button" class="btn-nav" id="btn-prev-card" disabled>⬅️ Previous</button>
+        <button type="button" class="btn-primary" id="btn-start-quiz">Start Quiz 🎯</button>
+        <button type="button" class="btn-nav" id="btn-next-card">Next ➡️</button>
+      </div>
+    </section>
+
+    <section id="view-quiz" class="section-view">
+      <div class="quiz-hud">
+        <span id="q-progress">Question 1 of 12</span>
+        <span class="score-pill" id="q-score">Score: 0 ⭐</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="question-box" id="quiz-box">
+        <div class="q-scene" id="q-scene-img"></div>
+        <div class="question-title" id="q-title"></div>
+        <div class="options-list" id="q-options"></div>
+        <div class="feedback-msg" id="q-feedback"></div>
+        <div style="text-align:center; margin-top:16px;">
+          <button type="button" class="btn-primary" id="btn-next" style="display:none;">Next Question ➡️</button>
+        </div>
+      </div>
+      <div class="question-box" id="result-box" style="display:none; text-align:center;">
+        <div style="font-size:3.5rem; margin-bottom:10px;">🏆</div>
+        <h2 style="font-family:'Fredoka',sans-serif; font-size:1.8rem; color:#1d4ed8; margin-bottom:8px;">Awesome Job! You Completed the Alphabet Challenge</h2>
+        <p id="final-score" style="font-size:1.15rem; font-weight:800; color:var(--amber); margin-bottom:14px;"></p>
+        <div style="background:#fffbeb; border:1.5px dashed #d97706; border-radius:14px; padding:12px; margin:0 auto 16px; max-width:440px;">
+          <p style="font-size:0.95rem; font-weight:800; color:#b45309; margin-bottom:8px;">💬 Share your score in the comments below!</p>
+          <button type="button" id="btn-copy-score" style="background:#d97706; color:#fff; border:none; padding:9px 20px; border-radius:10px; font-family:'Fredoka',sans-serif; font-weight:600; font-size:0.95rem; cursor:pointer;">📋 Show My Score to Copy</button>
+        </div>
+        <button type="button" class="btn-primary" id="btn-restart">🔄 Play Again</button>
+      </div>
+    </section>
+  </div>
+  <script>
+    var cardsData = [
+      { l:"Aa", w:"apple", bg:"#fef08a", svg:'<svg viewBox="0 0 120 100" width="120"><circle cx="60" cy="60" r="30" fill="#e11d48"/><path d="M60,30 Q62,15 72,12" stroke="#78350f" stroke-width="5" fill="none"/><ellipse cx="48" cy="18" rx="14" ry="7" transform="rotate(-25 48 18)" fill="#65a30d"/></svg>' },
+      { l:"Bb", w:"ball", bg:"#fecaca", svg:'<svg viewBox="0 0 120 100" width="120"><circle cx="60" cy="52" r="34" fill="#ea580c"/><path d="M26,52 Q60,40 94,52 M60,18 L60,86 M36,28 Q56,52 36,76 M84,28 Q64,52 84,76" stroke="#7c2d12" stroke-width="3.5" fill="none"/></svg>' },
+      { l:"Cc", w:"cat", bg:"#dbeafe", svg:'<svg viewBox="0 0 120 100" width="120"><polygon points="34,42 42,16 56,34" fill="#f59e0b"/><polygon points="86,42 78,16 64,34" fill="#f59e0b"/><ellipse cx="60" cy="58" rx="30" ry="26" fill="#fbbf24"/><circle cx="50" cy="54" r="3.5" fill="#1e293b"/><circle cx="70" cy="54" r="3.5" fill="#1e293b"/><polygon points="56,62 64,62 60,67" fill="#f43f5e"/></svg>' },
+      { l:"Dd", w:"duck", bg:"#a5f3fc", svg:'<svg viewBox="0 0 120 100" width="120"><ellipse cx="64" cy="64" rx="28" ry="20" fill="#facc15"/><circle cx="48" cy="40" r="15" fill="#facc15"/><polygon points="22,42 36,37 36,47" fill="#f97316"/><circle cx="44" cy="37" r="2.5" fill="#1e293b"/></svg>' },
+      { l:"Ee", w:"elephant", bg:"#ffe4e6", svg:'<svg viewBox="0 0 120 100" width="120"><rect x="38" y="42" width="48" height="32" rx="14" fill="#94a3b8"/><circle cx="40" cy="46" r="15" fill="#94a3b8"/><path d="M26,50 Q16,64 26,70" stroke="#94a3b8" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="44" y="68" width="9" height="16" fill="#64748b"/><rect x="70" y="68" width="9" height="16" fill="#64748b"/><circle cx="34" cy="42" r="2.5" fill="#0f172a"/></svg>' },
+      { l:"Ff", w:"fish", bg:"#fed7aa", svg:'<svg viewBox="0 0 120 100" width="120"><polygon points="84,52 106,34 106,70" fill="#0284c7"/><ellipse cx="56" cy="52" rx="34" ry="18" fill="#64748b"/><polygon points="48,34 62,24 66,36" fill="#f59e0b"/><circle cx="34" cy="49" r="3" fill="#fff"/></svg>' },
+      { l:"Gg", w:"grapes", bg:"#fef08a", svg:'<svg viewBox="0 0 120 100" width="120"><ellipse cx="60" cy="22" rx="14" ry="6" fill="#65a30d"/><circle cx="50" cy="42" r="11" fill="#7e22ce"/><circle cx="70" cy="42" r="11" fill="#6b21a8"/><circle cx="44" cy="58" r="11" fill="#6b21a8"/><circle cx="60" cy="58" r="11" fill="#9333ea"/><circle cx="76" cy="58" r="11" fill="#7e22ce"/><circle cx="52" cy="74" r="11" fill="#7e22ce"/><circle cx="68" cy="74" r="11" fill="#6b21a8"/></svg>' },
+      { l:"Hh", w:"hat", bg:"#d9f99d", svg:'<svg viewBox="0 0 120 100" width="120"><ellipse cx="60" cy="68" rx="46" ry="14" fill="#fb923c"/><path d="M36,66 Q36,32 60,32 Q84,32 84,66 Z" fill="#fdba74"/><rect x="36" y="56" width="48" height="7" fill="#7c3aed"/></svg>' },
+      { l:"Ii", w:"iguana", bg:"#fecaca", svg:'<svg viewBox="0 0 120 100" width="120"><path d="M36,64 Q64,46 84,68 Q94,82 54,84" stroke="#65a30d" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="36" cy="46" r="13" fill="#84cc16"/><circle cx="33" cy="43" r="4" fill="#fff"/><circle cx="33" cy="43" r="2" fill="#0f172a"/></svg>' },
+      { l:"Jj", w:"jelly", bg:"#fef08a", svg:'<svg viewBox="0 0 120 100" width="120"><ellipse cx="60" cy="76" rx="44" ry="9" fill="#e2e8f0"/><path d="M30,74 L36,42 Q60,34 84,42 L90,74 Z" fill="#f43f5e"/></svg>' },
+      { l:"Kk", w:"key", bg:"#fbcfe8", svg:'<svg viewBox="0 0 120 100" width="120"><circle cx="38" cy="52" r="18" fill="none" stroke="#eab308" stroke-width="9"/><rect x="54" y="48" width="44" height="9" fill="#eab308"/><rect x="76" y="57" width="7" height="11" fill="#ca8a04"/><rect x="89" y="57" width="7" height="11" fill="#ca8a04"/></svg>' },
+      { l:"Ll", w:"lion", bg:"#fde68a", svg:'<svg viewBox="0 0 120 100" width="120"><circle cx="60" cy="52" r="30" fill="#78350f"/><circle cx="60" cy="52" r="20" fill="#f59e0b"/><circle cx="53" cy="48" r="2.5" fill="#0f172a"/><circle cx="67" cy="48" r="2.5" fill="#0f172a"/><polygon points="56,55 64,55 60,59" fill="#451a03"/></svg>' },
+      { l:"Mm", w:"moon", bg:"#dcfce7", svg:'<svg viewBox="0 0 120 100" width="120"><path d="M72,22 A32,32 0 1,0 86,74 A24,24 0 1,1 72,22 Z" fill="#facc15"/></svg>' },
+      { l:"Nn", w:"nest", bg:"#fef08a", svg:'<svg viewBox="0 0 120 100" width="120"><ellipse cx="46" cy="48" rx="9" ry="12" fill="#f8fafc"/><ellipse cx="60" cy="46" rx="9" ry="12" fill="#f8fafc"/><ellipse cx="74" cy="48" rx="9" ry="12" fill="#f8fafc"/><path d="M24,52 Q60,88 96,52 Z" fill="#b45309"/></svg>' },
+      { l:"Oo", w:"orange", bg:"#fed7aa", svg:'<svg viewBox="0 0 120 100" width="120"><circle cx="60" cy="58" r="28" fill="#f97316"/><path d="M60,30 L52,18" stroke="#78350f" stroke-width="4"/><ellipse cx="68" cy="24" rx="12" ry="6" fill="#65a30d"/></svg>' },
+      { l:"Pp", w:"pig", bg:"#5eead4", svg:'<svg viewBox="0 0 120 100" width="120"><circle cx="60" cy="54" r="26" fill="#fbcfe8"/><ellipse cx="60" cy="58" rx="11" ry="8" fill="#f472b6"/><circle cx="56" cy="58" r="2" fill="#831843"/><circle cx="64" cy="58" r="2" fill="#831843"/><circle cx="48" cy="46" r="2.5" fill="#1e293b"/><circle cx="72" cy="46" r="2.5" fill="#1e293b"/></svg>' },
+      { l:"Qq", w:"quail", bg:"#f1f5f9", svg:'<svg viewBox="0 0 120 100" width="120"><ellipse cx="64" cy="58" rx="22" ry="18" fill="#94a3b8"/><circle cx="48" cy="40" r="11" fill="#475569"/><path d="M48,29 Q42,18 52,20" stroke="#1e293b" stroke-width="3" fill="none"/><polygon points="32,42 40,38 40,45" fill="#f59e0b"/></svg>' },
+      { l:"Rr", w:"rocket", bg:"#fef08a", svg:'<svg viewBox="0 0 120 100" width="120"><polygon points="60,14 44,44 76,44" fill="#e11d48"/><rect x="44" y="44" width="32" height="32" fill="#cbd5e1"/><circle cx="60" cy="56" r="8" fill="#38bdf8"/><polygon points="50,76 70,76 60,94" fill="#f97316"/></svg>' },
+      { l:"Ss", w:"snake", bg:"#d9f99d", svg:'<svg viewBox="0 0 120 100" width="120"><path d="M42,76 L78,76 Q86,68 74,64 L46,64 Q36,56 48,52 L68,52" stroke="#65a30d" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="68" cy="44" r="11" fill="#84cc16"/><circle cx="65" cy="42" r="2" fill="#0f172a"/></svg>' },
+      { l:"Tt", w:"turtle", bg:"#dcfce7", svg:'<svg viewBox="0 0 120 100" width="120"><path d="M34,64 A28,24 0 0,1 90,64 Z" fill="#15803d"/><circle cx="26" cy="58" r="9" fill="#84cc16"/><rect x="42" y="64" width="8" height="12" fill="#84cc16"/><rect x="74" y="64" width="8" height="12" fill="#84cc16"/></svg>' },
+      { l:"Uu", w:"umbrella", bg:"#ffe4e6", svg:'<svg viewBox="0 0 120 100" width="120"><path d="M24,52 A36,32 0 0,1 96,52 Z" fill="#facc15"/><path d="M60,52 L60,80 Q60,88 52,86" stroke="#64748b" stroke-width="4" fill="none"/></svg>' },
+      { l:"Vv", w:"volcano", bg:"#ffedd5", svg:'<svg viewBox="0 0 120 100" width="120"><polygon points="22,84 48,38 72,38 98,84" fill="#78350f"/><polygon points="48,38 72,38 66,54 54,48" fill="#ef4444"/><circle cx="56" cy="24" r="4" fill="#f97316"/><circle cx="66" cy="20" r="5" fill="#ef4444"/></svg>' },
+      { l:"Ww", w:"watermelon", bg:"#fef08a", svg:'<svg viewBox="0 0 120 100" width="120"><path d="M24,48 A36,36 0 0,0 96,48 Z" fill="#15803d"/><path d="M30,48 A30,30 0 0,0 90,48 Z" fill="#f43f5e"/><circle cx="50" cy="58" r="2" fill="#0f172a"/><circle cx="60" cy="62" r="2" fill="#0f172a"/><circle cx="70" cy="58" r="2" fill="#0f172a"/></svg>' },
+      { l:"Xx", w:"xylophone", bg:"#fed7aa", svg:'<svg viewBox="0 0 120 100" width="120"><rect x="24" y="34" width="11" height="44" rx="3" fill="#ef4444"/><rect x="39" y="38" width="11" height="38" rx="3" fill="#f97316"/><rect x="54" y="42" width="11" height="32" rx="3" fill="#eab308"/><rect x="69" y="46" width="11" height="26" rx="3" fill="#22c55e"/><rect x="84" y="50" width="11" height="20" rx="3" fill="#3b82f6"/></svg>' },
+      { l:"Yy", w:"yo-yo", bg:"#fbcfe8", svg:'<svg viewBox="0 0 120 100" width="120"><circle cx="56" cy="58" r="24" fill="#0284c7"/><circle cx="56" cy="58" r="14" fill="#f59e0b"/><circle cx="56" cy="58" r="6" fill="#ef4444"/><path d="M74,42 Q92,30 96,52" stroke="#64748b" stroke-width="3" fill="none"/></svg>' },
+      { l:"Zz", w:"zebra", bg:"#fde68a", svg:'<svg viewBox="0 0 120 100" width="120"><rect x="40" y="46" width="44" height="26" rx="10" fill="#f8fafc"/><circle cx="38" cy="38" r="12" fill="#f8fafc"/><line x1="50" y1="46" x2="50" y2="72" stroke="#0f172a" stroke-width="4"/><line x1="62" y1="46" x2="62" y2="72" stroke="#0f172a" stroke-width="4"/><line x1="74" y1="46" x2="74" y2="72" stroke="#0f172a" stroke-width="4"/><rect x="44" y="70" width="6" height="14" fill="#0f172a"/><rect x="74" y="70" width="6" height="14" fill="#0f172a"/></svg>' }
+    ];
+    var cardIdx = 0, soundOn = true, audioCtx = null;
+    function speakWord(txt) {
+      if (!soundOn || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(txt);
+        u.lang = "en-US"; u.rate = 0.88;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+    function beep(type) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) { var A = window.AudioContext || window.webkitAudioContext; if (A) audioCtx = new A(); }
+        if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+        var osc = audioCtx.createOscillator(), g = audioCtx.createGain(), t = audioCtx.currentTime;
+        osc.connect(g); g.connect(audioCtx.destination);
+        if (type === "win") { osc.type = "sine"; osc.frequency.setValueAtTime(523.25, t); osc.frequency.setValueAtTime(659.25, t + 0.1); osc.frequency.setValueAtTime(783.99, t + 0.2); g.gain.setValueAtTime(0.2, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.45); osc.start(t); osc.stop(t + 0.45); }
+        else if (type === "lose") { osc.type = "triangle"; osc.frequency.setValueAtTime(220, t); osc.frequency.setValueAtTime(170, t + 0.16); g.gain.setValueAtTime(0.2, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.4); osc.start(t); osc.stop(t + 0.4); }
+        else { osc.type = "sine"; osc.frequency.setValueAtTime(440, t); g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12); osc.start(t); osc.stop(t + 0.12); }
+      } catch (e) {}
+    }
+    function renderCard() {
+      var c = cardsData.slice(cardIdx, cardIdx + 1).pop();
+      document.getElementById("card-badge").textContent = "Card " + (cardIdx + 1) + " of 26 : Letter " + c.l;
+      var box = document.getElementById("fc-card");
+      box.style.backgroundColor = c.bg;
+      document.getElementById("fc-letter").textContent = c.l;
+      document.getElementById("fc-art").innerHTML = c.svg;
+      document.getElementById("fc-word").textContent = c.w;
+      document.getElementById("btn-prev-card").disabled = (cardIdx === 0);
+      document.getElementById("btn-next-card").disabled = (cardIdx === 25);
+    }
+    renderCard();
+    document.getElementById("btn-speak").addEventListener("click", function() { var c = cardsData.slice(cardIdx, cardIdx + 1).pop(); speakWord(c.l.charAt(0) + "... " + c.w); });
+    document.getElementById("btn-prev-card").addEventListener("click", function() { if (cardIdx > 0) { cardIdx--; beep("click"); renderCard(); } });
+    document.getElementById("btn-next-card").addEventListener("click", function() { if (cardIdx < 25) { cardIdx++; beep("click"); renderCard(); } });
+    document.getElementById("sound-toggle").addEventListener("click", function() { soundOn = !soundOn; this.textContent = soundOn ? "🔊" : "🔇"; });
+
+    var quizIndices =;
+    var curIdx = 0, score = 0, answered = false;
+    function switchTab(mode) {
+      beep("click");
+      document.getElementById("tab-lesson").classList.toggle("active", mode === "lesson");
+      document.getElementById("tab-quiz").classList.toggle("active", mode === "quiz");
+      document.getElementById("view-lesson").classList.toggle("active", mode === "lesson");
+      document.getElementById("view-quiz").classList.toggle("active", mode === "quiz");
+      if (mode === "quiz" && curIdx === 0 && !answered) loadQ();
+    }
+    document.getElementById("tab-lesson").addEventListener("click", function() { switchTab("lesson"); });
+    document.getElementById("tab-quiz").addEventListener("click", function() { switchTab("quiz"); });
+    document.getElementById("btn-start-quiz").addEventListener("click", function() { switchTab("quiz"); });
+
+    function loadQ() {
+      answered = false;
+      var targetIdx = quizIndices.slice(curIdx, curIdx + 1).pop();
+      var item = cardsData.slice(targetIdx, targetIdx + 1).pop();
+      document.getElementById("q-progress").textContent = "Question " + (curIdx + 1) + " of " + quizIndices.length;
+      document.getElementById("progress-fill").style.width = ((curIdx / quizIndices.length) * 100) + "%";
+      var sc = document.getElementById("q-scene-img"); sc.style.backgroundColor = item.bg; sc.innerHTML = item.svg;
+      document.getElementById("q-title").textContent = "Which letter and word match this flashcard?";
+      var fb = document.getElementById("q-feedback"); fb.style.display = "none";
+      document.getElementById("btn-next").style.display = "none";
+      var d1 = cardsData.slice((targetIdx + 5) % 26, ((targetIdx + 5) % 26) + 1).pop();
+      var d2 = cardsData.slice((targetIdx + 13) % 26, ((targetIdx + 13) % 26) + 1).pop();
+      var choices = [
+        { txt: item.l + " — " + item.w, ok: true },
+        { txt: d1.l + " — " + d1.w, ok: false },
+        { txt: d2.l + " — " + d2.w, ok: false }
+      ];
+      choices.sort(function() { return Math.random() - 0.5; });
+      var box = document.getElementById("q-options"); box.innerHTML = "";
+      choices.forEach(function(ch) {
+        var btn = document.createElement("button"); btn.type = "button"; btn.className = "option-card"; btn.textContent = ch.txt;
+        btn.dataset.ok = ch.ok ? "1" : "0";
+        btn.addEventListener("click", function() {
+          if (answered) return; answered = true;
+          var btns = box.querySelectorAll(".option-card");
+          fb.style.display = "block";
+          if (ch.ok) {
+            score++; beep("win"); speakWord(item.w);
+            document.getElementById("q-score").textContent = "Score: " + score + " ⭐";
+            btn.classList.add("correct"); fb.style.background = "var(--green-soft)"; fb.style.color = "#064e3b";
+            fb.textContent = "🎉 Great job! " + item.l + " is for " + item.w + "!";
+          } else {
+            beep("lose"); btn.classList.add("wrong");
+            btns.forEach(function(b) { if (b.dataset.ok === "1") b.classList.add("correct"); });
+            fb.style.background = "var(--red-soft)"; fb.style.color = "var(--red)";
+            fb.textContent = "❌ Correct answer: " + item.l + " — " + item.w;
+          }
+          var nxt = document.getElementById("btn-next"); nxt.style.display = "inline-block";
+          nxt.textContent = (curIdx === quizIndices.length - 1) ? "See Final Score 🏆" : "Next Question ➡️";
+        });
+        box.appendChild(btn);
+      });
+    }
+    document.getElementById("btn-next").addEventListener("click", function() {
+      beep("click"); curIdx++;
+      if (curIdx < quizIndices.length) loadQ();
+      else { document.getElementById("progress-fill").style.width = "100%"; document.getElementById("quiz-box").style.display = "none"; document.getElementById("result-box").style.display = "block"; document.getElementById("final-score").textContent = "You scored " + score + " out of " + quizIndices.length + " stars! ⭐"; beep("win"); }
+    });
+    document.getElementById("btn-copy-score").addEventListener("click", function() {
+      beep("click");
+      var msg = "🏆 I scored " + score + " out of " + quizIndices.length + " stars in the English Alphabet Game (A–Z)! ⭐";
+      var box = document.getElementById("share-input");
+      if (!box) { box = document.createElement("input"); box.id = "share-input"; box.type = "text"; box.readOnly = true; box.style.cssText = "width:100%; margin-top:10px; padding:8px; border:1.5px solid #d97706; border-radius:8px; font-family:'Nunito',sans-serif; font-weight:bold; text-align:center; background:#fff; color:#0f172a;"; this.parentNode.appendChild(box); }
+      box.value = msg; box.focus(); box.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      this.textContent = "✅ Copy the text below and paste it in the comments 👇";
+    });
+    document.getElementById("btn-restart").addEventListener("click", function() {
+      beep("click"); curIdx = 0; score = 0;
+      document.getElementById("q-score").textContent = "Score: 0 ⭐";
+      document.getElementById("btn-copy-score").textContent = "📋 Show My Score to Copy";
+      var s = document.getElementById("share-input"); if (s) s.remove();
+      document.getElementById("result-box").style.display = "none";
+      document.getElementById("quiz-box").style.display = "block";
+      loadQ();
+    });
+  </script>
+</body>
+</html>
