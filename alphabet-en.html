@@ -173,7 +173,7 @@
     document.getElementById("btn-next-card").addEventListener("click", function() { if (cardIdx < 25) { cardIdx++; beep("click"); renderCard(); } });
     document.getElementById("sound-toggle").addEventListener("click", function() { soundOn = !soundOn; this.textContent = soundOn ? "🔊" : "🔇"; });
 
-    var quizIndices =;
+        var quizIndices = "0,2,4,6,8,10,12,14,16,18,21,25".split(",").map(Number);
     var curIdx = 0, score = 0, answered = false;
     function switchTab(mode) {
       beep("click");
